@@ -10,6 +10,7 @@
     "start": "electron .",
     "dist:win:setup": "electron-builder --win nsis --x64",
     "dist:win": "electron-builder --win nsis --x64",
+    "dist:win:portable": "electron-builder --win portable --x64",
     "test:thermoform-library-thumbnails": "node --test tests/thermoform-library-thumbnails-v2.0.570.test.mjs",
     "test:thermoform-viewport": "node tests/thermoform-viewport-v2.0.131.cjs",
     "test:thermoform-navigation": "node tests/thermoform-navigation-v2.0.133.cjs",
@@ -335,6 +336,9 @@
       ],
       "artifactName": "PrintCostProfit-Setup-v${version}.${ext}",
       "icon": "desktop/icon.ico"
+    },
+    "portable": {
+      "artifactName": "PrintCostProfit-Portable-v${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
