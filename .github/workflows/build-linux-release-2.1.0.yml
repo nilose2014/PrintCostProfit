@@ -88,9 +88,25 @@ jobs:
             find dist -maxdepth 1 -type f -printf '%f\n' | sort
             exit 1
           fi
-          cp "${appimages[0]}" dist/PrintCostProfit-2.1.0-amd64.AppImage
-          cp "${debs[0]}" dist/PrintCostProfit-2.1.0-amd64.deb
-          cp "${archives[0]}" dist/PrintCostProfit-2.1.0-amd64.tar.gz
+          copy_to_final_name() {
+            local source="$1"
+            local destination="$2"
+            local source_real
+            local destination_real
+            source_real="$(realpath "$source")"
+            destination_real="$(realpath -m "$destination")"
+            if [ "$source_real" = "$destination_real" ]; then
+              echo "Already has the final name: $destination"
+            else
+              cp -f "$source_real" "$destination_real"
+            fi
+          }
+          copy_to_final_name "${appimages[0]}" dist/PrintCostProfit-2.1.0-amd64.AppImage
+          copy_to_final_name "${debs[0]}" dist/PrintCostProfit-2.1.0-amd64.deb
+          copy_to_final_name "${archives[0]}" dist/PrintCostProfit-2.1.0-amd64.tar.gz
+          test -s dist/PrintCostProfit-2.1.0-amd64.AppImage
+          test -s dist/PrintCostProfit-2.1.0-amd64.deb
+          test -s dist/PrintCostProfit-2.1.0-amd64.tar.gz
           sha256sum dist/PrintCostProfit-2.1.0-amd64.AppImage dist/PrintCostProfit-2.1.0-amd64.deb dist/PrintCostProfit-2.1.0-amd64.tar.gz
 
       - name: Upload Linux packages to the existing v2.1.0 release
