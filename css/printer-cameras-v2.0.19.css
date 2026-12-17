@@ -1,0 +1,47 @@
+/* v2.0.7 — panel de cámaras */
+.pcp-camera-panel{margin-top:16px;border:1px solid var(--border,#cbd5e1);border-radius:14px;padding:14px;background:var(--panel,#fff);box-shadow:0 3px 14px rgba(30,55,80,.07)}
+.pcp-camera-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pcp-camera-heading h3{margin:0 0 4px}.pcp-camera-heading p{margin:0;color:var(--muted,#64748b);font-size:12px}
+.pcp-camera-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pcp-camera-card{min-width:0;border:1px solid var(--border,#cbd5e1);border-radius:12px;overflow:hidden;background:var(--panel-soft,#f5f8fb)}.pcp-camera-card header,.pcp-camera-zoom-modal header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}.pcp-camera-card header strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pcp-camera-card .btn{font-size:12px;padding:5px 8px}.pcp-camera-view{aspect-ratio:16/9;background:#0b1220;display:flex;align-items:center;justify-content:center;overflow:hidden}.pcp-camera-view img,.pcp-camera-view video{width:100%;height:100%;object-fit:contain;background:#0b1220}.pcp-camera-empty{padding:12px;text-align:center;color:var(--muted,#64748b);font-size:12px}.pcp-camera-empty p{margin:5px 0 0}.pcp-camera-config{margin-top:12px;padding:12px;border:1px solid var(--border,#cbd5e1);border-radius:10px;background:var(--panel-soft,#f5f8fb)}.pcp-camera-config-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.pcp-camera-config-list{display:grid;gap:10px}.pcp-camera-config-row{display:grid;gap:4px}.pcp-camera-config-row span{font-weight:700}.pcp-camera-config-row input{width:100%;min-width:0;padding:9px;border:1px solid var(--border,#cbd5e1);border-radius:8px;background:var(--input-bg,#fff);color:var(--text,#1f2937)}.pcp-camera-config-row small{color:var(--muted,#64748b)}.pcp-camera-save{margin-top:12px}.pcp-camera-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:18px}.pcp-camera-zoom-modal{width:min(96vw,1400px);background:var(--panel,#fff);border-radius:12px;overflow:hidden}.pcp-camera-zoom-view{aspect-ratio:16/9;max-height:82vh;background:#000;display:flex;align-items:center;justify-content:center}.pcp-camera-zoom-view img,.pcp-camera-zoom-view video{max-width:100%;max-height:82vh;width:100%;height:100%;object-fit:contain;background:#000}
+@media(max-width:750px){.pcp-camera-grid{grid-template-columns:1fr}.pcp-camera-heading{align-items:flex-start}}
+body.pcp-light-theme .pcp-camera-card header,body.pcp-light-theme .pcp-camera-config-head,body.pcp-light-theme .pcp-camera-config-row{color:#203650}
+
+.pcp-camera-config-row select,.pcp-camera-config-row input[type=password]{width:100%;min-width:0;padding:9px;border:1px solid var(--border,#cbd5e1);border-radius:8px;background:var(--input-bg,#fff);color:var(--text,#1f2937)}
+.pcp-camera-stock img{width:100%;height:100%;object-fit:contain;background:#0b1220}
+
+/* v2.0.16 — cámara Creality K2 WebRTC experimental sin modificar impresora */
+.pcp-camera-card-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pcp-camera-floating{position:fixed;left:auto;right:24px;top:130px;width:min(390px,88vw);z-index:100050;border:1px solid var(--border,#b7c9dc);border-radius:12px;overflow:hidden;background:var(--panel,#fff);box-shadow:0 14px 36px rgba(0,0,0,.32);resize:both;min-width:240px;min-height:150px}
+.pcp-camera-floating-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--panel-soft,#f5f8fb);color:var(--text,#1f2937);user-select:none}
+.pcp-camera-floating-head>div{display:flex;gap:4px}.pcp-camera-floating-head button{border:1px solid var(--border,#cbd5e1);border-radius:6px;background:var(--input-bg,#fff);color:var(--text,#1f2937);padding:3px 8px;cursor:pointer}
+.pcp-camera-floating-view{aspect-ratio:16/9;background:#0b1220;display:flex;align-items:center;justify-content:center;overflow:hidden}.pcp-camera-floating-view img,.pcp-camera-floating-view video{width:100%;height:100%;object-fit:contain;background:#0b1220}
+body.pcp-light-theme .pcp-camera-floating-head{color:#203650}
+
+/* v2.0.16 — cámara Creality K2 WebRTC en cliente PCP */
+.pcp-camera-creality video{width:100%;height:100%;object-fit:contain;background:#000}.pcp-camera-creality-status{position:absolute;z-index:2;background:rgba(0,0,0,.68);border-radius:7px;color:#fff;max-width:95%;overflow-wrap:anywhere}.pcp-camera-creality{position:relative}
+
+/* v2.0.17 — contraste del selector de imagen en calculadora, estados interactivos. */
+.piece-file-control .filelabel.primary{background:#0f766e!important;border-color:#0f766e!important;color:#fff!important;text-shadow:none!important;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.piece-file-control .filelabel.primary:hover{background:#115e59!important;border-color:#115e59!important;color:#fff!important;filter:none!important}
+.piece-file-control .filelabel.primary:active{background:#0b4f4b!important;border-color:#0b4f4b!important;color:#fff!important;transform:translateY(1px)}
+.piece-file-control .filelabel.primary:focus-visible{outline:3px solid #38bdf8!important;outline-offset:2px}
+.piece-file-control .filelabel.primary[aria-disabled=true]{background:#64748b!important;border-color:#64748b!important;color:#fff!important;opacity:1}
+
+/* v2.0.18 — Renderizado de páginas de cámara dentro del monitor. */
+.pcp-camera-web iframe,.pcp-camera-floating-view iframe,.pcp-camera-zoom-view iframe{width:100%;height:100%;min-height:0;border:0;background:#0b1220;display:block;}
+
+/* v2.0.19 — I7 iframe: recorte de barras internas sin modificar la URL funcional. */
+.pcp-camera-web,.pcp-camera-web iframe{overflow:hidden!important;}
+.pcp-camera-web iframe,.pcp-camera-floating-view iframe,.pcp-camera-zoom-view iframe{
+  width:104%!important;height:104%!important;min-width:104%!important;min-height:104%!important;
+  max-width:none!important;max-height:none!important;transform:translate(-2%,-2%);
+  border:0!important;display:block!important;overflow:hidden!important;background:#0b1220!important;
+}
+.pcp-camera-web{position:relative;overflow:hidden!important;contain:paint;}
+.pcp-camera-floating-view,.pcp-camera-zoom-view{overflow:hidden!important;}
+
+/* v2.0.31 — Restaurar disposición compacta: dos cámaras por fila en escritorio. */
+#pcpCameraGrid.pcp-camera-grid, .pcp-camera-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:12px!important;}
+#pcpCameraGrid .pcp-camera-card{min-width:0!important;width:100%!important;max-width:none!important;}
+#pcpCameraGrid .pcp-camera-view{width:100%!important;aspect-ratio:16/9!important;max-height:none!important;height:auto!important;}
+#pcpCameraGrid .pcp-camera-view img,#pcpCameraGrid .pcp-camera-view video,#pcpCameraGrid .pcp-camera-view iframe{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;}
+@media(max-width:750px){#pcpCameraGrid.pcp-camera-grid,.pcp-camera-grid{grid-template-columns:1fr!important;}}

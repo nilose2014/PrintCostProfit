@@ -1,0 +1,15 @@
+`use strict`;
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const ps = fs.readFileSync(path.join(root, 'COMPILAR_RAPIDO_WINDOWS.ps1'), 'utf8');
+const version = pkg.version;
+const expected = pkg.build.win.artifactName.replace('${version}', version).replace('${ext}', 'exe');
+assert.equal(expected, 'PrintCostProfit-Setup-v2.1.0.exe');
+assert.match(ps, /PackageManifest\.build\.win\.artifactName/);
+assert.match(ps, /Replace\('\$\{version\}', \$PcpVersion\)/);
+assert.match(ps, /Replace\('\$\{ext\}', 'exe'\)/);
+assert.match(ps, /Test-Path -LiteralPath \$installer -PathType Leaf/);
+console.log(`PASS Windows installer artifact validation: dist\\${expected}`);

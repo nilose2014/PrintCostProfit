@@ -2,8 +2,8 @@
 
 ## 3D Printing Cost Calculator, Inventory and Printer Management
 
-**Windows Desktop: Version 2.0**\
-**Linux Desktop: Version 2.0 (AMD64)**
+**Windows Desktop: Version 2.1.0**\
+**Linux Desktop: Version 2.1.0 (AMD64)**
 
 Print Cost & Profit is a desktop application designed for 3D printing
 users who want to calculate manufacturing costs, manage filament
@@ -20,6 +20,9 @@ https://github.com/nilose2014/PrintCostProfit\
 **Official downloads:**
 https://github.com/nilose2014/PrintCostProfit/releases
 
+![Print Cost & Profit main dashboard](docs/screenshots/pcp-03-panel-principal.png)
+
+
 ------------------------------------------------------------------------
 
 # 1. Download Print Cost & Profit
@@ -27,7 +30,7 @@ https://github.com/nilose2014/PrintCostProfit/releases
 Choose your operating system and download the corresponding package from
 the official GitHub Releases page.
 
-## Windows 10 / Windows 11 --- Version 2.0
+## Windows 10 / Windows 11 --- Version 2.1.0
 
 ```{=html}
 <ins>
@@ -38,23 +41,19 @@ Two download options are available:
 ```
 ### Standard installer
 
-**File:** `PrintCostProfit-Setup-v2.0.zip`
+**File:** `PrintCostProfit-Setup-v2.1.0.exe`
 
 [Download Windows Installer --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
-Installation: 1. Download the ZIP package. 2. Right-click the downloaded
-file and select **Extract All**. 3. Open the extracted folder. 4. Run
-`PrintCostProfit-Setup.exe`. 5. Follow the installation instructions. 6.
-Launch Print Cost & Profit from the Windows Start menu or desktop
-shortcut, if created.
+Installation: 1. Download `PrintCostProfit-Setup-v2.1.0.exe`. 2. Double-click the installer. 3. Approve the Windows permission prompt if requested. 4. Choose the installation folder if you want to change the default. 5. Follow the installation wizard. 6. Launch Print Cost & Profit from the Windows Start menu or desktop shortcut.
 
 ### Portable version
 
-**File:** `PrintCostProfit-Portable-v2.0.zip`
+**File:** `PrintCostProfit-Portable-v2.1.0.zip`
 
 [Download Windows Portable --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 Installation: 1. Download the portable ZIP package. 2. Extract the ZIP
 file into a permanent folder. 3. Open the extracted folder. 4. Run
@@ -65,40 +64,38 @@ The portable edition does not require a traditional installation.
 Keep all extracted application files together. Do not run the executable
 directly from inside the ZIP archive.
 
-## Linux --- Version 2.0 (AMD64)
+## Linux --- Version 2.1.0 (AMD64)
 
-Linux packages are published in the same official v2.0 release as the
+Linux packages are published in the same official v2.1.0 release as the
 Windows packages.
 
 [Download Print Cost & Profit for Linux --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 Three package formats are available:
 
 ### Debian / Ubuntu (.deb)
 
-**File:** `PrintCostProfit-2.0-amd64.deb`
+**File:** `PrintCostProfit-2.1.0-amd64.deb`
 
 [Download Linux DEB --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.deb)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ### AppImage
 
-**File:** `PrintCostProfit-2.0-amd64.AppImage`
+**File:** `PrintCostProfit-2.1.0-amd64.AppImage`
 
 [Download Linux AppImage --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.AppImage)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ### Portable TAR.GZ
 
-**File:** `PrintCostProfit-2.0-amd64.tar.gz`
+**File:** `PrintCostProfit-2.1.0-amd64.tar.gz`
 
 [Download Linux Portable --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.tar.gz)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
-All three Linux packages are published in the official `v2.0` release.
-Linux and Windows share the public version number 2.0; the Linux
-packages target AMD64 (x86_64) systems.
+The Linux packages for this release are distributed from the same official GitHub Releases page as Windows. Linux and Windows share the public version number 2.1.0; the Linux packages target AMD64 (x86_64) systems. Select the Linux asset shown on the release page.
 
 ------------------------------------------------------------------------
 
@@ -107,13 +104,13 @@ packages target AMD64 (x86_64) systems.
 ## 2.1. Standard installation
 
 1.  Visit the official [GitHub Releases
-    page](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0).
-2.  Download `PrintCostProfit-Setup-v2.0.zip`.
-3.  Extract the ZIP archive.
-4.  Open the extracted folder.
-5.  Double-click `PrintCostProfit-Setup.exe`.
-6.  Follow the installation wizard.
-7.  Start the application.
+    page](https://github.com/nilose2014/PrintCostProfit/releases).
+2.  Download `PrintCostProfit-Setup-v2.1.0.exe`.
+3.  Double-click the downloaded installer.
+4.  Approve the Windows permission prompt if requested.
+5.  Choose the installation folder if you want to change the default.
+6.  Follow the installation wizard until it finishes.
+7.  Start Print Cost & Profit from the Start menu or desktop shortcut.
 
 The installer is intended to provide a straightforward Windows
 installation without requiring the user to manually configure Node.js or
@@ -122,8 +119,8 @@ Python.
 ## 2.2. Portable installation
 
 1.  Visit the official [GitHub Releases
-    page](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0).
-2.  Download `PrintCostProfit-Portable-v2.0.zip`.
+    page](https://github.com/nilose2014/PrintCostProfit/releases).
+2.  Download `PrintCostProfit-Portable-v2.1.0.zip`.
 3.  Extract the archive.
 4.  Open the extracted folder.
 5.  Run `PrintCostProfit-Portable.exe`.
@@ -149,18 +146,18 @@ security software identifies a genuine threat.
 
 ------------------------------------------------------------------------
 
-# 3. Installing on Linux --- Version 2.0
+# 3. Installing on Linux --- Version 2.1.0
 
-Linux version 2.0 is distributed for 64-bit AMD64 (x86_64) systems in
-three formats. All three downloads are available from the official [v2.0
-Release](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0).
+Linux version 2.1.0 is distributed for 64-bit AMD64 (x86_64) systems in
+three formats. All three downloads are available from the official [v2.1.0
+Release](https://github.com/nilose2014/PrintCostProfit/releases).
 
 ## 3.1. Debian / Ubuntu installation (.deb)
 
-Download `PrintCostProfit-2.0-amd64.deb`:
+Download `PrintCostProfit-2.1.0-amd64.deb`:
 
 [Download Linux DEB --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.deb)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 You can install it using the graphical package installer:
 
@@ -173,37 +170,37 @@ You can install it using the graphical package installer:
 Alternatively, open a terminal in the download folder and execute:
 
 ``` bash
-sudo apt install ./PrintCostProfit-2.0-amd64.deb
+sudo apt install ./PrintCostProfit-2.1.0-amd64.deb
 ```
 
 ## 3.2. AppImage
 
-Download `PrintCostProfit-2.0-amd64.AppImage`:
+Download `PrintCostProfit-2.1.0-amd64.AppImage`:
 
 [Download Linux AppImage --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.AppImage)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 Open a terminal in the folder where the file was downloaded. Grant
 execution permission:
 
 ``` bash
-chmod +x PrintCostProfit-2.0-amd64.AppImage
+chmod +x PrintCostProfit-2.1.0-amd64.AppImage
 ```
 
 Then launch it:
 
 ``` bash
-./PrintCostProfit-2.0-amd64.AppImage
+./PrintCostProfit-2.1.0-amd64.AppImage
 ```
 
 The AppImage can be run without installing the DEB package.
 
 ## 3.3. Portable version (TAR.GZ)
 
-Download `PrintCostProfit-2.0-amd64.tar.gz`:
+Download `PrintCostProfit-2.1.0-amd64.tar.gz`:
 
 [Download Linux Portable --- Version
-2.0](https://github.com/nilose2014/PrintCostProfit/releases/download/v2.0/PrintCostProfit-2.0-amd64.tar.gz)
+2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 Extract the archive into a folder of your choice. Open the extracted
 folder and launch the application executable included in the package.
@@ -212,7 +209,7 @@ executable away from its supporting files.
 
 ## 3.4. Linux compatibility
 
-The Linux 2.0 packages target 64-bit AMD64 (x86_64) systems. The DEB
+The Linux 2.1.0 packages target 64-bit AMD64 (x86_64) systems. The DEB
 package is intended for Debian/Ubuntu-based distributions. The AppImage
 and portable TAR.GZ are alternative distribution formats; system
 compatibility and any required runtime libraries may vary by
@@ -240,6 +237,11 @@ The calculator can take into account:
 
 The objective is to estimate the actual manufacturing cost before
 deciding the selling price.
+
+![Cost calculator input data](docs/screenshots/pcp-01-calculadora-datos.png)
+
+![Cost calculator results and profitability](docs/screenshots/pcp-02-calculadora-resultados.png)
+
 
 ## 4.2. Selling price and profitability
 
@@ -276,6 +278,11 @@ includes:
 Inventory information can be used when calculating print costs and
 checking material availability.
 
+![Add a filament spool](docs/screenshots/pcp-12-alta-filamento.png)
+
+![Filament inventory](docs/screenshots/pcp-13-inventario-filamento.png)
+
+
 ## 4.4. Printer profiles
 
 Configure the economic parameters associated with each printer.
@@ -292,15 +299,30 @@ Printer profiles can include information such as:
 When multiple printers are used, selecting the correct profile helps
 ensure that cost estimates reflect the equipment used.
 
+![Printer profiles](docs/screenshots/pcp-04-perfiles-impresoras.png)
+
+
 ## 4.5. Printer monitoring
 
 The application includes a printer monitoring system.
 
-The Snapmaker U1 is the printer with confirmed full compatibility.
+The monitor includes integration for Snapmaker U1 and Bambu Lab A1, together with support for compatible Moonraker-based printers. The Bambu Lab A1 connection uses the local network and its supported MQTT/FTPS workflow; Moonraker devices use their available Moonraker services.
 
 Other printers that provide access through Moonraker, Fluidd or Mainsail
 may also work, depending on their configuration. Compatibility and
-available functionality can vary between models.
+available functionality can vary between models. The information and controls shown depend on each printer and firmware.
+![Printer monitor](docs/screenshots/pcp-20-monitor-impresoras.png)
+
+![Printer details and filament channels](docs/screenshots/pcp-21-detalles-impresora.png)
+
+![Temperatures and bed mesh](docs/screenshots/pcp-22-temperaturas-y-malla.png)
+
+![Temperature history](docs/screenshots/pcp-24-historial-temperaturas.png)
+
+![Print statistics](docs/screenshots/pcp-25-estadisticas-impresion.png)
+
+![Bed mesh visualisation](docs/screenshots/pcp-27-malla-cama.png)
+
 
 ## 4.6. OrcaSlicer integration
 
@@ -332,6 +354,11 @@ including:
 G-code values are slicer estimates and should not automatically be
 treated as actual printer consumption.
 
+![Saved estimate history](docs/screenshots/pcp-05-historial-calculos.png)
+
+![Cost and profit history](docs/screenshots/pcp-14-rentabilidad-avanzada.png)
+
+
 ## 4.8. Quotes and invoices
 
 The application includes tools for managing commercial documents,
@@ -339,6 +366,17 @@ including quotes and invoices.
 
 These functions help organise customer transactions and the commercial
 activity associated with 3D printing.
+
+![Customer directory](docs/screenshots/pcp-07-clientes.png)
+
+![Quotes](docs/screenshots/pcp-08-presupuestos.png)
+
+![Printable quote preview](docs/screenshots/pcp-09-presupuesto-pdf.png)
+
+![Orders](docs/screenshots/pcp-15-pedidos.png)
+
+![Invoices](docs/screenshots/pcp-11-facturas.png)
+
 
 ## 4.9. Accounting
 
@@ -348,9 +386,14 @@ with printing activities.
 The application is designed to help distinguish production costs, sales
 and profitability.
 
+![Accounting](docs/screenshots/pcp-18-contabilidad.png)
+
+![Advanced profitability](docs/screenshots/pcp-14-rentabilidad-avanzada.png)
+
+
 ## 4.10. Local SQLite storage
 
-Windows and Linux desktop version 2.0 use local SQLite storage.
+Windows and Linux desktop version 2.1.0 use local SQLite storage.
 
 The Electron application communicates with the local database through
 IPC.
@@ -362,11 +405,86 @@ If local storage cannot be initialized, the application should report
 the corresponding error rather than silently switching to another
 storage system.
 
+## 4.11. Printer cameras
+
+The camera area brings together the camera feeds configured for supported printers. The release includes the Bambu Lab A1 LAN camera transport, Snapmaker U1 camera integration, Creality K2-family WebRTC support, an embedded camera page/iframe route for Creality i7, Moonraker camera discovery where available, and manually configured MJPEG/video URLs. Camera availability depends on the device, firmware, network reachability and authentication.
+
+
+![Configured printer cameras](docs/screenshots/pcp-26-camaras.png)
+
+## 4.12. Notification centre and alerts
+
+The notification centre groups printer events and workshop reminders. Available categories include printer events, filament stock, maintenance, backups, accounting and application updates. Printer events can include print completion, errors, pause, disconnection and cancellation. The user can configure available notification behaviour, review notifications, mark them as read and clear read items. The exact visual, sound or voice behaviour depends on the selected settings and operating-system support.
+
+
+![Notification settings](docs/screenshots/pcp-06-configuracion-avisos.png)
+
+![Notification centre](docs/screenshots/pcp-17-centro-notificaciones.png)
+
+## 4.13. Maintenance, backups and slicer workflow
+
+Maintenance tools help organise service tasks and reminders associated with printers. Backup tools help preserve application data before updates or changes. The Snapmaker Orca workflow is integrated with the local G-code reception process; the supplied post-processing integration and setup guide help connect supported slicer profiles to PCP.
+
+
+![Printer maintenance](docs/screenshots/pcp-16-mantenimiento.png)
+
+![Local backups](docs/screenshots/pcp-10-copias-seguridad.png)
+
+![Integrated Snapmaker Orca workflow](docs/screenshots/pcp-19-orca-integrado.png)
+
+![Slicer model and print data](docs/screenshots/pcp-23-orca-modelo.png)
+
+## 4.14. MoldLab — integrated design and manufacturing tools
+
+MoldLab is the design and manufacturing workspace included with Print Cost & Profit. Its tools cover 2D vector design, 3D modelling, parametric mould/box construction and thermoforming preparation. The available operations depend on the selected workspace and the imported geometry.
+
+### 2D design editor
+
+Create and edit 2D designs using vector shapes, text, paths, colours and images. Work with editable layers and placement controls, then export designs to the supported manufacturing formats. The editor includes tools for resizing, alignment and arranging design elements.
+
+
+![MoldLab 2D design editor](docs/screenshots/moldlab-01-editor-2d.png)
+
+### 3D modelling studio
+
+Build and edit 3D geometry using the workspace tools, imported meshes and supported solid operations. Prepare models for further mould design or manufacturing workflows.
+
+
+![MoldLab 3D modelling studio](docs/screenshots/moldlab-04-modelado-3d.png)
+
+![3D modelling templates](docs/screenshots/moldlab-05-plantillas-3d.png)
+
+### Mold Studio
+
+Create parametric boxes, trays and moulds with configurable dimensions and internal layouts. The current profile library includes different box/tray configurations and distinct lid-closing mechanisms, including hinged and sliding designs. Mechanical clearances and printable parts are generated according to the selected profile and dimensions.
+
+
+![Mold Studio workspace](docs/screenshots/moldlab-02-workspace.png)
+
+### Thermoforming
+
+Prepare thermoforming designs using the image-analysis and geometry workflow. The workspace supports defining regions and contours, working with height/thickness parameters, preparing positive and negative mould geometry, and checking the resulting design before export.
+
+
+![MoldLab thermoforming workspace](docs/screenshots/moldlab-03-termoformado.png)
+
+### Foldable designs
+
+The foldable-design area remains under construction and is not presented as a completed production feature in this release.
+
+## 4.15. Version 2.1.0 highlights
+
+- Added printer camera integrations and camera configuration routes.
+- Added and expanded the notification centre and printer/workshop alerts.
+- Included the MoldLab design and manufacturing workspaces in the desktop release.
+- Fixed minor issues and corrected several interface translations.
+- Updated Windows and Linux desktop version labels to 2.1.0.
+
 ------------------------------------------------------------------------
 
-# 5. Windows desktop architecture --- Version 2.0
+# 5. Windows desktop architecture --- Version 2.1.0
 
-Version 2.0 introduces a desktop architecture based on Electron.
+Version 2.1.0 continues the desktop architecture based on Electron.
 
 The application loads its interface directly from local application
 files rather than using the previous HTTP server and PowerShell bridge
@@ -386,7 +504,7 @@ in earlier versions.
 
 Documentation referring to the old PowerShell bridge or HTTP server
 relates to earlier releases and should not be used as the installation
-procedure for Windows desktop version 2.0.
+procedure for Windows desktop version 2.1.0.
 
 ------------------------------------------------------------------------
 
@@ -415,8 +533,13 @@ To configure it:
 9.  Generate a test G-code file.
 10. Check that the information is received by Print Cost & Profit.
 
-The desktop version 2.0 uses a local file-watching mechanism managed by
+The desktop version 2.1.0 uses a local file-watching mechanism managed by
 Electron for the Orca G-code workflow.
+
+![Orca integration](docs/screenshots/pcp-19-orca-integrado.png)
+
+![Orca model preview](docs/screenshots/pcp-23-orca-modelo.png)
+
 
 Do not apply instructions from older releases that require starting the
 previous PowerShell HTTP bridge.
@@ -468,6 +591,9 @@ being saved correctly.
 Preserve the database and investigate the error before attempting
 repairs.
 
+![Backup and restore options](docs/screenshots/pcp-10-copias-seguridad.png)
+
+
 ------------------------------------------------------------------------
 
 # 9. System requirements
@@ -514,7 +640,7 @@ When a new release becomes available:
 Do not delete existing application data when updating.
 
 Windows and Linux packages are published together under the public
-`v2.0` release. Always choose the package matching your operating system
+`v2.1.0` release page. Select the asset for your operating system
 and architecture.
 
 ------------------------------------------------------------------------
@@ -609,7 +735,7 @@ from GitHub Releases.
 # 13. Copyright and licence
 
 Print Cost & Profit is distributed under the conditions specified in the
-project's `LICENSE.txt` file.
+project's `LICENSE` file.
 
 Users should read the applicable licence before redistributing,
 modifying or using the software in ways covered by its terms.
@@ -643,6 +769,6 @@ https://github.com/nilose2014/PrintCostProfit/releases
 ------------------------------------------------------------------------
 
 **Print Cost & Profit**\
-**Windows Desktop Version 2.0 · Linux Desktop Version 2.0 (AMD64)**
+**Windows Desktop Version 2.1.0 · Linux Desktop Version 2.1.0 (AMD64) · MoldLab Core 2.1.0**
 
 Developed by Beatriz Toro Martin.

@@ -1,0 +1,891 @@
+:root{color-scheme:dark;--ml-bg:#10151d;--ml-panel:#171e29;--ml-panel-2:#1d2735;--ml-line:#2b3849;--ml-text:#edf3fb;--ml-muted:#9baabd;--ml-accent:#7c6cff;--ml-accent-2:#40d6d1;--ml-ok:#47c99a;--ml-warn:#e7ac58;--superficie:var(--ml-panel);--borde:var(--ml-line);--vista:#111923;--tinta:var(--ml-text);--tinta-suave:var(--ml-muted);--acento:var(--ml-accent);--fondo:#121a25;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--ml-bg);color:var(--ml-text)}
+:root[data-theme=light]{color-scheme:light;--ml-bg:#edf2f7;--ml-panel:#fff;--ml-panel-2:#f6f9fc;--ml-line:#d7e0ea;--ml-text:#1e2d40;--ml-muted:#60748b;--ml-accent:#6554d9;--ml-accent-2:#148e92;--ml-ok:#168c68;--ml-warn:#a96813;--superficie:var(--ml-panel);--borde:var(--ml-line);--vista:#f5f8fc;--tinta:var(--ml-text);--tinta-suave:var(--ml-muted);--acento:var(--ml-accent);--fondo:#fff}
+*{box-sizing:border-box}html,body{width:100%;height:100%;min-width:320px;min-height:0;margin:0;overflow:hidden}body{background:var(--ml-bg);color:var(--ml-text)}button{font:inherit}.workspace-shell{height:100%;min-height:0;display:grid;grid-template-rows:66px minmax(0,1fr) 32px;background:var(--ml-bg)}.workspace-topbar{display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid var(--ml-line);background:var(--ml-panel)}.brand-lockup,.topbar-actions{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(140deg,#6854e7,#23aeb6);box-shadow:0 5px 18px #5041ad44}.brand-copy{display:grid;gap:2px}.brand-copy strong{font-size:16px;letter-spacing:.02em}.brand-copy small,.design-toolbar small{font-size:11px;color:var(--ml-muted)}.engine-status{display:flex;align-items:center;gap:7px;color:var(--ml-muted);font-size:12px;margin-right:8px}.engine-status i,.core-chip i{width:7px;height:7px;border-radius:50%;background:var(--ml-ok);box-shadow:0 0 10px #47c99a88}.button{min-height:36px;border:1px solid var(--ml-line);border-radius:9px;padding:8px 13px;color:var(--ml-text);background:var(--ml-panel-2);cursor:pointer;font-size:12px;font-weight:650;transition:transform .15s ease,border-color .15s ease,background .15s ease}.button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--ml-accent)}.button:disabled,.button-disabled{opacity:.52;cursor:not-allowed}.button-primary{color:#fff;border-color:transparent;background:linear-gradient(120deg,#715ee8,#4d70d5)}.button-quiet{background:transparent}.button-full{width:100%}.workspace-main{min-height:0;overflow:auto;padding:28px clamp(18px,4vw,58px) 25px}.workspace-view{max-width:1450px;margin:0 auto;min-height:100%}.workspace-view[hidden]{display:none!important}.hero-panel{position:relative;min-height:188px;overflow:hidden;padding:32px 38px;border:1px solid #6255bd66;border-radius:18px;background:radial-gradient(ellipse at 82% 30%,#3e5f9670,transparent 36%),linear-gradient(115deg,#222345,#172f43 80%);display:flex;align-items:center}.hero-copy{position:relative;z-index:1;max-width:760px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--ml-accent-2)}h1{font-size:clamp(25px,3vw,36px);margin:10px 0 8px;letter-spacing:-.03em}.hero-copy p{max-width:680px;margin:0;color:#c1cada;font-size:14px;line-height:1.55}.hero-emblem{position:absolute;right:9%;top:50%;width:122px;height:122px;transform:translateY(-50%) rotate(30deg);border:1px solid #8a8bff66;border-radius:27px}.hero-emblem span{position:absolute;inset:13px;border:1px solid #40d6d166;border-radius:20px}.hero-emblem span:nth-child(2){inset:29px;transform:rotate(30deg)}.hero-emblem span:nth-child(3){inset:45px;transform:rotate(60deg)}.hero-emblem b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-30deg);font-size:29px;color:#fff;letter-spacing:-.06em}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:29px 0 14px}.section-heading h2{margin:5px 0 0;font-size:20px}.core-chip{display:flex;align-items:center;gap:8px;color:var(--ml-muted);font-size:11px}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tool-card{min-height:210px;padding:20px;border:1px solid var(--ml-line);border-radius:15px;background:var(--ml-panel);display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:14px;align-content:space-between}.tool-card-primary{border-color:#7567e588;box-shadow:inset 0 1px #9d8aff22}.tool-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#6c5de522;color:#a79aff}.tool-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.icon-form{background:#238f9b20;color:#5bc9cd}.icon-mould{background:#98733b20;color:#e3ba72}.icon-fold{background:#4b88ad20;color:#81bce0}.tool-content{min-width:0}.tool-state{display:inline-block;font-size:9px;font-weight:850;letter-spacing:.12em}.state-ready{color:var(--ml-ok)}.state-pending{color:var(--ml-warn)}.tool-card h3{margin:7px 0 6px;font-size:18px}.tool-card p{max-width:540px;margin:0;color:var(--ml-muted);font-size:12px;line-height:1.5}.tool-card>.button{grid-column:2;justify-self:start;min-width:150px}.workspace-note{margin:18px 2px 0;color:var(--ml-muted);font-size:11px}.design-view{display:flex;flex-direction:column;overflow:hidden}.design-toolbar{flex:0 0 auto;min-height:54px;display:flex;align-items:center;gap:14px;padding:0 0 13px}.design-toolbar>div{display:grid;gap:3px}.design-toolbar>div strong{font-size:14px}.design-toolbar-spacer{flex:1}.status-message{color:var(--ml-muted);font-size:11px}.editor-host{flex:1;min-height:480px;overflow:hidden;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);display:grid;grid-template-rows:minmax(0,1fr)}#tf-diseno2d{width:100%;height:100%;min-height:480px;overflow:hidden;border-radius:14px}#tf-diseno2d[hidden]{display:none!important}.result-view{display:flex;flex-direction:column;gap:4px}.result-layout{flex:1;min-height:380px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.6fr);gap:16px}.result-preview-card,.result-info{border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);padding:18px}.preview-head{display:flex;justify-content:space-between;color:var(--ml-muted);font-size:10px;font-weight:800;letter-spacing:.12em}.result-preview{height:calc(100% - 24px);min-height:320px;display:grid;place-items:center;padding:20px;overflow:auto;background:var(--vista);border-radius:10px;margin-top:12px}.result-preview img{max-width:100%;max-height:100%;object-fit:contain;background:white;box-shadow:0 8px 34px #0002}.result-preview p{color:var(--ml-muted);font-size:13px}.result-info h2{font-size:22px;margin:10px 0}.result-info>p{font-size:12px;line-height:1.6;color:var(--ml-muted)}.result-metric{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ml-line);padding:12px 0}.result-metric small{color:var(--ml-muted)}.result-metric strong{font-size:13px}.result-info .button{margin-top:14px}.workspace-footer{display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-top:1px solid var(--ml-line);font-size:10px;color:var(--ml-muted)}
+@media(max-width:850px){.workspace-main{padding:18px}.hero-panel{padding:25px;min-height:160px}.hero-emblem{right:4%;opacity:.4}.tool-grid{grid-template-columns:1fr}.tool-card{min-height:180px}.result-layout{grid-template-columns:1fr}.result-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result-info h2,.result-info>p{grid-column:1/-1}.result-info .button{grid-column:1/-1}.design-toolbar{flex-wrap:wrap}.design-toolbar-spacer{display:none}}
+@media(max-width:560px){.workspace-topbar{padding:0 12px}.engine-status{display:none}.workspace-main{padding:12px}.hero-panel{padding:20px}.hero-emblem{display:none}.tool-card{grid-template-columns:38px 1fr;padding:15px}.tool-icon{width:38px;height:38px}.workspace-footer{padding:0 12px}.editor-host,#tf-diseno2d{min-height:650px}.result-info{display:block}}
+
+/* PCP 2.0.368 — Native MoldLab Thermoform workspace. */
+.thermoform-view,.thermoform-result-view{display:flex;flex-direction:column;gap:14px;}
+.thermoform-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(420px,1.22fr);gap:14px;align-items:start;}
+.thermoform-panel,.thermoform-viewer-panel,.thermoform-result-info,.thermoform-saved-panel{min-width:0;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);padding:18px;}
+.thermoform-panel-heading{display:grid;gap:5px;margin-bottom:14px;}
+.thermoform-panel-heading h2,.thermoform-panel-heading h3,.thermoform-viewer-head h2{margin:0;font-size:17px;}
+.thermoform-file-drop{min-height:112px;border:1px dashed color-mix(in srgb,var(--ml-accent) 60%,var(--ml-line));border-radius:12px;background:color-mix(in srgb,var(--ml-accent) 5%,var(--ml-panel-2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px;text-align:center;cursor:pointer;}
+.thermoform-file-drop:hover{border-color:var(--ml-accent);background:color-mix(in srgb,var(--ml-accent) 9%,var(--ml-panel-2));}
+.thermoform-file-drop strong{font-size:13px;}.thermoform-file-drop small{max-width:320px;color:var(--ml-muted);font-size:10px;line-height:1.4;}
+.thermoform-file-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.upload-symbol{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ml-accent);color:#fff;font-size:20px;font-weight:800;}
+.thermoform-source-preview{height:170px;margin-top:12px;border-radius:10px;background:var(--vista);display:grid;place-items:center;overflow:hidden;color:var(--ml-muted);font-size:11px;text-align:center;padding:12px;}
+.thermoform-source-preview img{max-width:100%;max-height:100%;object-fit:contain;}
+.thermoform-source-meta{min-height:20px;margin-top:7px;color:var(--ml-muted);font-size:10px;overflow-wrap:anywhere;}
+.thermoform-source-actions{display:flex;justify-content:flex-end;margin-top:8px;}
+.thermoform-analysis-card{margin-top:17px;padding-top:15px;border-top:1px solid var(--ml-line);}
+.thermoform-analysis-card[hidden],.thermoform-field-row[hidden]{display:none!important;}
+.thermoform-analysis-summary{display:flex;flex-wrap:wrap;gap:7px;}
+.thermoform-stat{padding:7px 9px;border-radius:8px;background:var(--ml-panel-2);color:var(--ml-muted);font-size:10px;}
+.thermoform-colour-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.thermoform-swatch{width:24px;height:24px;border:2px solid color-mix(in srgb,var(--ml-text) 18%,transparent);border-radius:7px;box-shadow:0 2px 6px #0002;}
+.thermoform-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;}
+.thermoform-field{min-width:0;display:grid;gap:6px;color:var(--ml-muted);font-size:10px;font-weight:650;}
+.thermoform-field input,.thermoform-field select,.thermoform-viewer-head select{width:100%;min-width:0;min-height:36px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-panel-2);color:var(--ml-text);padding:7px 9px;font:inherit;font-size:12px;}
+.thermoform-field input:focus,.thermoform-field select:focus,.thermoform-viewer-head select:focus{outline:2px solid color-mix(in srgb,var(--ml-accent) 55%,transparent);outline-offset:1px;}
+.thermoform-field-wide{grid-column:1/-1;}
+.thermoform-field-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.thermoform-toggle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ml-line);}
+.thermoform-toggle-grid label{display:flex;align-items:center;gap:8px;min-height:30px;color:var(--ml-muted);font-size:11px;}
+.thermoform-toggle-grid input{accent-color:var(--ml-accent);}
+.thermoform-depth-note{margin:13px 0;padding:10px 11px;border-left:3px solid var(--ml-warn);border-radius:5px;background:color-mix(in srgb,var(--ml-warn) 8%,var(--ml-panel));color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-generate{min-height:42px;}
+.thermoform-saved-panel{padding:15px 18px;}
+.thermoform-saved-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.thermoform-saved-head h3{margin:4px 0 0;font-size:15px;}
+.thermoform-saved-list{display:grid;gap:6px;margin-top:10px;}
+.thermoform-saved-list>p{margin:0;color:var(--ml-muted);font-size:11px;}
+.thermoform-saved-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ml-line);font-size:11px;}
+.thermoform-saved-row>span{overflow-wrap:anywhere;}
+.thermoform-result-layout{flex:1;min-height:420px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.72fr);gap:14px;}
+.thermoform-viewer-panel{display:flex;flex-direction:column;min-height:440px;}
+.thermoform-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.thermoform-viewer-head>div{display:grid;gap:4px;}
+.thermoform-viewer-head select{width:auto;min-width:140px;}
+.thermoform-viewer-canvas{display:block;width:100%;height:390px;min-height:280px;border-radius:10px;background:var(--vista);touch-action:none;cursor:grab;}
+.thermoform-viewer-canvas:active{cursor:grabbing;}
+.thermoform-viewer-caption{padding-top:9px;color:var(--ml-muted);font-size:10px;line-height:1.4;}
+.thermoform-result-info{display:flex;flex-direction:column;gap:13px;}
+.thermoform-result-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.thermoform-result-stat{display:grid;gap:5px;padding:11px;border-radius:9px;background:var(--ml-panel-2);}
+.thermoform-result-stat small{color:var(--ml-muted);font-size:9px;}.thermoform-result-stat strong{font-size:15px;}
+.thermoform-warnings{padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--ml-warn) 9%,var(--ml-panel));color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-warnings:has(span){background:color-mix(in srgb,var(--ml-ok) 8%,var(--ml-panel));}
+.thermoform-warnings strong{display:block;color:var(--ml-text);margin-bottom:5px;}
+.thermoform-warnings ul{margin:0;padding-left:17px;display:grid;gap:4px;}
+.thermoform-export-actions{display:grid;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--ml-line);}
+.thermoform-export-actions>.eyebrow{margin-bottom:2px;}
+.thermoform-export-actions .button{width:100%;}
+.thermoform-export-target{margin:2px 0 0;font-size:10px;}
+.thermoform-export-profile-status,.thermoform-export-profile-note{margin:0;padding:8px 9px;border-radius:8px;background:var(--ml-panel-2);color:var(--ml-muted);font-size:10px;line-height:1.45;overflow-wrap:anywhere;}
+.thermoform-export-profile-picker{display:grid;gap:8px;padding:10px;border:1px solid var(--ml-border);border-radius:10px;background:var(--ml-panel);}
+.thermoform-export-profile-picker[hidden]{display:none;}
+.thermoform-export-profile-picker>strong{font-size:11px;color:var(--ml-text);}
+.thermoform-export-profile-picker>p{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.45;}
+.thermoform-export-profile-picker .thermoform-field{margin:0;}
+.thermoform-export-filament-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.thermoform-export-filament-profiles .thermoform-field{min-width:0;}
+@media(max-width:520px){.thermoform-export-filament-profiles{grid-template-columns:1fr;}}
+.thermoform-export-profile-status[data-kind=success]{color:var(--ml-ok);border-left:3px solid var(--ml-ok);}
+.thermoform-export-profile-status[data-kind=error]{color:#e77b7b;border-left:3px solid #e77b7b;}
+.thermoform-export-profile-status[data-kind=loading]{color:var(--ml-warn);border-left:3px solid var(--ml-warn);}
+.thermoform-export-profile-note{background:transparent;padding:0 2px;font-size:9px;}
+.thermoform-export-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.thermoform-start-over{align-self:flex-start;}
+#thermoform-status[data-kind=success]{color:var(--ml-ok);}#thermoform-status[data-kind=error]{color:#e77b7b;}#thermoform-status[data-kind=warning]{color:var(--ml-warn);}
+@media(max-width:980px){.thermoform-layout{grid-template-columns:1fr;}.thermoform-result-layout{grid-template-columns:1fr;}.thermoform-viewer-panel{min-height:360px;}}
+@media(max-width:560px){.thermoform-panel,.thermoform-viewer-panel,.thermoform-result-info{padding:13px;}.thermoform-form-grid{grid-template-columns:1fr;}.thermoform-field-wide,.thermoform-field-row{grid-column:auto;}.thermoform-field-row{grid-template-columns:1fr;}.thermoform-toggle-grid{grid-template-columns:1fr;}.thermoform-viewer-head{align-items:flex-start;flex-direction:column;}.thermoform-viewer-head select{width:100%;}.thermoform-viewer-canvas{height:320px;}.thermoform-saved-head{align-items:flex-start;flex-direction:column;}}
+
+/* PCP 2.0.368 — advanced manual region and physical-height editor. */
+.thermoform-region-editor{margin-top:16px;padding-top:16px;border-top:1px solid var(--ml-line);display:grid;gap:10px;}
+.thermoform-region-editor[hidden]{display:none!important;}
+.thermoform-region-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.thermoform-region-editor-head h3{margin:4px 0 0;font-size:15px;}
+.thermoform-region-help{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-region-summary{display:flex;flex-wrap:wrap;gap:6px;}
+.thermoform-region-list{display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:2px;}
+.thermoform-region-row{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(95px,.75fr) 92px;gap:8px;align-items:center;padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2);}
+.thermoform-region-row.is-excluded{opacity:.55;}
+.thermoform-region-include{display:grid;place-items:center;}
+.thermoform-region-include input{width:16px;height:16px;accent-color:var(--ml-accent);}
+.thermoform-region-main,.thermoform-region-control{min-width:0;display:grid;gap:4px;}
+.thermoform-region-main small,.thermoform-region-control small{color:var(--ml-muted);font-size:9px;}
+.thermoform-region-main input,.thermoform-region-control input,.thermoform-region-control select{width:100%;min-width:0;min-height:32px;padding:5px 7px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-panel);color:var(--ml-text);font:inherit;font-size:11px;}
+.thermoform-region-colour{display:flex;align-items:center;gap:6px;min-width:0;}
+.thermoform-region-colour i{flex:0 0 14px;width:14px;height:14px;border:1px solid #8888;border-radius:4px;}
+.thermoform-region-colour select{min-width:0;flex:1;}
+.thermoform-region-height input:disabled{opacity:.6;}
+@media(max-width:680px){.thermoform-region-row{grid-template-columns:24px minmax(0,1fr) minmax(90px,.8fr);}.thermoform-region-height{grid-column:2/-1;}.thermoform-region-editor-head{align-items:flex-start;}}
+
+.thermoform-region-area{grid-column:2/-1;color:var(--ml-muted);font-size:9px;}
+
+
+/* PCP 2.0.368 — interactive six-axis release review. */
+.thermoform-axis-review{display:grid;gap:10px;padding:13px;border:1px solid var(--ml-line);border-radius:11px;background:var(--ml-panel-2);}
+.thermoform-axis-review-heading{display:grid;gap:4px;}
+.thermoform-axis-review-heading h3{margin:0;font-size:14px;}
+.thermoform-axis-note{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-axis-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;}
+.thermoform-axis-controls .button{min-height:36px;white-space:nowrap;}
+.thermoform-axis-status{padding:8px 9px;border-radius:8px;background:var(--ml-panel);font-size:10px;color:var(--ml-muted);}
+.thermoform-axis-status[data-kind=success]{color:var(--ml-ok);}
+.thermoform-axis-status[data-kind=warning]{color:var(--ml-warn);}
+.thermoform-axis-status[data-kind=error]{color:#e77b7b;}
+.thermoform-axis-summary{display:grid;gap:6px;color:var(--ml-text);font-size:10px;}
+.thermoform-axis-candidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.thermoform-axis-candidate{min-width:0;display:grid;gap:5px;padding:8px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-panel);}
+.thermoform-axis-candidate.is-recommended{border-color:color-mix(in srgb,var(--ml-ok) 65%,var(--ml-line));}
+.thermoform-axis-candidate.is-selected{box-shadow:inset 0 0 0 1px var(--ml-accent);}
+.thermoform-axis-candidate-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.thermoform-axis-candidate-head strong{font-size:13px;}
+.thermoform-axis-candidate small{color:var(--ml-muted);font-size:9px;line-height:1.4;}
+.thermoform-axis-risk{padding:3px 6px;border-radius:999px;background:var(--ml-panel-2);font-size:9px;}
+.thermoform-axis-risk.risk-low{color:var(--ml-ok);}.thermoform-axis-risk.risk-moderate{color:var(--ml-warn);}.thermoform-axis-risk.risk-high{color:#e77b7b;}
+.thermoform-axis-candidates>.thermoform-axis-note{grid-column:1/-1;}
+@media(max-width:560px){.thermoform-axis-controls{grid-template-columns:1fr;}.thermoform-axis-controls .button{width:100%;}.thermoform-axis-candidates{grid-template-columns:1fr;}}
+
+
+/* PCP 2.0.368 — post-orientation geometric manufacturing preflight. */
+.thermoform-fabrication-preflight{display:grid;gap:9px;padding:13px;border:1px solid var(--ml-line);border-radius:11px;background:var(--ml-panel-2);}
+.thermoform-preflight-heading{display:grid;gap:5px;}
+.thermoform-preflight-heading strong{font-size:11px;color:var(--ml-text);}
+#thermoform-preflight-status[data-kind=success]{color:var(--ml-ok);}
+#thermoform-preflight-status[data-kind=warning]{color:var(--ml-warn);}
+#thermoform-preflight-status[data-kind=error]{color:#e77b7b;}
+.thermoform-fabrication-preflight>p{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-preflight-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.thermoform-preflight-metric{display:grid;gap:4px;padding:8px;border-radius:8px;background:var(--ml-panel);min-width:0;}
+.thermoform-preflight-metric small{font-size:9px;color:var(--ml-muted);}
+.thermoform-preflight-metric strong{font-size:14px;color:var(--ml-text);}
+.thermoform-preflight-parts{margin:0;padding-left:17px;display:grid;gap:5px;color:var(--ml-muted);font-size:10px;line-height:1.45;}
+.thermoform-preflight-parts li[data-level=error]{color:#e77b7b;}
+.thermoform-preflight-parts li[data-level=warning]{color:var(--ml-warn);}
+.thermoform-preflight-note{list-style:none;margin-left:-17px!important;color:var(--ml-muted);}
+@media(max-width:560px){.thermoform-preflight-summary{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+/* PCP 2.0.368 — native topological region editing controls. */
+.thermoform-topology-tools{display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.thermoform-topology-position{display:grid;gap:5px;flex:1 1 150px;min-width:130px;color:var(--ml-muted);font-size:10px}
+.thermoform-topology-position input{width:100%;accent-color:var(--ml-accent)}
+.thermoform-region-colour input[type=color]{flex:0 0 32px;width:32px;min-width:32px;height:32px;padding:2px;cursor:pointer}
+
+/* PCP 2.0.369 — native Mold Studio workspace. */
+.mold-studio-view{display:flex;flex-direction:column;gap:18px;}
+.mold-studio-layout{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:18px;align-items:start;}
+.mold-studio-panel,.mold-studio-viewer-panel,.mold-studio-saved-panel{min-width:0;padding:18px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);}
+.mold-studio-editor{display:grid;gap:13px;}
+.mold-studio-field-group{display:grid;gap:11px;padding-top:13px;border-top:1px solid var(--ml-line);}
+.mold-studio-field-group h3{margin:0;font-size:13px;color:var(--ml-text);}
+.mold-studio-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.mold-studio-field{display:grid;gap:6px;min-width:0;color:var(--ml-muted);font-size:11px;}
+.mold-studio-field input,.mold-studio-field select{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-surface);color:var(--ml-text);padding:9px 10px;font:inherit;font-size:12px;}
+.mold-studio-field input:focus,.mold-studio-field select:focus{outline:2px solid color-mix(in srgb,var(--ml-accent) 55%,transparent);outline-offset:1px;}
+.mold-studio-wide{grid-column:1/-1;}
+.mold-studio-check{display:flex;align-items:center;gap:8px;color:var(--ml-muted);font-size:12px;}
+.mold-studio-check input{accent-color:var(--ml-accent);}
+.mold-studio-file-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mold-studio-file-button{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--ml-line);border-radius:8px;cursor:pointer;font-size:11px;color:var(--ml-text);}
+.mold-studio-file-row small{width:100%;color:var(--ml-muted);font-size:10px;overflow-wrap:anywhere;}
+.mold-studio-note{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.55;}
+.mold-studio-viewer-panel{display:flex;flex-direction:column;gap:12px;min-height:600px;}
+.mold-studio-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.mold-studio-viewer-head h2{margin:4px 0 0;font-size:17px;}
+.mold-studio-viewer-head select{min-width:150px;max-width:45%;padding:8px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-surface);color:var(--ml-text);}
+.mold-studio-viewer-canvas{display:block;width:100%;height:440px;min-height:300px;border-radius:11px;background:var(--vista);touch-action:none;cursor:grab;}
+.mold-studio-viewer-canvas:active{cursor:grabbing;}
+.mold-studio-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.mold-studio-stat{display:grid;gap:4px;padding:12px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-surface);}
+.mold-studio-stat small{color:var(--ml-muted);font-size:10px;}
+.mold-studio-stat strong{font-size:16px;overflow-wrap:anywhere;}
+.mold-studio-warnings-panel{padding:12px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-surface);font-size:11px;}
+.mold-studio-warnings-panel ul{margin:8px 0 0;padding-left:18px;color:var(--ml-muted);line-height:1.5;}
+.mold-studio-export-row{display:flex;flex-wrap:wrap;gap:9px;}
+.mold-studio-saved-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.mold-studio-saved-head h3{margin:4px 0 0;font-size:16px;}
+.mold-studio-saved-head>div:last-child{display:flex;gap:8px;flex-wrap:wrap;}
+.mold-studio-saved-list{display:grid;gap:8px;}
+.mold-studio-saved-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-surface);}
+.mold-studio-saved-row>div{display:grid;gap:4px;min-width:0;}
+.mold-studio-saved-row strong{font-size:12px;overflow-wrap:anywhere;}
+.mold-studio-saved-row small{color:var(--ml-muted);font-size:10px;}
+#mold-studio-status[data-kind="error"]{color:#e07777;}#mold-studio-status[data-kind="success"]{color:#65b78e;}#mold-studio-status[data-kind="warning"]{color:#c99c52;}
+@media(max-width:980px){.mold-studio-layout{grid-template-columns:1fr;}.mold-studio-viewer-panel{min-height:380px;}}
+@media(max-width:600px){.mold-studio-panel,.mold-studio-viewer-panel,.mold-studio-saved-panel{padding:12px;}.mold-studio-form-grid{grid-template-columns:1fr;}.mold-studio-viewer-head{align-items:flex-start;flex-direction:column;}.mold-studio-viewer-head select{max-width:none;width:100%;}.mold-studio-viewer-canvas{height:320px;}.mold-studio-summary{grid-template-columns:1fr;}.mold-studio-saved-head{align-items:flex-start;flex-direction:column;}}
+
+.mold-studio-field-group[hidden],.mold-studio-form-grid[hidden],.mold-studio-file-row[hidden]{display:none!important;}
+
+/* PCP 2.0.372 — MoldLab source image fit and 3D bed presentation. */
+.thermoform-source-preview{box-sizing:border-box;height:clamp(190px,28vh,300px);min-height:190px;padding:10px;}
+.thermoform-source-preview img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;}
+.thermoform-viewer-canvas{height:clamp(390px,52vh,620px);min-height:360px;}
+
+/* PCP 2.0.391 — Step 2 hardware panel uses the active MoldLab theme, never host fallbacks. */
+.thermoform-accessory-panel{margin:18px 0;padding:16px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);color:var(--ml-text);}
+.thermoform-accessory-heading h3{margin:5px 0 4px;font-size:1rem;color:var(--ml-text)}
+.thermoform-accessory-heading p,.thermoform-accessory-footnote,.thermoform-accessory-note{color:var(--ml-muted);font-size:.82rem;line-height:1.45}
+.thermoform-accessory-add{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.thermoform-accessory-add .button{min-height:32px;padding:6px 10px;font-size:.78rem}
+.thermoform-accessory-list{display:grid;gap:9px;margin:10px 0;padding:0;list-style:none}
+.thermoform-accessory-list .tf-acc-item{min-width:0;padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2);color:var(--ml-text)}
+.thermoform-accessory-list .tf-acc-cabecera{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.thermoform-accessory-list .tf-acc-nombre{color:var(--ml-text);font-size:.88rem}
+.thermoform-accessory-list .tf-acc-controles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ml-muted)}
+.thermoform-accessory-list .tf-acc-controles input,.thermoform-accessory-list .tf-acc-controles select{box-sizing:border-box;max-width:130px;min-width:76px;min-height:31px;padding:5px 7px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-panel);color:var(--ml-text);font:inherit;font-size:.78rem;color-scheme:inherit}
+.thermoform-accessory-list .tf-acc-num{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--ml-muted)}
+.thermoform-accessory-list .tf-acc-num input{width:72px}
+.thermoform-accessory-list .tf-acc-mas{flex-basis:100%;font-size:.8rem;color:var(--ml-muted)}
+.thermoform-accessory-list .tf-acc-mas summary{cursor:pointer;color:var(--ml-accent-2);font-weight:700}
+.thermoform-accessory-list .tf-acc-eliminar{min-height:28px;padding:4px 9px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-panel);color:var(--ml-text);font:inherit;font-size:.76rem;cursor:pointer}
+.thermoform-accessory-list .tf-acc-eliminar:hover{border-color:var(--ml-accent);background:var(--ml-panel-2)}
+.thermoform-accessory-note[hidden]{display:none!important}
+
+
+/* PCP 2.0.391 — visible generation, matrix-preview and export feedback. */
+.thermoform-operation-indicator{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-width:0;margin:10px 0;padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2);color:var(--ml-text);font-size:11px;line-height:1.4;}
+.thermoform-operation-indicator[hidden]{display:none!important;}
+.thermoform-operation-copy{min-width:0;flex:0 1 auto;font-weight:650;}
+.thermoform-operation-spinner{display:inline-block;flex:0 0 17px;width:17px;height:17px;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--ml-accent) 24%,transparent);border-top-color:var(--ml-accent);border-right-color:var(--ml-accent);border-radius:50%;animation:thermoform-operation-spin .72s linear infinite;}
+.thermoform-operation-track{position:relative;display:block;flex:1 1 54px;min-width:42px;height:4px;overflow:hidden;border-radius:20px;background:color-mix(in srgb,var(--ml-accent) 15%,var(--ml-panel));}
+.thermoform-operation-track i{position:absolute;inset:0 auto 0 0;width:38%;border-radius:20px;background:var(--ml-accent);animation:thermoform-operation-progress 1.35s ease-in-out infinite;}
+.thermoform-operation-indicator[data-kind=success]{border-color:color-mix(in srgb,var(--ml-ok) 42%,var(--ml-line));}
+.thermoform-operation-indicator[data-kind=error]{border-color:color-mix(in srgb,#e07777 48%,var(--ml-line));}
+.thermoform-operation-indicator-compact{width:auto;max-width:290px;min-width:190px;margin:0;padding:6px 9px;gap:7px;font-size:10px;}
+.thermoform-operation-indicator-compact .thermoform-operation-spinner{width:14px;height:14px;flex-basis:14px;border-width:2px;}
+.thermoform-operation-indicator-compact .thermoform-operation-track{min-width:28px;max-width:54px;}
+.thermoform-operation-button.is-operation-loading{display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.thermoform-operation-button.is-operation-loading::before{content:"";display:inline-block;width:13px;height:13px;flex:0 0 13px;box-sizing:border-box;border:2px solid color-mix(in srgb,currentColor 28%,transparent);border-top-color:currentColor;border-radius:50%;animation:thermoform-operation-spin .72s linear infinite;}
+.thermoform-accessory-panel.is-operation-busy{pointer-events:none;opacity:.72;}
+@keyframes thermoform-operation-spin{to{transform:rotate(360deg);}}
+@keyframes thermoform-operation-progress{0%{transform:translateX(-115%)}100%{transform:translateX(280%)}}
+@media(max-width:900px){.thermoform-operation-indicator-compact{order:10;flex:1 1 100%;max-width:none;}}
+@media(prefers-reduced-motion:reduce){.thermoform-operation-spinner,.thermoform-operation-track i,.thermoform-operation-button.is-operation-loading::before{animation-duration:2.4s;}}
+
+/* PCP 2.0.391 — separate real fabrication blockers from advisory print reviews. */
+.thermoform-warning-group+.thermoform-warning-group{margin-top:10px;padding-top:10px;border-top:1px solid var(--ml-line);}
+.thermoform-warning-group.is-blocking strong{color:var(--ml-danger,var(--ml-text));}
+.thermoform-warning-group.is-review strong{color:var(--ml-warn,var(--ml-text));}
+.thermoform-viewer-canvas{outline:none;image-rendering:auto;will-change:contents;}
+.thermoform-viewer-canvas.is-orbiting,.thermoform-viewer-canvas.is-panning{cursor:grabbing;}
+
+
+/* PCP 2.0.391 — compact manufacturing inspection and top-priority export actions. */
+.thermoform-export-actions{margin-top:0;}
+.thermoform-preflight-details{border:1px solid var(--ml-line);border-radius:9px;background:color-mix(in srgb,var(--ml-panel) 86%,var(--ml-bg));overflow:hidden;}
+.thermoform-preflight-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;cursor:pointer;list-style:none;color:var(--ml-text);font-size:11px;font-weight:650;user-select:none;}
+.thermoform-preflight-details>summary::-webkit-details-marker{display:none;}
+.thermoform-preflight-details>summary::before{content:'+';display:inline-grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border-radius:5px;background:var(--ml-soft);color:var(--ml-accent);font-size:14px;}
+.thermoform-preflight-details[open]>summary::before{content:'−';}
+.thermoform-preflight-details>summary>span{flex:1;}
+.thermoform-preflight-details>summary>strong,.thermoform-warning-count{min-width:24px;padding:3px 7px;border-radius:20px;background:var(--ml-soft);color:var(--ml-muted);font-size:10px;text-align:center;}
+.thermoform-preflight-details .thermoform-preflight-parts{max-height:300px;overflow:auto;padding:0 12px 10px 27px;}
+.thermoform-warning-group{padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--ml-warn) 9%,var(--ml-panel));color:var(--ml-muted);font-size:10px;line-height:1.5;}
+.thermoform-warning-group.is-blocking{background:color-mix(in srgb,#d95b5b 10%,var(--ml-panel));}
+.thermoform-warning-group.is-collapsible{padding:0;}
+.thermoform-warning-group.is-collapsible>summary{display:flex;align-items:center;gap:10px;padding:10px 11px;cursor:pointer;list-style:none;}
+.thermoform-warning-group.is-collapsible>summary::-webkit-details-marker{display:none;}
+.thermoform-warning-group.is-collapsible>summary>strong{flex:1;margin:0;}
+.thermoform-warning-group.is-collapsible>ul{padding:0 11px 10px 28px;}
+.thermoform-warning-group ul{margin:0;padding-left:17px;display:grid;gap:5px;}
+.thermoform-warning-group li{overflow-wrap:anywhere;}
+
+
+/* PCP 2.0.415 — Step 2 keeps the hardware editor and the live 3D piece visible together. */
+.thermoform-hardware-step-view{display:flex;flex-direction:column;gap:14px;min-height:0}
+.thermoform-hardware-step-intro{padding:16px 18px;border:1px solid var(--workspace-border,rgba(130,145,165,.28));border-radius:14px;background:var(--workspace-panel,rgba(130,145,165,.06))}
+.thermoform-hardware-step-intro strong{display:block;font-size:1rem}
+.thermoform-hardware-step-intro p{margin:6px 0 0;color:var(--workspace-muted,#8b96a7);line-height:1.5}
+.thermoform-hardware-layout{display:grid;grid-template-columns:minmax(350px,.88fr) minmax(420px,1.12fr);gap:14px;align-items:stretch;min-height:450px}
+.thermoform-hardware-step-view .thermoform-accessory-panel{margin:0;max-width:none;min-width:0;align-self:start}
+.thermoform-hardware-viewer-panel{min-width:0;min-height:450px;overflow:hidden}
+.thermoform-hardware-viewer-panel .thermoform-viewer-head h2{font-size:15px;margin:5px 0 0}
+.thermoform-hardware-viewer-panel .thermoform-viewer-canvas{height:clamp(390px,48vh,570px);min-height:360px}
+.thermoform-hardware-step-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:4px}
+@media(max-width:1050px){.thermoform-hardware-layout{grid-template-columns:1fr;}.thermoform-hardware-viewer-panel{min-height:380px}.thermoform-hardware-viewer-panel .thermoform-viewer-canvas{height:420px;min-height:320px}}
+@media(max-width:560px){.thermoform-hardware-layout{grid-template-columns:minmax(0,1fr)}.thermoform-hardware-viewer-panel .thermoform-viewer-canvas{height:320px;min-height:280px}}
+
+/* PCP 2.0.415 — place accessories directly over the real 3D project mesh. */
+.thermoform-hardware-3d-stage{position:relative;width:100%;min-height:360px;overflow:hidden;border:1px solid var(--ml-line);border-radius:12px;background:var(--vista,#252a32);isolation:isolate}
+.thermoform-hardware-3d-stage .thermoform-viewer-canvas{display:block;width:100%;height:clamp(390px,48vh,570px);min-height:360px;border:0;border-radius:0;background:transparent}
+.thermoform-hardware-anchor-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.thermoform-hardware-anchor-handle{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:96px;height:96px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;transform:translate(-50%,-50%);pointer-events:auto;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 3px 4px #0009);transition:filter .12s,scale .12s,opacity .12s}
+.thermoform-hardware-gizmo-svg{display:block;width:96px;height:96px;overflow:visible;transform-origin:50% 50%;transition:transform .08s linear}
+.thermoform-gizmo-leader-shadow,.thermoform-gizmo-axis-shadow{fill:none;stroke:#18212b;stroke-width:7;stroke-linecap:round;opacity:.82}
+.thermoform-gizmo-leader,.thermoform-gizmo-axis{fill:none;stroke:#e6a23e;stroke-width:3.2;stroke-linecap:round}
+.thermoform-gizmo-arrow{fill:none;stroke:#ffe0a0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.thermoform-gizmo-rotation{fill:none;stroke:#ffc15c;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 2}
+.thermoform-gizmo-rotation-arrow{fill:none;stroke:#ffe5a8;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.thermoform-gizmo-anchor-base{fill:url(#mlHardwareGizmoDark);stroke:#b8c5d2;stroke-width:1.6}
+.thermoform-gizmo-anchor-groove{fill:none;stroke:#9aa8b7;stroke-width:1.35;stroke-linecap:round}
+.thermoform-gizmo-anchor-pin{fill:#df8f31;stroke:#fff0c8;stroke-width:1.8}
+.thermoform-gizmo-handle-shadow{fill:#000;opacity:.4;filter:url(#mlHardwareGizmoShadow)}
+.thermoform-gizmo-handle{fill:url(#mlHardwareGizmoGold);stroke:#fff0cc;stroke-width:2.2}
+.thermoform-gizmo-handle-highlight{fill:#fff6d8;opacity:.82}
+.thermoform-hardware-anchor-handle[data-kind=bisagra]{filter:drop-shadow(0 3px 4px #000a) hue-rotate(7deg)}
+.thermoform-hardware-anchor-handle[data-kind=grapa]{filter:drop-shadow(0 3px 4px #000a) saturate(.85)}
+.thermoform-hardware-anchor-handle:hover,.thermoform-hardware-anchor-handle:focus-visible{z-index:5;scale:1.12;outline:0;filter:drop-shadow(0 0 5px #ffe4a8) drop-shadow(0 4px 5px #000b)}
+.thermoform-hardware-anchor-handle.is-focused{z-index:4;filter:drop-shadow(0 0 7px #ffbd52) drop-shadow(0 4px 5px #000b)}
+.thermoform-hardware-anchor-handle.is-dragging{scale:1.13;cursor:grabbing;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 5px 8px #000c)}
+.thermoform-hardware-3d-stage.is-anchor-dragging{cursor:grabbing}.thermoform-hardware-anchor-layer.is-anchor-dragging{cursor:grabbing}
+.thermoform-hardware-anchor-layer.is-anchor-dragging .thermoform-hardware-anchor-handle:not(.is-dragging){opacity:.22}
+.thermoform-hardware-view-reset{position:absolute;z-index:5;top:12px;left:12px;padding:7px 11px;border:1px solid #8795a7;border-radius:8px;background:rgba(20,29,40,.82);color:#fff;font-size:12px;font-weight:650;cursor:pointer;box-shadow:0 2px 6px #0004;backdrop-filter:blur(5px)}
+.thermoform-hardware-view-reset:hover,.thermoform-hardware-view-reset:focus-visible{background:rgba(45,58,74,.96);outline:2px solid var(--ml-accent);outline-offset:2px}
+.thermoform-machine-step-view{display:flex;flex-direction:column;gap:16px;max-width:1120px;margin:0 auto}
+.thermoform-machine-panel{display:flex;flex-direction:column;gap:18px;padding:22px;border:1px solid var(--workspace-border,rgba(130,145,165,.28));border-radius:14px;background:var(--workspace-panel,rgba(130,145,165,.06))}
+.thermoform-machine-panel>.thermoform-panel-heading{margin:0}
+.thermoform-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.thermoform-choice-grid.thermoform-shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.thermoform-choice-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:118px;padding:16px;border:1px solid var(--ml-line);border-radius:12px;background:var(--ml-panel);color:var(--ml-text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.thermoform-choice-card strong{font-size:1rem}
+.thermoform-choice-card span{color:var(--ml-muted);font-size:.9rem;line-height:1.5}
+.thermoform-choice-card small{margin-top:auto;color:var(--ml-accent-2);font-weight:750}
+.thermoform-choice-card:hover{border-color:var(--ml-accent)}
+.thermoform-choice-card.is-selected{border:2px solid var(--ml-accent);padding:15px;background:color-mix(in srgb,var(--ml-accent) 9%,var(--ml-panel));box-shadow:0 0 0 2px color-mix(in srgb,var(--ml-accent) 12%,transparent)}
+.thermoform-shape-section{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--ml-line)}
+.thermoform-height-options{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.thermoform-height-options>.thermoform-field{max-width:220px}
+.thermoform-machine-actions{display:flex;justify-content:flex-end;padding-top:6px;border-top:1px solid var(--ml-line)}
+.thermoform-contract-field{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+@media(max-width:900px){.thermoform-hardware-3d-stage .thermoform-viewer-canvas{height:420px;min-height:320px}.thermoform-choice-grid.thermoform-shape-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.thermoform-hardware-3d-stage{min-height:280px}.thermoform-hardware-3d-stage .thermoform-viewer-canvas{height:320px;min-height:280px}.thermoform-machine-panel{padding:14px}.thermoform-choice-grid,.thermoform-choice-grid.thermoform-shape-grid{grid-template-columns:1fr}.thermoform-choice-card{min-height:90px}}
+
+/* PCP 2.0.424 — guided thermoform navigation, progress and accessible back controls */
+@keyframes thermoform-step-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.996); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.workspace-view.thermoform-step-entering { animation: thermoform-step-enter .28s cubic-bezier(.2,.72,.24,1) both; }
+.thermoform-step-back { border-color: var(--line-strong, #b9c5d0); color: var(--ink, #233242); font-weight: 700; }
+.thermoform-step-back::before { content: "←"; display: inline-block; margin-right: .48rem; font-size: 1.05em; }
+.thermoform-generation-dialog { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1.25rem; background: rgba(15, 25, 38, .52); backdrop-filter: blur(5px); }
+.thermoform-generation-dialog[hidden] { display: none !important; }
+.thermoform-generation-card { width: min(100%, 33rem); border: 1px solid rgba(255,255,255,.62); border-radius: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--panel, #fff); color: var(--ink, #233242); box-shadow: 0 24px 80px rgba(0,0,0,.24); }
+.thermoform-generation-card h2 { margin: .45rem 0 .35rem; font-size: clamp(1.2rem, 2.3vw, 1.65rem); }
+.thermoform-generation-card > p { min-height: 1.5em; margin: 0; color: var(--muted, #617181); }
+.thermoform-generation-spinner { width: 3.1rem; height: 3.1rem; margin: 1.15rem auto 1.25rem; border: 4px solid rgba(43, 119, 106, .16); border-top-color: var(--accent, #238879); border-radius: 50%; animation: thermoform-generation-spin .8s linear infinite; }
+.thermoform-generation-spinner span { display: block; width: .5rem; height: .5rem; margin: .33rem; border-radius: 50%; background: var(--accent, #238879); }
+@keyframes thermoform-generation-spin { to { transform: rotate(360deg); } }
+.thermoform-generation-phases { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.thermoform-generation-phases li { position: relative; padding: .42rem .65rem .42rem 1.9rem; border-radius: .55rem; color: var(--muted, #738190); font-size: .9rem; }
+.thermoform-generation-phases li::before { content: "○"; position: absolute; left: .65rem; top: .36rem; font-weight: 700; }
+.thermoform-generation-phases li[data-state="current"] { background: rgba(35,136,121,.10); color: var(--ink, #233242); font-weight: 700; }
+.thermoform-generation-phases li[data-state="current"]::before { content: "◉"; color: var(--accent, #238879); }
+.thermoform-generation-phases li[data-state="done"] { color: var(--muted, #738190); }
+.thermoform-generation-phases li[data-state="done"]::before { content: "✓"; color: var(--accent, #238879); }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-view.thermoform-step-entering, .thermoform-generation-spinner { animation: none !important; }
+}
+
+/* PCP 2.0.424 — guided thermoform navigation, progress and accessible back controls */
+@keyframes thermoform-step-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.996); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.workspace-view.thermoform-step-entering { animation: thermoform-step-enter .28s cubic-bezier(.2,.72,.24,1) both; }
+.thermoform-step-back { border-color: var(--line-strong, #b9c5d0); color: var(--ink, #233242); font-weight: 700; }
+.thermoform-step-back::before { content: "←"; display: inline-block; margin-right: .48rem; font-size: 1.05em; }
+.thermoform-generation-dialog { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1.25rem; background: rgba(15, 25, 38, .52); backdrop-filter: blur(5px); }
+.thermoform-generation-dialog[hidden] { display: none !important; }
+.thermoform-generation-card { width: min(100%, 33rem); border: 1px solid rgba(255,255,255,.62); border-radius: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--panel, #fff); color: var(--ink, #233242); box-shadow: 0 24px 80px rgba(0,0,0,.24); }
+.thermoform-generation-card h2 { margin: .45rem 0 .35rem; font-size: clamp(1.2rem, 2.3vw, 1.65rem); }
+.thermoform-generation-card > p { min-height: 1.5em; margin: 0; color: var(--muted, #617181); }
+.thermoform-generation-spinner { width: 3.1rem; height: 3.1rem; margin: 1.15rem auto 1.25rem; border: 4px solid rgba(43, 119, 106, .16); border-top-color: var(--accent, #238879); border-radius: 50%; animation: thermoform-generation-spin .8s linear infinite; }
+.thermoform-generation-spinner span { display: block; width: .5rem; height: .5rem; margin: .33rem; border-radius: 50%; background: var(--accent, #238879); }
+@keyframes thermoform-generation-spin { to { transform: rotate(360deg); } }
+.thermoform-generation-phases { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.thermoform-generation-phases li { position: relative; padding: .42rem .65rem .42rem 1.9rem; border-radius: .55rem; color: var(--muted, #738190); font-size: .9rem; }
+.thermoform-generation-phases li::before { content: "○"; position: absolute; left: .65rem; top: .36rem; font-weight: 700; }
+.thermoform-generation-phases li[data-state="current"] { background: rgba(35,136,121,.10); color: var(--ink, #233242); font-weight: 700; }
+.thermoform-generation-phases li[data-state="current"]::before { content: "◉"; color: var(--accent, #238879); }
+.thermoform-generation-phases li[data-state="done"] { color: var(--muted, #738190); }
+.thermoform-generation-phases li[data-state="done"]::before { content: "✓"; color: var(--accent, #238879); }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-view.thermoform-step-entering, .thermoform-generation-spinner { animation: none !important; }
+}
+
+
+/* PCP 2.0.473 — ayuda breve y visible junto a cada opción de los cuatro pasos. */
+.thermoform-field-help-inline{display:block;margin:0;color:var(--ml-muted);font-size:9px;font-weight:450;line-height:1.42;max-width:100%;}
+.thermoform-field .thermoform-field-help-inline{padding-top:0;}
+.thermoform-field-row .thermoform-field-help-inline{max-width:100%;}
+.thermoform-toggle-grid .thermoform-toggle-option{display:grid;align-content:start;gap:4px;min-height:0;padding:2px 0;color:var(--ml-muted);font-size:11px;}
+.thermoform-toggle-caption{display:flex;align-items:center;gap:8px;min-height:25px;color:var(--ml-text);}
+.thermoform-toggle-option>.thermoform-field-help-inline{padding-left:24px;}
+.thermoform-accessory-add{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));align-items:start;gap:10px;margin:12px 0;}
+.thermoform-accessory-choice{display:grid;align-content:start;gap:4px;min-width:0;max-width:none;padding:7px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-panel-2);}
+.thermoform-accessory-choice .button{width:100%;min-height:34px;}
+.thermoform-export-choice{display:grid;align-content:start;gap:4px;min-width:0;}
+.thermoform-export-choice .button{width:100%;}
+.thermoform-save-action{display:grid;gap:4px;max-width:230px;}
+.thermoform-save-action .thermoform-field-help-inline{max-width:210px;}
+.thermoform-viewer-mode-field{width:190px;max-width:100%;}
+.thermoform-region-help{display:block;margin-top:3px;color:var(--ml-muted);font-size:9px;line-height:1.4;}
+.tf-acc-field{display:grid;align-content:start;gap:4px;min-width:0;max-width:100%;}
+.tf-acc-field .tf-acc-help{display:block;max-width:190px;color:var(--ml-muted);font-size:9px;line-height:1.4;white-space:normal;}
+.tf-acc-field .tf-acc-caption{display:block;color:var(--ml-text);font-size:10px;font-weight:700;}
+.tf-acc-field .tf-acc-num{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--ml-muted);}
+.tf-acc-field .tf-acc-num input{box-sizing:border-box;width:76px;max-width:100%;min-height:30px;padding:5px 7px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-panel);color:var(--ml-text);font:inherit;font-size:11px;}
+.tf-acc-field select{box-sizing:border-box;max-width:100%;min-width:90px;min-height:30px;padding:5px 7px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-panel);color:var(--ml-text);font:inherit;font-size:11px;}
+.thermoform-profile-help{display:block;margin-top:3px;color:var(--ml-muted);font-size:9px;line-height:1.4;}
+.thermoform-topology-help{grid-column:1/-1;margin:0;color:var(--ml-muted);font-size:9px;line-height:1.4;}
+@media(max-width:600px){.thermoform-accessory-add{grid-template-columns:repeat(2,minmax(0,1fr));}.thermoform-save-action{max-width:none;}}
+
+/* PCP 2.0.473 — small action explanations and field-level accessory help. */
+.thermoform-inline-action{display:grid;align-content:start;gap:4px;min-width:0;}
+.thermoform-hardware-view-reset-wrap{position:absolute;z-index:5;top:12px;left:12px;display:grid;gap:3px;max-width:180px;}
+.thermoform-hardware-view-reset-wrap .thermoform-hardware-view-reset{position:static;}
+.thermoform-hardware-view-reset-wrap .thermoform-field-help-inline{padding:4px 6px;border-radius:6px;background:color-mix(in srgb,var(--ml-panel) 86%,transparent);font-size:8px;}
+.thermoform-topology-position{display:grid;gap:5px;}
+.thermoform-topology-position input{width:100%;}
+.thermoform-accessory-list .tf-acc-controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:start;gap:10px;}
+.thermoform-accessory-list .tf-acc-mas{grid-column:1/-1;}
+.thermoform-export-actions>.thermoform-inline-action{margin:2px 0;}
+
+
+/* PCP 2.0.493 — region controls use readable two-column cards at desktop widths. */
+.thermoform-region-row{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:10px 12px;
+}
+.thermoform-region-actions{
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 18px;
+  min-width:0;
+}
+.thermoform-region-include,.thermoform-region-merge-select{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  min-width:0;
+  color:var(--ml-muted);
+  font-size:10px;
+  line-height:1.35;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.thermoform-region-include input,.thermoform-region-merge-select input{
+  flex:0 0 15px;
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:var(--ml-accent);
+}
+.thermoform-region-main{grid-column:1/-1;}
+.thermoform-region-control{grid-column:1;}
+.thermoform-region-height{grid-column:2;}
+.thermoform-region-main,.thermoform-region-control,.thermoform-region-height{min-width:0;}
+.thermoform-region-main input,.thermoform-region-control input,.thermoform-region-control select{box-sizing:border-box;max-width:100%;}
+.thermoform-region-help{max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+.thermoform-region-area{grid-column:1/-1;margin-top:1px;}
+@media(max-width:440px){
+  .thermoform-region-row{grid-template-columns:minmax(0,1fr);}
+  .thermoform-region-actions,.thermoform-region-main,.thermoform-region-control,.thermoform-region-height,.thermoform-region-area{grid-column:1;}
+}
+
+
+/* PCP 2.0.493 — hardware actions aligned in one toolbar and directional wizard transitions. */
+.design-toolbar>.thermoform-hardware-toolbar-actions{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;margin-left:auto;min-width:0;max-width:min(100%,44rem)}
+.thermoform-hardware-toolbar-actions>.thermoform-inline-action{min-width:10rem;max-width:19rem}
+.thermoform-hardware-toolbar-actions>.thermoform-inline-action .button{width:100%;white-space:normal;min-height:36px}
+.thermoform-hardware-toolbar-actions .thermoform-field-help-inline{max-width:19rem}
+@keyframes thermoform-step-forward{from{opacity:0;transform:translate3d(34px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes thermoform-step-backward{from{opacity:0;transform:translate3d(-34px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.workspace-view.thermoform-step-entering.thermoform-step-entering-forward{animation:thermoform-step-forward .36s cubic-bezier(.2,.72,.24,1) both}
+.workspace-view.thermoform-step-entering.thermoform-step-entering-backward{animation:thermoform-step-backward .36s cubic-bezier(.2,.72,.24,1) both}
+@media(max-width:1100px){.thermoform-hardware-toolbar-actions{gap:8px}.thermoform-hardware-toolbar-actions>.thermoform-inline-action{max-width:15rem}}
+@media(max-width:850px){.thermoform-hardware-toolbar-actions{width:100%;max-width:none;justify-content:flex-end;flex-wrap:wrap;margin-left:0}.thermoform-hardware-toolbar-actions>.thermoform-inline-action{flex:1 1 13rem;max-width:none}}
+@media(max-width:560px){.thermoform-hardware-toolbar-actions>.thermoform-inline-action{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.workspace-view.thermoform-step-entering.thermoform-step-entering-forward,.workspace-view.thermoform-step-entering.thermoform-step-entering-backward{animation:none!important}}
+
+/* PCP 2.0.496 — independent MoldLab Core foldable-design workspace, first migration phase. */
+.foldable-migration-note{margin:0 0 14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ml-warn) 34%,var(--ml-line));border-radius:10px;background:color-mix(in srgb,var(--ml-warn) 7%,var(--ml-panel));color:var(--ml-muted);font-size:10px;line-height:1.5}
+.foldable-layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:16px;align-items:start}
+.foldable-panel,.foldable-viewer-panel{min-width:0;padding:16px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel)}
+.foldable-editor-panel{display:grid;gap:12px}
+.foldable-editor-panel .thermoform-panel-heading{margin-bottom:2px}
+.foldable-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.foldable-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.foldable-field{min-width:0;display:grid;gap:5px;color:var(--ml-muted);font-size:10px;font-weight:650}
+.foldable-field>span{line-height:1.35}
+.foldable-field-control{display:flex;align-items:center;gap:6px;min-width:0}
+.foldable-field input{width:100%;min-width:0;min-height:34px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-panel-2);color:var(--ml-text);padding:6px 8px;font:inherit;font-size:12px}
+.foldable-field input[type=range]{padding:0;accent-color:var(--ml-accent)}
+.foldable-field input:focus,.foldable-form-grid select:focus{outline:2px solid color-mix(in srgb,var(--ml-accent) 55%,transparent);outline-offset:1px}
+.foldable-field-unit{flex:0 0 auto;color:var(--ml-muted);font-size:9px;font-weight:500;white-space:nowrap}
+.foldable-form-grid .thermoform-field{margin:0}
+.foldable-toggle-row{padding:9px 10px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-panel-2)}
+.foldable-toggle-row label{display:flex;align-items:center;gap:8px;color:var(--ml-text);font-size:11px}
+.foldable-toggle-row input{accent-color:var(--ml-accent)}
+.foldable-advanced-block{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--ml-line)}
+.foldable-advanced-block[hidden]{display:none}
+.foldable-advanced-heading{display:flex;align-items:center;justify-content:space-between}
+.foldable-note{margin:0;color:var(--ml-muted);font-size:9px;line-height:1.5}
+.foldable-viewer-panel{display:flex;flex-direction:column;gap:11px;min-height:650px}
+.foldable-viewer-panel .thermoform-viewer-head{margin:0}
+.foldable-viewer-panel .thermoform-viewer-head h2{margin:0;font-size:16px}
+.foldable-mode-field{min-width:190px;max-width:250px}
+.foldable-viewer-canvas{height:400px;min-height:320px}
+.foldable-viewer-fallback{margin:0;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--ml-warn) 8%,var(--ml-panel));color:var(--ml-muted);font-size:10px;line-height:1.5}
+.foldable-summary-heading{padding-top:2px}
+.foldable-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.foldable-metric{display:grid;gap:5px;min-width:0;padding:10px;border-radius:9px;background:var(--ml-panel-2)}
+.foldable-metric small{color:var(--ml-muted);font-size:9px;line-height:1.3}
+.foldable-metric strong{color:var(--ml-text);font-size:14px;overflow-wrap:anywhere}
+.foldable-warnings-panel{padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--ml-warn) 8%,var(--ml-panel-2));color:var(--ml-muted);font-size:10px;line-height:1.45}
+.foldable-warnings-panel strong{display:block;color:var(--ml-text);margin-bottom:5px}
+.foldable-warnings-panel ul{margin:0;padding-left:17px;display:grid;gap:4px}
+.foldable-export-row{display:flex;flex-wrap:wrap;gap:8px;padding-top:3px}
+.foldable-export-row .button{flex:1 1 155px;justify-content:center}
+.foldable-load-json{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#foldable-status[data-kind=success]{color:var(--ml-ok)}
+#foldable-status[data-kind=error]{color:#e77b7b}
+#foldable-status[data-kind=warning],#foldable-status[data-kind=loading]{color:var(--ml-warn)}
+#foldable-workspace[aria-busy=true] #foldable-regenerate{opacity:.72;pointer-events:none}
+@media(max-width:980px){.foldable-layout{grid-template-columns:1fr}.foldable-viewer-panel{min-height:0}}
+@media(max-width:600px){.foldable-panel,.foldable-viewer-panel{padding:12px}.foldable-form-grid,.foldable-fields-grid{grid-template-columns:1fr}.foldable-viewer-panel .thermoform-viewer-head{align-items:flex-start;flex-direction:column}.foldable-mode-field{max-width:none;width:100%}.foldable-viewer-canvas{height:320px}.foldable-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.foldable-export-row .button{flex-basis:100%}}
+
+/* PCP 2.0.530 — sequence controls for the original telescopic mechanism. */
+.foldable-motion-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.foldable-motion-toolbar button{min-height:32px}.foldable-motion-toolbar button:disabled{opacity:.45;cursor:not-allowed}
+.foldable-motion-toolbar output{margin-left:auto;min-width:48px;text-align:right;color:var(--ml-text);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.foldable-motion-toolbar button[aria-pressed=true]{box-shadow:0 0 0 2px color-mix(in srgb,var(--ml-accent) 30%,transparent)}
+@media(max-width:600px){.foldable-motion-toolbar{align-items:stretch}.foldable-motion-toolbar button{flex:1 1 100%}.foldable-motion-toolbar output{margin-left:0;text-align:center}}
+
+/* PCP 2.0.508 — foldable export profile status */
+.foldable-profile-check{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 0 2px}.foldable-profile-status{margin:0;font-size:.82rem;line-height:1.45;color:var(--text-muted)}.foldable-profile-status[data-kind=success]{color:var(--success,#32845d)}.foldable-profile-status[data-kind=error]{color:var(--danger,#b44)}.foldable-profile-status[data-kind=warning]{color:var(--warning,#a87824)}.foldable-profile-status[data-kind=loading]{opacity:.85}
+
+/* PCP 2.0.508 — SQLite library for native foldable projects. */
+.foldable-saved-panel{margin-top:14px;padding:17px 18px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);}
+.foldable-saved-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.foldable-saved-head h3{margin:5px 0 0;font-size:15px;}
+.foldable-saved-note{margin:9px 0;color:var(--ml-muted);font-size:11px;line-height:1.5;}
+.foldable-saved-list{display:grid;gap:8px;}
+.foldable-saved-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2);}
+.foldable-saved-row>div{display:grid;gap:4px;min-width:0;}
+.foldable-saved-row strong{font-size:12px;overflow-wrap:anywhere;}
+.foldable-saved-row small{color:var(--ml-muted);font-size:10px;}
+.foldable-saved-list>p{margin:5px 0;color:var(--ml-muted);font-size:11px;}
+@media(max-width:560px){.foldable-saved-row{align-items:flex-start;flex-direction:column}.foldable-saved-head{align-items:flex-start;flex-direction:column}}
+
+/* PCP 2.0.508 — reusable measured hinge calibration profiles. */
+.foldable-calibration-library{margin-top:14px;padding:17px 18px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);}
+.foldable-calibration-library h3{margin:5px 0 0;font-size:15px;}
+.foldable-calibration-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:12px 0;}
+.foldable-calibration-form .thermoform-field{min-width:0;}
+.foldable-calibration-form .button{min-height:38px;justify-content:center;}
+.foldable-calibration-library .foldable-saved-list{margin-top:10px;}
+@media(max-width:720px){.foldable-calibration-form{grid-template-columns:1fr 1fr}.foldable-calibration-form .button{grid-column:1/-1}}
+@media(max-width:480px){.foldable-calibration-form{grid-template-columns:1fr}}
+
+/* PCP 2.0.508 — mechanical test records for foldable hinge assemblies. */
+.foldable-mechanical-tests{margin-top:14px;padding:17px 18px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);}
+.foldable-mechanical-tests h3{margin:5px 0 0;font-size:15px;}
+.foldable-mechanical-test-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:12px 0;}
+.foldable-mechanical-test-form .thermoform-field{min-width:0;}
+.foldable-mechanical-test-form .button{min-height:38px;justify-content:center;}
+.foldable-mechanical-notes{grid-column:span 2;}
+.foldable-mechanical-notes textarea{width:100%;min-height:58px;resize:vertical;}
+.foldable-mechanical-disclaimer{margin:8px 0;color:var(--ml-muted,#7b8795);font-size:12px;line-height:1.45;}
+.foldable-mechanical-test-details{grid-column:1/-1;padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-card,transparent);}
+.foldable-mechanical-test-details p{margin:4px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;}
+.foldable-mechanical-test-row{margin-bottom:8px;}
+@media(max-width:720px){.foldable-mechanical-test-form{grid-template-columns:1fr 1fr}.foldable-mechanical-test-form .button{grid-column:1/-1}.foldable-mechanical-notes{grid-column:1/-1}}
+@media(max-width:480px){.foldable-mechanical-test-form{grid-template-columns:1fr}}
+
+
+/* PCP 2.0.508 — repeatable mechanical test protocol and report export. */
+.foldable-test-protocol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;padding:12px;border:1px solid var(--ml-line);border-radius:11px;background:var(--ml-panel-2)}
+.foldable-test-protocol h4{grid-column:1/-1;margin:0;font-size:12px;color:var(--ml-text)}
+.foldable-test-protocol .thermoform-field{min-width:0}
+.foldable-mechanical-test-row .foldable-saved-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media(max-width:720px){.foldable-test-protocol{grid-template-columns:1fr 1fr}.foldable-test-protocol h4{grid-column:1/-1}.foldable-mechanical-test-row .foldable-saved-actions{justify-content:flex-start}}
+@media(max-width:480px){.foldable-test-protocol{grid-template-columns:1fr}}
+
+/* PCP 2.0.508 — import, filter and descriptive comparison of mechanical reports. */
+.foldable-report-tools{display:grid;gap:12px;margin:12px 0;padding:13px;border:1px solid var(--ml-line);border-radius:11px;background:var(--ml-panel-2)}
+.foldable-report-import,.foldable-report-filters,.foldable-report-comparison{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;min-width:0}
+.foldable-report-import>div:first-child,.foldable-report-filters h4,.foldable-report-comparison h4{grid-column:1/-1}
+.foldable-report-import h4,.foldable-report-filters h4,.foldable-report-comparison h4{margin:0;font-size:12px;color:var(--ml-text)}
+.foldable-report-import p{margin:4px 0 0;color:var(--ml-muted);font-size:11px;line-height:1.45}
+.foldable-report-import .thermoform-field,.foldable-report-filters .thermoform-field,.foldable-report-comparison .thermoform-field{min-width:0}
+.foldable-report-import .button,.foldable-report-filters .button,.foldable-report-comparison .button{min-height:36px;justify-content:center}
+.foldable-report-comparison{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px;border-top:1px solid var(--ml-line)}
+.foldable-report-comparison-result{grid-column:1/-1;display:grid;gap:7px;min-width:0;padding:10px;border:1px solid var(--ml-line);border-radius:9px;background:var(--ml-panel)}
+.foldable-report-comparison-result h5{margin:0;font-size:12px}
+.foldable-report-comparison-result p{margin:0;color:var(--ml-muted);font-size:11px;line-height:1.45}
+.foldable-report-comparison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:5px 8px;align-items:start;font-size:11px}
+.foldable-report-comparison-grid>*{min-width:0;overflow-wrap:anywhere;padding:4px 0;border-bottom:1px solid var(--ml-line)}
+.foldable-report-comparison-grid .is-different{font-weight:700;color:var(--ml-warn,#a87824)}
+.foldable-report-comparison-grid .is-unverified{color:var(--ml-muted)}
+.foldable-report-tools-status{margin:7px 0;color:var(--ml-muted);font-size:11px;line-height:1.4}
+.foldable-report-tools-status[data-kind=success]{color:var(--ml-ok,#32845d)}
+.foldable-report-tools-status[data-kind=error]{color:var(--ml-danger,#b44)}
+.foldable-report-tools-status[data-kind=warning]{color:var(--ml-warn,#a87824)}
+@media(max-width:760px){.foldable-report-import,.foldable-report-filters{grid-template-columns:1fr 1fr}.foldable-report-comparison{grid-template-columns:1fr 1fr}.foldable-report-comparison .button{grid-column:1/-1}}
+@media(max-width:480px){.foldable-report-import,.foldable-report-filters,.foldable-report-comparison{grid-template-columns:1fr}.foldable-report-comparison .button{grid-column:auto}.foldable-report-comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foldable-report-comparison-grid>*:first-child{grid-column:1/-1;border-bottom:0;font-weight:700}}
+
+/* PCP 2.0.510 — grouped mechanical report sets and reproducible protocol matrix. */
+.foldable-report-analytics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.foldable-report-summary,.foldable-report-matrix{min-width:0;padding:12px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel)}
+.foldable-report-summary h4,.foldable-report-matrix h4{margin:0 0 5px;font-size:12px;color:var(--ml-text)}
+.foldable-report-summary>p,.foldable-report-matrix>p{margin:0 0 9px;color:var(--ml-muted);font-size:11px;line-height:1.45}
+.foldable-report-profile-summary,.foldable-report-test-matrix{display:grid;gap:8px;min-width:0}
+.foldable-report-summary-row,.foldable-report-matrix-row{display:grid;gap:4px;min-width:0;padding:9px 10px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-card,transparent)}
+.foldable-report-summary-row strong,.foldable-report-matrix-row strong{font-size:11px;overflow-wrap:anywhere}
+.foldable-report-summary-row small,.foldable-report-matrix-row small{font-size:10px;color:var(--ml-muted);line-height:1.4;overflow-wrap:anywhere}
+.foldable-report-summary-row p,.foldable-report-matrix-row p{margin:0;font-size:10px;line-height:1.5;overflow-wrap:anywhere;color:var(--ml-text)}
+.foldable-report-unverified{color:var(--ml-warn,#a87824)!important}
+@media(max-width:760px){.foldable-report-analytics{grid-template-columns:1fr}}
+
+
+/* PCP 2.0.510 — selected report sets and printable summaries. */
+.foldable-report-selection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;padding-top:12px;border-top:1px solid var(--ml-line)}
+.foldable-report-selection-heading{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.foldable-report-selection-heading h4{margin:0;font-size:12px;color:var(--ml-text)}
+.foldable-report-selection-heading small,.foldable-report-selection>p{margin:0;color:var(--ml-muted);font-size:11px;line-height:1.45}
+.foldable-report-selection>p{grid-column:1/-1}
+.foldable-report-selection .button{min-height:36px;justify-content:center}
+.foldable-report-select-label{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ml-muted);white-space:nowrap}
+.foldable-report-select-label input{width:15px;height:15px;margin:0;accent-color:var(--ml-accent,#6d39df)}
+@media(max-width:760px){.foldable-report-selection{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foldable-report-selection{grid-template-columns:1fr}}
+
+/* PCP 2.0.545 · plate-aware print preview selector */
+.foldable-print-plate-field{min-width:170px;max-width:230px}
+.foldable-print-plate-field[hidden]{display:none!important}
+@media(max-width:760px){.foldable-print-plate-field{max-width:none;min-width:100%}}
+
+
+/* PCP 2.0.545 — concise operating guide for the telescopic bayonet mechanism. */
+.foldable-mechanism-guide {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle, rgba(127,127,127,.28));
+  border-radius: 10px;
+  background: var(--surface-secondary, rgba(127,127,127,.06));
+  color: var(--text-primary, inherit);
+  font-size: .9rem;
+}
+.foldable-mechanism-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.foldable-mechanism-guide ol {
+  margin: 8px 0 0;
+  padding-left: 1.35rem;
+}
+.foldable-mechanism-guide li + li { margin-top: 6px; }
+.foldable-motion-toolbar output { flex-basis: 100%; }
+
+.mold-studio-view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mold-studio-view-actions select{min-width:170px}.mold-studio-project-description{margin:0;padding:9px 11px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-surface);color:var(--ml-text);font-size:13px;font-weight:650}.mold-studio-export-state{margin:2px 0 0;color:var(--ml-muted);font-size:12px}.mold-studio-export-row button:not(:disabled){opacity:1;filter:none}
+
+/* PCP 2.0.570 — Biblioteca visual de proyectos termoformados. */
+.thermoform-saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px;}
+.thermoform-library-card{min-width:0;overflow:hidden;border:1px solid var(--ml-line);border-radius:12px;background:var(--ml-panel-2);display:flex;flex-direction:column;}
+.thermoform-library-thumb{display:block;width:100%;height:150px;object-fit:contain;background:var(--vista);border-bottom:1px solid var(--ml-line);}
+.thermoform-library-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;}
+.thermoform-library-title{width:100%;overflow-wrap:anywhere;color:var(--ml-text);font-size:12px;}
+.thermoform-library-meta,.thermoform-library-date{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.45;}
+.thermoform-library-body .button{margin-top:auto;min-height:34px;}
+@media(max-width:600px){.thermoform-saved-list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}.thermoform-library-thumb{height:125px;}}
+
+.mold-studio-native-export{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-surface)}.mold-studio-native-export .mold-studio-export-state{grid-column:1/-1}.mold-studio-native-export #mold-studio-export-native-3mf{grid-column:1/-1;justify-self:start}.mold-studio-native-export .mold-studio-field{margin:0}@media(max-width:520px){.mold-studio-native-export{grid-template-columns:1fr}.mold-studio-native-export #mold-studio-export-native-3mf{justify-self:stretch}}
+
+/* PCP 2.0.580 — shared visual Mold Studio library on workspace home. */
+.mold-studio-home-library{margin-top:22px;padding:17px;border:1px solid var(--ml-line);border-radius:14px;background:var(--ml-panel);}
+.mold-studio-home-library .mold-studio-saved-head h2{margin:4px 0 0;font-size:18px;}
+.mold-studio-home-library-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px;}
+.mold-studio-library-card .thermoform-library-thumb{height:150px;object-fit:contain;}
+.mold-studio-library-kind{color:var(--ml-accent);font-size:10px;font-weight:750;letter-spacing:.04em;}
+.mold-studio-library-card .thermoform-library-body{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;}
+.mold-studio-library-card .button{margin-top:4px;}
+.mold-studio-home-library-list>p{margin:0;color:var(--ml-muted);font-size:12px;}
+.mold-studio-home-library-subtitle{margin:18px 0 0;font-size:13px;color:var(--ml-text);}
+
+/* PCP 2.0.580 — exploded assembly view and part-linked mounting sequence. */
+.foldable-assembly-guide-panel{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid var(--ml-line);border-radius:12px;background:var(--ml-panel-2);}
+.foldable-assembly-guide-panel[hidden]{display:none!important;}
+.foldable-assembly-guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.foldable-assembly-guide-head h3{margin:4px 0 0;font-size:15px;color:var(--ml-text);}
+.foldable-assembly-guide-head output{white-space:nowrap;color:var(--ml-accent);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;}
+.foldable-assembly-guide-note{margin:0;color:var(--ml-muted);font-size:11px;line-height:1.45;}
+.foldable-assembly-guide-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.foldable-assembly-guide-controls button{min-height:34px;}
+.foldable-assembly-guide-controls button:disabled{opacity:.42;cursor:not-allowed;}
+.foldable-assembly-guide-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:14px;padding-top:10px;border-top:1px solid var(--ml-line);}
+.foldable-assembly-guide-content h4{margin:0 0 6px;font-size:14px;color:var(--ml-text);}
+.foldable-assembly-guide-content h5{margin:0 0 6px;font-size:11px;color:var(--ml-text);}
+.foldable-assembly-guide-content p{margin:0;color:var(--ml-muted);font-size:12px;line-height:1.55;}
+.foldable-assembly-guide-content ol{margin:0;padding-left:1.25rem;max-height:180px;overflow:auto;color:var(--ml-text);font-size:11px;line-height:1.55;}
+.foldable-assembly-guide-content li+li{margin-top:3px;}
+.foldable-assembly-guide-content li::marker{color:var(--ml-accent);font-weight:750;}
+@media(max-width:680px){.foldable-assembly-guide-head{align-items:flex-start;flex-direction:column}.foldable-assembly-guide-content{grid-template-columns:1fr}.foldable-assembly-guide-controls button{flex:1 1 44%;}}
+
+/* PCP 2.0.638 — standalone parametric 3D modelling suite. */
+.modeling-view{display:flex;flex-direction:column;gap:12px;min-height:0;}
+.modeling-toolbar{flex:0 0 auto;}
+.modeling-layout{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,1fr) minmax(230px,290px);gap:12px;align-items:stretch;min-height:0;flex:1;}
+.modeling-tools-panel,.modeling-inspector-panel,.modeling-viewport-panel{min-width:0;border:1px solid var(--ml-line);border-radius:13px;background:var(--ml-panel);padding:13px;}
+.modeling-tools-panel,.modeling-inspector-panel{display:flex;flex-direction:column;gap:13px;max-height:calc(100vh - 150px);overflow:auto;}
+.modeling-tool-section{display:grid;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--ml-line);}
+.modeling-tool-section:last-child{border-bottom:0;padding-bottom:0;}
+.modeling-tool-section h3{margin:0;color:var(--ml-text);font-size:13px;}
+.modeling-tool-section h4{margin:3px 0 0;color:var(--ml-text);font-size:11px;}
+.modeling-button-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.modeling-button-grid .button,.modeling-stack .button,.modeling-object-actions .button{min-width:0;min-height:32px;padding:6px 7px;font-size:10px;}
+.modeling-stack{display:grid;gap:6px;}
+.modeling-field{display:grid;gap:5px;min-width:0;color:var(--ml-muted);font-size:10px;}
+.modeling-field input,.modeling-field select,.modeling-inline-field select{box-sizing:border-box;width:100%;min-width:0;min-height:32px;padding:6px 8px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-surface);color:var(--ml-text);font:inherit;font-size:11px;}
+.modeling-note,.modeling-muted{margin:0;color:var(--ml-muted);font-size:10px;line-height:1.45;}
+.modeling-viewport-panel{display:flex;flex-direction:column;gap:9px;min-height:580px;}
+.modeling-viewport-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.modeling-tool-modes{display:flex;gap:4px;}
+.modeling-tool-modes .button,.modeling-viewport-toolbar>.button{min-height:31px;padding:5px 8px;font-size:10px;}
+.modeling-tool-modes .button[aria-pressed=true]{border-color:var(--ml-accent);background:color-mix(in srgb,var(--ml-accent) 15%,var(--ml-panel));color:var(--ml-text);}
+.modeling-inline-field,.modeling-inline-check{display:flex;align-items:center;gap:5px;color:var(--ml-muted);font-size:10px;white-space:nowrap;}
+.modeling-inline-field select{width:auto;min-width:75px;}
+.modeling-inline-check input{accent-color:var(--ml-accent);}
+.modeling-canvas-host{position:relative;flex:1;min-height:420px;overflow:hidden;border:1px solid #3c4656;border-radius:10px;background:#171d27;}
+.modeling-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;}
+.modeling-export-row{display:flex;flex-wrap:wrap;gap:7px;}
+.modeling-export-row .button{min-height:32px;padding:6px 8px;font-size:10px;}
+.modeling-cut-grid,.modeling-axis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.modeling-axis-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.modeling-axis-grid .modeling-field input{padding:5px 5px;font-variant-numeric:tabular-nums;}
+.modeling-object-list{display:grid;gap:5px;max-height:220px;overflow:auto;}
+.modeling-object-row{width:100%;min-width:0;text-align:left;padding:7px 8px;border:1px solid var(--ml-line);border-radius:7px;background:var(--ml-surface);color:var(--ml-text);font:inherit;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;}
+.modeling-object-row.is-selected{border-color:var(--ml-accent);background:color-mix(in srgb,var(--ml-accent) 13%,var(--ml-surface));}
+.modeling-object-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+#modeling-status[data-kind=success]{color:var(--ml-ok);}#modeling-status[data-kind=error]{color:#e77b7b;}#modeling-status[data-kind=warning]{color:var(--ml-warn);}
+@media(max-width:1180px){.modeling-layout{grid-template-columns:220px minmax(0,1fr);}.modeling-inspector-panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;}.modeling-inspector-panel>.modeling-tool-section{min-width:0;}}
+@media(max-width:760px){.modeling-layout{grid-template-columns:1fr;}.modeling-tools-panel,.modeling-inspector-panel{max-height:none;}.modeling-viewport-panel{min-height:450px;}.modeling-canvas-host{min-height:340px;}.modeling-inspector-panel{display:flex;}}
+
+/* PCP 2.0.638 — controles paramétricos del modelador 3D. */
+.modeling-param-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end;}
+.modeling-param-grid>h4{grid-column:1/-1;}
+.modeling-array-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.modeling-param-grid .modeling-field,.modeling-array-grid .modeling-field{min-width:0;}
+.modeling-array-grid input{font-variant-numeric:tabular-nums;}
+
+
+/* PCP 2.0.638 — the 2D editor is constrained to the visible app viewport. */
+.workspace-main.workspace-main-design{display:flex;flex-direction:column;overflow:hidden;padding:8px clamp(8px,1.1vw,16px) 7px;overscroll-behavior:none}
+.workspace-main.workspace-main-design>.design-view{width:100%;max-width:none;height:100%;min-height:0;max-height:100%;flex:1 1 0;margin:0}
+.workspace-main.workspace-main-design>.design-view>.design-toolbar{height:40px;min-height:40px;max-height:40px;flex:0 0 40px;gap:10px;padding:0 0 6px}
+.workspace-main.workspace-main-design .editor-host{width:100%;height:0;min-height:0;max-height:none;flex:1 1 0;overflow:hidden}
+.workspace-main.workspace-main-design #tf-diseno2d{width:100%;height:100%;min-height:0;max-height:100%;overflow:hidden}
+@media(max-width:560px){.workspace-main.workspace-main-design{padding:6px}.workspace-main.workspace-main-design>.design-view>.design-toolbar{height:38px;min-height:38px;max-height:38px;flex-basis:38px}.workspace-main.workspace-main-design .editor-host,.workspace-main.workspace-main-design #tf-diseno2d{min-height:0!important}}
+
+/* PCP 2.0.666 — preserve the hidden state of conditional model fields. */
+#modeling-gift-plaque-text-wrap[hidden],#modeling-template-hole-field[hidden],#modeling-template-teeth-field[hidden]{display:none!important}
+
+/* PCP 2.0.666 — keep compartment controls collapsed for non-compartment templates. */
+#modeling-template-compartments-wrap[hidden]{display:none!important}
+
+/* PCP 2.0.666 — clear slicer guidance for multipart exports. */
+.modeling-print-notice{display:block;margin:10px 0 8px;padding:12px 14px;border:1px solid #d59b3d;border-left:5px solid #b7791f;border-radius:9px;background:#fff3cd;color:#3b2b08;font-size:13px;font-weight:650;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.12)}.modeling-print-notice[hidden]{display:none}
+
+/* PCP 2.0.673 — explicit slicer profile selection in Mold Studio. */
+.mold-studio-profile-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;margin:10px 0;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-surface)}
+.mold-studio-profile-picker[hidden]{display:none!important}
+.mold-studio-profile-picker>.mold-studio-field,.mold-studio-profile-picker>.mold-studio-profile-filaments,.mold-studio-profile-picker>small,.mold-studio-profile-picker>#mold-studio-apply-profiles{grid-column:1/-1}
+.mold-studio-profile-filaments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mold-studio-profile-picker select{width:100%;min-width:0}
+@media(max-width:640px){.mold-studio-profile-picker,.mold-studio-profile-filaments{grid-template-columns:1fr}}
+
+/* PCP 2.0.689 — MoldLab light-theme hero: clear groups, hierarchy and compact accordions. */
+.ml-menu-panel-header{position:sticky;top:-13px;z-index:4;display:flex;align-items:center;gap:10px;margin:-13px -13px 1px;padding:13px 13px 12px;border-bottom:1px solid var(--ml-line);background:color-mix(in srgb,var(--ml-panel) 94%,var(--ml-accent) 6%);backdrop-filter:blur(14px)}
+.ml-menu-panel-mark{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ml-accent) 45%,var(--ml-line));border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--ml-accent) 24%,var(--ml-panel-2)),color-mix(in srgb,var(--ml-accent-2) 12%,var(--ml-panel-2)));color:var(--ml-text);font-size:11px;font-weight:900;letter-spacing:.04em;box-shadow:inset 0 1px #ffffff18,0 5px 16px #00000014}
+.ml-menu-panel-title{display:grid;gap:3px;min-width:0}.ml-menu-panel-title .eyebrow{font-size:8px;letter-spacing:.16em}.ml-menu-panel-title strong{font-size:13px;letter-spacing:.01em;color:var(--ml-text)}
+.ml-menu-accordion{display:block;min-width:0;border:1px solid var(--ml-line);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--ml-panel-2) 88%,var(--ml-accent) 12%),var(--ml-panel));box-shadow:inset 0 1px #ffffff0b,0 4px 13px #00000012;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.ml-menu-accordion[hidden]{display:none!important}
+.ml-menu-accordion:hover{border-color:color-mix(in srgb,var(--ml-accent) 42%,var(--ml-line));box-shadow:inset 0 1px #ffffff10,0 7px 18px #00000017}
+.ml-menu-accordion>summary{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:60px;padding:10px 12px;list-style:none;cursor:pointer;user-select:none;outline:none;background:linear-gradient(100deg,color-mix(in srgb,var(--ml-panel-2) 88%,var(--ml-accent) 12%),color-mix(in srgb,var(--ml-panel) 95%,var(--ml-accent-2) 5%))}
+.ml-menu-accordion>summary::-webkit-details-marker{display:none}
+.ml-menu-accordion>summary:focus-visible{outline:2px solid var(--ml-accent);outline-offset:-3px;border-radius:12px}
+.ml-menu-index{width:32px;height:32px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ml-accent) 38%,var(--ml-line));border-radius:10px;background:linear-gradient(145deg,color-mix(in srgb,var(--ml-accent) 22%,var(--ml-panel)),color-mix(in srgb,var(--ml-accent-2) 12%,var(--ml-panel)));color:var(--ml-accent-2);font-size:10px;font-weight:850;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px #ffffff16}
+.ml-menu-heading{display:grid;gap:3px;min-width:0}
+.ml-menu-heading h3,.ml-menu-heading strong{display:block;margin:0;color:var(--ml-text);font-size:12px;font-weight:800;line-height:1.25;letter-spacing:.005em}
+.ml-menu-description{display:block;color:var(--ml-muted);font-size:9px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.ml-menu-chevron{position:relative;width:18px;height:18px;display:grid;place-items:center;color:var(--ml-muted);transition:transform .18s ease,color .18s ease}
+.ml-menu-chevron::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px)}
+.ml-menu-accordion[open]{border-color:color-mix(in srgb,var(--ml-accent) 48%,var(--ml-line));background:linear-gradient(150deg,color-mix(in srgb,var(--ml-panel) 88%,var(--ml-accent) 12%),var(--ml-panel) 42%);box-shadow:inset 0 1px #ffffff12,0 8px 20px #00000016}
+.ml-menu-accordion[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--ml-accent) 24%,var(--ml-line));background:linear-gradient(100deg,color-mix(in srgb,var(--ml-accent) 15%,var(--ml-panel-2)),color-mix(in srgb,var(--ml-accent-2) 7%,var(--ml-panel)))}
+.ml-menu-accordion[open] .ml-menu-chevron{transform:rotate(180deg);color:var(--ml-accent-2)}
+.ml-menu-content{display:grid;gap:12px;min-width:0;padding:13px;background:color-mix(in srgb,var(--ml-panel) 93%,var(--ml-accent) 7%)}
+.ml-menu-panel-header+.ml-menu-accordion{margin-top:0}
+.modeling-tools-panel{gap:9px;padding-top:13px;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+/* Keep each modelling accordion at its natural content height. The sidebar is the scroll container; flex-shrinking the details cards clips their expanded controls. */
+.modeling-tools-panel>.ml-menu-accordion{flex:0 0 auto;min-height:max-content}
+.modeling-tools-panel>.ml-menu-accordion>.ml-menu-content{min-height:0}
+.modeling-tools-panel .modeling-tool-section{display:grid;gap:11px;padding:0;border:0;background:transparent}
+.modeling-tools-panel .modeling-tool-section h3{display:none}
+.modeling-tools-panel .modeling-tool-section .modeling-note{padding:8px 9px;border-left:2px solid color-mix(in srgb,var(--ml-accent-2) 56%,var(--ml-line));border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--ml-panel-2) 84%,transparent);line-height:1.5}
+.modeling-tools-panel .modeling-param-grid{padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:color-mix(in srgb,var(--ml-panel-2) 86%,transparent)}
+.modeling-tools-panel .modeling-param-grid h4{grid-column:1/-1;margin:0 0 2px;color:var(--ml-text);font-size:10px;font-weight:800;letter-spacing:.04em}
+.modeling-tools-panel .modeling-button-grid .button{min-height:36px;border-radius:9px;font-size:11px}
+.modeling-tools-panel .modeling-stack .button{min-height:36px;text-align:left;padding-left:10px}
+.modeling-tools-panel .button-full{min-height:38px}
+.modeling-tools-panel .ml-menu-accordion:nth-of-type(5) .modeling-stack{grid-template-columns:1fr}
+.modeling-inspector-panel{gap:9px;padding-top:13px}
+.modeling-inspector-panel .modeling-tool-section{display:grid;gap:11px;padding:0;border:0;background:transparent}
+.modeling-inspector-panel .modeling-tool-section h3{display:none}
+.modeling-inspector-panel .modeling-tool-section .modeling-param-grid{padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.modeling-inspector-panel .modeling-tool-section .modeling-param-grid h4{grid-column:1/-1;margin:0;font-size:10px;font-weight:800;letter-spacing:.04em}
+.modeling-inspector-panel .modeling-object-list{max-height:300px;padding:3px}
+.modeling-inspector-panel .modeling-object-row{padding:9px 10px;border-radius:9px;font-size:11px}
+.modeling-inspector-panel .modeling-object-row.is-selected{box-shadow:inset 3px 0 var(--ml-accent)}
+.modeling-inspector-panel .modeling-field{font-size:10px}
+.mold-studio-editor{gap:11px}
+.mold-studio-editor>.thermoform-panel-heading{margin-bottom:1px;padding:3px 2px 8px;border-bottom:1px solid var(--ml-line)}
+.mold-studio-field-group.ml-menu-accordion{display:block;padding:0;border:1px solid var(--ml-line);border-radius:13px}
+.mold-studio-field-group.ml-menu-accordion h3{margin:0}
+.mold-studio-field-group.ml-menu-accordion .ml-menu-content{gap:12px}
+.mold-studio-field-group.ml-menu-accordion .mold-studio-form-grid{gap:9px}
+.mold-studio-field-group.ml-menu-accordion .mold-studio-field{font-size:10px}
+.mold-studio-field-group.ml-menu-accordion .mold-studio-field input,.mold-studio-field-group.ml-menu-accordion .mold-studio-field select{min-height:36px;border-radius:9px}
+.mold-studio-project-fields{gap:11px}
+.mold-studio-project-fields>.mold-studio-field{padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.mold-studio-editor>.ml-menu-primary-action{min-height:44px;margin-top:3px;box-shadow:0 8px 18px color-mix(in srgb,var(--ml-accent) 20%,transparent)}
+.mold-studio-export-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mold-studio-export-row .button{min-height:38px}
+.mold-studio-native-export{border-radius:12px;padding:12px;background:var(--ml-panel-2);color:var(--ml-text)}
+.mold-studio-native-export select,.mold-studio-native-export input{color-scheme:inherit;background:var(--ml-panel);color:var(--ml-text);border-color:var(--ml-line)}
+.mold-studio-profile-machine-summary{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:9px 11px;border:1px solid var(--ml-line);border-radius:8px;background:var(--ml-panel);color:var(--ml-muted);font-size:11px}
+.mold-studio-profile-machine-summary[hidden]{display:none!important}
+.mold-studio-profile-machine-summary strong{color:var(--ml-text);font-size:12px}
+.mold-studio-profile-reuse-note{grid-column:1/-1;display:block;padding:7px 9px;border-radius:7px;background:var(--ml-panel);color:var(--ml-muted);line-height:1.45}
+.mold-studio-viewer-panel{background:linear-gradient(155deg,var(--ml-panel),color-mix(in srgb,var(--ml-panel) 91%,var(--ml-accent) 9%));box-shadow:0 12px 30px #00000012}
+.mold-studio-viewer-head{padding-bottom:10px;border-bottom:1px solid var(--ml-line)}
+.mold-studio-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.mold-studio-summary>*{padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.mold-studio-warnings-panel{border-radius:11px}
+.mold-studio-saved-panel,.thermoform-saved-panel{box-shadow:0 8px 22px #0000000c}
+.thermoform-source-panel,.thermoform-settings-panel{background:linear-gradient(155deg,var(--ml-panel),color-mix(in srgb,var(--ml-panel) 94%,var(--ml-accent) 6%));box-shadow:0 10px 26px #00000010}
+.thermoform-source-panel>.ml-menu-accordion{margin-top:2px}
+.thermoform-source-panel .ml-menu-content{gap:10px}
+.thermoform-source-panel .thermoform-file-drop{min-height:135px;border-width:1.5px;border-style:dashed}
+.thermoform-source-panel .thermoform-source-preview{border:1px solid var(--ml-line);background:linear-gradient(145deg,var(--vista),color-mix(in srgb,var(--vista) 88%,var(--ml-accent) 12%))}
+.thermoform-source-panel .thermoform-region-editor.ml-menu-accordion{display:block;margin-top:10px;padding:0;border:1px solid var(--ml-line);border-radius:13px}
+.thermoform-region-editor.ml-menu-accordion .ml-menu-content{gap:10px}
+.thermoform-settings-groups{display:grid;gap:10px}
+.thermoform-settings-groups .ml-menu-content{gap:10px}
+.thermoform-settings-groups .ml-menu-grid{gap:10px 11px}
+.thermoform-settings-groups .thermoform-field{padding:1px;line-height:1.35}
+.thermoform-settings-groups .thermoform-field input,.thermoform-settings-groups .thermoform-field select{min-height:38px;border-radius:9px}
+.thermoform-settings-groups .thermoform-toggle-grid{margin:0;padding:10px;border:1px solid var(--ml-line);border-radius:10px;background:var(--ml-panel-2)}
+.thermoform-settings-groups .thermoform-depth-note{margin:0}
+.thermoform-settings-panel>.ml-menu-generation-status{margin:6px 0 0}
+.thermoform-settings-panel>.ml-menu-primary-action{min-height:46px;box-shadow:0 8px 18px color-mix(in srgb,var(--ml-accent) 20%,transparent)}
+.thermoform-panel-heading{padding-bottom:10px;border-bottom:1px solid var(--ml-line)}
+@media(max-width:1180px){.modeling-inspector-panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.modeling-inspector-panel>.ml-menu-panel-header{grid-column:1/-1}.modeling-inspector-panel>.ml-menu-accordion{min-width:0}}
+@media(max-width:760px){.modeling-tools-panel,.modeling-inspector-panel{max-height:none}.modeling-inspector-panel{display:flex}.ml-menu-panel-header{position:static}.mold-studio-layout{grid-template-columns:1fr}.mold-studio-editor,.mold-studio-viewer-panel{min-width:0}.mold-studio-export-row{grid-template-columns:1fr}.thermoform-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.ml-menu-accordion>summary{grid-template-columns:31px minmax(0,1fr) 16px;gap:8px;min-height:56px;padding:9px 10px}.ml-menu-index{width:30px;height:30px}.ml-menu-content{padding:10px;gap:10px}.mold-studio-editor>.thermoform-panel-heading,.thermoform-panel-heading{margin-bottom:8px}.thermoform-settings-groups .ml-menu-grid{grid-template-columns:1fr}.thermoform-settings-groups .thermoform-field-wide{grid-column:auto}}
+
+/* PCP 2.0.689 — MoldLab landing hero follows the host light/dark theme.
+   The dark gradient remains the default; the light theme must not inherit fixed dark text or ornament colors. */
+:root[data-theme="light"] .hero-panel{
+  color:var(--ml-text);
+  border-color:#cbd8e8;
+  background:
+    radial-gradient(ellipse at 82% 30%,rgba(75,150,190,.13),transparent 38%),
+    linear-gradient(118deg,#ffffff 0%,#f6f9fd 58%,#eaf3f8 100%);
+  box-shadow:0 12px 30px rgba(37,61,91,.08),inset 0 1px rgba(255,255,255,.92);
+}
+:root[data-theme="light"] .hero-panel .hero-copy h1{color:#1e3046;text-shadow:none}
+:root[data-theme="light"] .hero-panel .hero-copy p{color:#536980}
+:root[data-theme="light"] .hero-panel .eyebrow{color:#147f86}
+:root[data-theme="light"] .hero-panel .hero-emblem{border-color:rgba(91,104,190,.25);box-shadow:0 0 0 12px rgba(91,104,190,.035)}
+:root[data-theme="light"] .hero-panel .hero-emblem span{border-color:rgba(20,142,146,.24)}
+:root[data-theme="light"] .hero-panel .hero-emblem b{color:#42627d;text-shadow:none}

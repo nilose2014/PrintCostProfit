@@ -112,3 +112,7 @@ body:not(.pcp-light-theme) #u1-consumption td {color:#edf3fb!important}
 
 /* v1.580: cambio rápido de impresora desde la cabecera del monitor */
 #u1-monitor-panel .u1-head-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}#u1-monitor-panel .u1-quick-switch-label{font-size:11px;font-weight:600;opacity:.9;white-space:nowrap}#u1-monitor-panel #u1-quick-printer{max-width:260px;min-width:135px;background:#263952;color:#fff;border:1px solid #66809f;border-radius:6px;padding:5px 7px;font:inherit;font-size:12px}body.pcp-light-theme #u1-monitor-panel #u1-quick-printer{background:#fff;color:#203047;border-color:#9aaec5}#u1-monitor-panel #u1-quick-printer:disabled{opacity:.65}
+
+/* PCP 2.0.648: Bambu missing-G-code guidance is an inline, non-modal status. */
+#u1-monitor-panel #u1-error[role="status"]{display:block;color:#713f12!important;background:#fff4d6!important;border:1px solid #d97706!important;border-radius:8px;margin:8px 11px;padding:10px 11px;line-height:1.55;font-size:12.5px;font-weight:650;letter-spacing:.005em;text-shadow:none!important;opacity:1!important;white-space:normal;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:calc(100% - 22px)}
+html[data-theme="dark"] #u1-monitor-panel #u1-error[role="status"],body[data-theme="dark"] #u1-monitor-panel #u1-error[role="status"]{color:#ffedc2!important;background:#493516!important;border-color:#c58a2c!important}#u1-monitor-panel #u1-error[role="status"]:empty,#u1-monitor-panel #u1-error[role="status"][hidden]{display:none!important}

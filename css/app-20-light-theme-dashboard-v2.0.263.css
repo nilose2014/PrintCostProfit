@@ -1,4 +1,4 @@
-/* v2.0.262 — tema claro real del dashboard y refuerzo de superficies.
+/* v2.0.265 — tema claro real del dashboard y refuerzo de superficies.
    Solo se activa cuando body.pcp-light-theme está activo. */
 body.pcp-light-theme #homeView,
 body.pcp-light-theme #pcpHomeDashboard{
@@ -138,7 +138,7 @@ body.pcp-light-theme #pcpHomeDashboard .pcp-home-cost-bars *{
   text-shadow:none!important;
 }
 /* Make light theme apply to every existing tab surface, including inline
-   dark panels that were outside the narrow 2.0.259 selector list. */
+   dark panels that were outside the narrow 2.0.265 selector list. */
 body.pcp-light-theme #calculatorView .panel,
 body.pcp-light-theme #estimatesView .panel,
 body.pcp-light-theme #programOptionsView .panel,

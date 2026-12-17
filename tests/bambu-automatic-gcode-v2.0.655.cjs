@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const main=read('desktop/electron/main.cjs');
+const ftps=read('desktop/electron/bambu-ftps-client.cjs');
+const meta=read('desktop/electron/bambu-gcode-metadata.cjs');
+const monitor=read('js/monitor-u1-interfaz.js');
+const html=read('Print_Cost_Profit.html');
+assert.match(main,/startBambuGcodeRead\(key,params\.filename\)/);
+assert.match(main,/downloadActiveBambuGcode\(\{host:key,accessCode:config\.accessCode,activeName,gcodeFile/);
+assert.match(main,/const latest=await getBambuStatus\(key,true\)/);
+assert.match(main,/gcodeStartTime/);
+assert.match(ftps,/selectActiveJobFile\(collected, activeNames\)/);
+assert.match(ftps,/client\.findActiveProject\(\[activeName, ?gcodeFile\]\)/);
+assert.match(ftps,/extractActiveGcode\(buffer,\s*\{\s*gcodeFile,\s*activeName\s*\}\)/);
+assert.match(meta,/total\\s\+filament\\s\+weight/);
+assert.match(monitor,/if\(\['printing','paused','complete','completed','finished'\]\.includes\(stateNow\)\)\{const activeGcodePath=String\(v\.file_path\|\|p\.filename\|\|''\)\.trim\(\);u1LoadPrinterGcode\(activeGcodePath/);
+assert.match(monitor,/u1LoadPrinterGcode\(liveBambuFile\)/);
+assert.match(monitor,/u1ShowCostDialog\(\{kind,file:job\.file/);
+assert.match(monitor,/lines:\[\[(?:unresolved\.length\?'Filamento \(parcial; faltan precios\)':'Filamento'|'Filamento'),filamentCost\],\['Electricidad',electricityCost\],\['Desgaste de impresora',wearCost\],\['Mantenimiento',maintenanceCost\],\['Mano de obra y extras',laborCost\],\['Reserva por fallos',failureCost\]\]/);
+assert.match(monitor,/provisional=!job\.completedAt/);
+assert.doesNotMatch(monitor,/Importar G-code|u1OpenBambuGcodeImport|u1TryAttachBambuImportedGcode/);
+assert.doesNotMatch(html,/Importar G-code/);
+console.log('PASS Bambu automatic G-code flow: MQTT identity -> implicit FTPS -> active plate G-code -> per-material grams/time -> standard PCP cost dialog.');

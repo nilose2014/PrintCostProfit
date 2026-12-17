@@ -1,4 +1,4 @@
-/* v2.0.269 — corrección basada en las capturas de la 2.0.268.
+/* v2.0.269 — corrección basada en las capturas de la 2.0.269.
    Normaliza contenedores internos que conservaban fondos navy en tema claro.
    El tema oscuro y los colores funcionales (muestras de filamento, gráficos y estados) no se modifican. */
 body.pcp-light-theme {

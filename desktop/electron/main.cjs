@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, shell, ipcMain, dialog, screen } = require('electron');
+const { app, BrowserWindow, shell, ipcMain, dialog, screen, Notification, safeStorage } = require('electron');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const execFileAsync = promisify(execFile);
@@ -9,14 +9,64 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const net = require('node:net');
+const http = require('node:http');
 const os = require('node:os');
 const { fileURLToPath } = require('node:url');
+const { Worker } = require('node:worker_threads');
+const { createMoldlabAssetServerHandler } = require('./moldlab-assets-server.cjs');
+const { createMoldLabExportSaveHandler } = require('./moldlab-export-save.cjs');
+const { extractUsedGcodeTools, parseGcodeFilamentMap } = require('./gcode-tool-index.cjs');
+const { buildCrealityCfsToolSlotMap } = require('./creality-cfs-tool-map.cjs');
+const { createPrinterEventWav, PRINTER_EVENT_SOUND_PATTERNS } = require('./printer-event-sound.cjs');
+const { BambuLanClient, normalizeBambuReport } = require('./bambu-lan-client.cjs');
+const { downloadActiveBambuGcode, extractActiveGcode, normalizeJobName: normalizeBambuJobName } = require('./bambu-ftps-client.cjs');
+const { resolveMoonrakerGcodeSource, fetchMoonrakerGcodeSource } = require('./moonraker-gcode-source.cjs');
+const { parseBambuGcodeMetadata } = require('./bambu-gcode-metadata.cjs');
+const { BambuCameraClient } = require('./bambu-camera-client.cjs');
 
 const APP_NAME = 'Print Cost & Profit';
-const PUBLIC_VERSION = '2.0';
+const PUBLIC_VERSION = '2.1.0';
 const APP_URL = 'http://127.0.0.1:8700/';
 const APP_ORIGIN = new URL(APP_URL).origin;
 const isWindows = process.platform === 'win32';
+
+// Profile discovery can read thousands of Bambu/Orca preset files. Keep this
+// work outside Electron's main thread so IPC, postMessage and the UI stay live.
+function resolveSlicerBedProfileInWorker(options, timeoutMs = 45000) {
+  return new Promise((resolve, reject) => {
+    const workerPath = app.isPackaged
+      ? path.join(process.resourcesPath, 'app.asar.unpacked', 'desktop', 'electron', 'orca-bed-profile-worker.cjs')
+      : path.join(__dirname, 'orca-bed-profile-worker.cjs');
+    let settled = false;
+    let timer = null;
+    let worker;
+    const finish = (error, value) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      if (error) reject(error);
+      else resolve(value);
+    };
+    try {
+      worker = new Worker(workerPath, { workerData: options });
+    } catch (error) {
+      finish(error);
+      return;
+    }
+    timer = setTimeout(() => {
+      finish(new Error('La lectura de perfiles del laminador ha superado el límite de tiempo.'));
+      void worker.terminate();
+    }, timeoutMs);
+    worker.once('message', (message) => {
+      if (message?.ok === true) finish(null, message.profile ?? null);
+      else finish(new Error(String(message?.error || 'No se pudo resolver el perfil del laminador.')));
+    });
+    worker.once('error', (error) => finish(error));
+    worker.once('exit', (code) => {
+      if (!settled) finish(new Error(`El proceso de lectura de perfiles terminó sin respuesta (código ${code}).`));
+    });
+  });
+}
 
 app.setName(APP_NAME);
 app.setAppUserModelId('com.printcostprofit.desktop');
@@ -90,6 +140,22 @@ if (!gotLock) {
         ['backup_interval_seconds','300'],
         ['max_backups','100']
       ]) insertMeta.run(key, value);
+      // MoldLab: trabajos persistentes en el MISMO archivo SQLite de PCP.
+      // La tabla kv existente no se altera; los proyectos usan una tabla propia
+      // para admitir documentos grandes y transacciones atómicas de lista+datos.
+      db.exec(`CREATE TABLE IF NOT EXISTS moldlab_works (
+        store TEXT NOT NULL CHECK(store IN ('lista','datos')),
+        id TEXT NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        PRIMARY KEY(store,id)
+      ) WITHOUT ROWID`);
+      db.exec(`CREATE TABLE IF NOT EXISTS moldlab_legacy_migrations (
+        origin TEXT PRIMARY KEY NOT NULL,
+        imported_count INTEGER NOT NULL DEFAULT 0,
+        found_database INTEGER NOT NULL DEFAULT 0,
+        completed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      )`);
       directStorageDb = db;
       return directStorageDb;
     } catch (error) {
@@ -144,6 +210,82 @@ if (!gotLock) {
       const wrapped = new Error(error.message || String(error));
       wrapped.status = error && error.currentRevision !== undefined ? 409 : 500;
       throw wrapped;
+    }
+  });
+
+  // API de trabajos de MoldLab. Solo se expone a la ventana principal; el iframe
+  // no recibe IPC directo y debe pasar por el puente postMessage validado del padre.
+  ipcMain.handle('pcp-moldlab-works:request', async (event, action, payload = {}) => {
+    if (!mainWindow || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents) {
+      throw new Error('Origen no autorizado para el almacén de trabajos MoldLab.');
+    }
+    const db = getDirectStorageDb();
+    const storeName = (value) => {
+      const v = String(value || '');
+      if (v !== 'lista' && v !== 'datos') throw new Error('Almacén de trabajos no válido.');
+      return v;
+    };
+    const safeId = (value) => {
+      const v = String(value || '');
+      if (!v || v.length > 256 || /[\u0000-\u001f]/.test(v)) throw new Error('Identificador de trabajo no válido.');
+      return v;
+    };
+    switch (String(action || '')) {
+      case 'read': {
+        const store = storeName(payload.store), id = safeId(payload.id);
+        const row = db.prepare('SELECT value FROM moldlab_works WHERE store=? AND id=?').get(store, id);
+        return row ? String(row.value) : null;
+      }
+      case 'all': {
+        const store = storeName(payload.store);
+        return db.prepare('SELECT value FROM moldlab_works WHERE store=? ORDER BY updated_at DESC,id').all(store).map(r => String(r.value));
+      }
+      case 'write': {
+        const ops = payload.ops;
+        if (!Array.isArray(ops) || !ops.length || ops.length > 500) throw new Error('Lote de trabajos no válido (1–500 operaciones).');
+        const normalized = ops.map(op => {
+          if (!op || typeof op !== 'object') throw new Error('Operación de trabajo no válida.');
+          const store = storeName(op.store), id = safeId(op.id), operation = String(op.operation || 'put');
+          if (operation === 'put') {
+            if (typeof op.value !== 'string') throw new Error('El contenido del trabajo debe estar serializado.');
+            if (Buffer.byteLength(op.value, 'utf8') > 96 * 1024 * 1024) throw new Error('El trabajo supera el límite seguro de 96 MB.');
+            return {store,id,operation,value:op.value};
+          }
+          if (operation === 'delete') return {store,id,operation};
+          throw new Error('Operación de trabajo desconocida.');
+        });
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const put = db.prepare("INSERT INTO moldlab_works(store,id,value,updated_at) VALUES(?,?,?,strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(store,id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at");
+          const del = db.prepare('DELETE FROM moldlab_works WHERE store=? AND id=?');
+          for (const op of normalized) {
+            if (op.operation === 'put') put.run(op.store, op.id, op.value);
+            else del.run(op.store, op.id);
+          }
+          db.exec('COMMIT');
+        } catch (error) { try { db.exec('ROLLBACK'); } catch (_) {} throw error; }
+        return {ok:true,count:normalized.length};
+      }
+      case 'migration-status': {
+        return db.prepare('SELECT origin FROM moldlab_legacy_migrations').all().map(r => String(r.origin));
+      }
+      case 'mark-migrated': {
+        const origin = String(payload.origin || '');
+        if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw new Error('Origen de migración no válido.');
+        const imported = Math.max(0, Math.min(100000, Number(payload.importedCount) || 0));
+        const found = payload.foundDatabase ? 1 : 0;
+        db.prepare("INSERT INTO moldlab_legacy_migrations(origin,imported_count,found_database,completed_at) VALUES(?,?,?,strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(origin) DO UPDATE SET imported_count=excluded.imported_count,found_database=excluded.found_database,completed_at=excluded.completed_at").run(origin, imported, found);
+        writeLog(`[MOLDLAB_TRABAJOS] Origen ${origin}: base antigua=${!!found}; trabajos importados=${imported}.`);
+        return {ok:true,origin,importedCount:imported,foundDatabase:!!found};
+      }
+      case 'migration-report': {
+        const level = ['info','warn','error'].includes(String(payload.level)) ? String(payload.level) : 'info';
+        const message = String(payload.message || '').replace(/[\r\n\t]+/g,' ').slice(0,900);
+        if (!message) return {ok:true};
+        writeLog(`[MOLDLAB_TRABAJOS][${level.toUpperCase()}] ${message}`);
+        return {ok:true};
+      }
+      default: throw new Error('Acción de trabajos MoldLab no permitida.');
     }
   });
 
@@ -205,6 +347,14 @@ if (!gotLock) {
     if(integrity.length!==1||integrity[0]!=='ok')throw new Error('La base restaurada no ha superado la comprobación final.');
     return {ok:true,restored:path.basename(name),safetyBackup:safety.name,count:Number(finalDb.prepare('SELECT COUNT(*) AS n FROM kv').get().n),integrity:{ok:true,result:integrity}};
   }
+  const saveMoldLabExport = createMoldLabExportSaveHandler({
+    app, dialog, fs, path,
+    isAuthorized: (event) => Boolean(mainWindow && !mainWindow.isDestroyed() && event.sender === mainWindow.webContents),
+    getWindow: () => mainWindow,
+    onSaved: (filePath) => shell.showItemInFolder(filePath),
+  });
+  ipcMain.handle('pcp-moldlab-export:save', (event, payload = {}) => saveMoldLabExport(event, payload));
+
   ipcMain.handle('pcp-local-api:request',async(_event,method,rawPath,body)=>{
     const parsed=new URL(String(rawPath||'/'), 'http://pcp.local'), route=parsed.pathname, verb=String(method||'GET').toUpperCase();
     try {
@@ -279,6 +429,101 @@ if (!gotLock) {
       : path.resolve(__dirname, '..', '..');
   }
 
+  // Servidor de recursos de MoldLab. En versiones anteriores se usaba listen(0),
+  // por lo que cada arranque cambiaba el ORIGEN (puerto) y creaba otra IndexedDB.
+  // Reutilizamos los puertos anotados en desktop-shell.log y mantenemos activos
+  // los orígenes históricos para poder migrar sus trabajos al SQLite persistente.
+  let thermoformAssetServer = null;
+  let thermoformAssetBaseUrl = '';
+  const thermoformLegacyServers = [];
+  let thermoformAssetPorts = [];
+  function loggedThermoformPorts() {
+    try {
+      const file = logFile();
+      if (!fs.existsSync(file)) return [];
+      const content = fs.readFileSync(file, 'utf8');
+      const found = [...content.matchAll(/Servidor de recursos iniciado en http:\/\/127\.0\.0\.1:(\d+)\//g)]
+        .map(match => Number(match[1])).filter(port => Number.isInteger(port) && port > 0 && port <= 65535);
+      return [...new Set(found.reverse())].slice(0, 64);
+    } catch (_) { return []; }
+  }
+  async function startAssetServerOn(port, handler) {
+    const server = http.createServer(handler);
+    await new Promise((resolve, reject) => {
+      const onError = error => { server.removeListener('listening', onListening); try { server.close(); } catch (_) {} reject(error); };
+      const onListening = () => { server.removeListener('error', onError); resolve(); };
+      server.once('error', onError);
+      server.once('listening', onListening);
+      server.listen(port, '127.0.0.1');
+    });
+    return server;
+  }
+  async function startThermoformAssetServer() {
+    if (thermoformAssetServer && thermoformAssetBaseUrl) return thermoformAssetBaseUrl;
+    const appRoot = projectRoot();
+    const root = path.resolve(appRoot, 'moldlab-workspace');
+    const moldlabRoot = path.resolve(appRoot, 'moldlab-core');
+    const requiredWorkspaceAssets = ['index.html', 'workspace.css', 'workspace.mjs', 'assets/fonts/DejaVuSans.ttf'];
+    const missingWorkspaceAssets = requiredWorkspaceAssets.filter(relative => !fs.existsSync(path.join(root, relative)));
+    if (missingWorkspaceAssets.length) throw new Error(`Faltan recursos del Workspace MoldLab: ${missingWorkspaceAssets.join(', ')}`);
+    const requiredMoldlabAssets = [
+      'src/automatic/image-analysis.mjs','src/automatic/automatic-thermoform.worker.mjs','src/automatic/automatic-thermoform.mjs',
+      'src/domain/filamento-pla.mjs','src/automatic/raster-mould.mjs','src/geometry/manifold-runtime.mjs',
+      'src/export/browser-3mf.mjs','vendor/manifold.js','vendor/manifold.wasm'
+    ];
+    const missingMoldlabAssets = requiredMoldlabAssets.filter(relative => !fs.existsSync(path.join(moldlabRoot, relative)));
+    if (missingMoldlabAssets.length) throw new Error(`Faltan recursos del motor MoldLab: ${missingMoldlabAssets.join(', ')}`);
+    const requiredThreeAssets = [
+      'build/three.module.js',
+      'examples/jsm/controls/OrbitControls.js',
+      'examples/jsm/controls/TransformControls.js',
+      'examples/jsm/loaders/STLLoader.js',
+      'examples/jsm/loaders/3MFLoader.js',
+      'examples/jsm/loaders/OBJLoader.js',
+      'examples/jsm/loaders/SVGLoader.js',
+      'examples/jsm/exporters/STLExporter.js',
+      'examples/jsm/exporters/GLTFExporter.js',
+      'examples/jsm/loaders/GLTFLoader.js',
+      'LICENSE'
+    ];
+    const threeRoot = path.join(appRoot, 'node_modules', 'three');
+    const missingThreeAssets = requiredThreeAssets.filter(relative => !fs.existsSync(path.join(threeRoot, relative)));
+    if (missingThreeAssets.length) {
+      throw new Error(`Faltan recursos WebGL de Three.js en ${threeRoot}: ${missingThreeAssets.join(', ')}. Vuelve a preparar y compilar el instalador.`);
+    }
+    const handler = createMoldlabAssetServerHandler({ projectRoot: appRoot, log: writeLog });
+    const candidates = loggedThermoformPorts();
+    // El origen más reciente es el que normalmente contiene el último trabajo guardado.
+    // Lo reutilizamos como origen principal; si está ocupado, probamos los anteriores.
+    for (const port of candidates) {
+      try { thermoformAssetServer = await startAssetServerOn(port, handler); break; }
+      catch (error) { writeLog(`[THERMOFORM] No se pudo recuperar el origen histórico ${port}: ${error.code || error.message}`); }
+    }
+    if (!thermoformAssetServer) thermoformAssetServer = await startAssetServerOn(0, handler);
+    const primaryPort = Number(thermoformAssetServer.address().port);
+    thermoformAssetBaseUrl = `http://127.0.0.1:${primaryPort}/`;
+    thermoformAssetPorts = [primaryPort];
+    // Los demás puertos históricos se vuelven a servir temporalmente para que la
+    // página de migración pueda leer las IndexedDB antiguas sin alterar sus datos.
+    for (const port of candidates) {
+      if (port === primaryPort) continue;
+      try {
+        const server = await startAssetServerOn(port, handler);
+        thermoformLegacyServers.push(server);
+        thermoformAssetPorts.push(port);
+      } catch (error) {
+        writeLog(`[THERMOFORM] Origen antiguo no disponible para migración ${port}: ${error.code || error.message}`);
+      }
+    }
+    writeLog(`[THERMOFORM] Servidor de recursos iniciado en ${thermoformAssetBaseUrl} (origen persistente; ${thermoformAssetPorts.length} puertos históricos disponibles para migración).`);
+    return thermoformAssetBaseUrl;
+  }
+  ipcMain.handle('pcp-thermoform:get-url', async () => startThermoformAssetServer());
+  ipcMain.handle('pcp-thermoform:get-legacy-origins', async () => {
+    await startThermoformAssetServer();
+    return thermoformAssetPorts.map(port => `http://127.0.0.1:${port}`);
+  });
+
   function logFile() {
     return path.join(app.getPath('userData'), 'desktop-shell.log');
   }
@@ -292,6 +537,106 @@ if (!gotLock) {
   const directGcodeJobs = new Map();
   const directGcodeJobsByKey = new Map();
   const directPrinterLastLog = new Map();
+  const bambuClients = new Map();
+  const bambuStatusInflight = new Map();
+  const bambuCameraClient = new BambuCameraClient();
+  const bambuCameraInflight = new Map();
+  let bambuConfigs = null;
+  const bambuConfigFile = () => path.join(app.getPath('userData'), 'bambu-lan-printers-v1.enc');
+  function readBambuConfigs() {
+    if (bambuConfigs) return bambuConfigs;
+    const file = bambuConfigFile();
+    if (!fs.existsSync(file)) { bambuConfigs = {}; return bambuConfigs; }
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('El almacenamiento seguro de Windows no está disponible para descifrar la configuración Bambu.');
+    try {
+      const encrypted = Buffer.from(fs.readFileSync(file, 'utf8').trim(), 'base64');
+      const parsed = JSON.parse(safeStorage.decryptString(encrypted));
+      bambuConfigs = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      return bambuConfigs;
+    } catch (error) {
+      throw new Error('No se pudo descifrar la configuración Bambu guardada. No se ha eliminado ningún dato.');
+    }
+  }
+  function writeBambuConfigs() {
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('El almacenamiento seguro de Windows no está disponible para guardar el código LAN de Bambu.');
+    const file = bambuConfigFile();
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const temporary = file + '.tmp';
+    const encrypted = safeStorage.encryptString(JSON.stringify(readBambuConfigs())).toString('base64');
+    fs.writeFileSync(temporary, encrypted, { encoding: 'utf8', mode: 0o600 });
+    fs.renameSync(temporary, file);
+  }
+  function bambuConfigFor(ip) { return readBambuConfigs()[validatePrinterIp(ip)] || null; }
+  function getBambuClient(config) {
+    let client = bambuClients.get(config.ip);
+    if (!client) {
+      client = new BambuLanClient({ host: config.ip, serial: config.serial, accessCode: config.accessCode });
+      bambuClients.set(config.ip, client);
+    }
+    return client;
+  }
+  function safeBambuIdentity(config, online = null) {
+    return { ip: config.ip, hostname: config.name || 'Bambu Lab A1', name: config.name || 'Bambu Lab A1', model: 'Bambu Lab A1', serial: config.serial, protocol: 'bambu-mqtts', online, state: online === false ? 'offline' : 'ready' };
+  }
+  async function getBambuStatus(ip, force = false) {
+    const key = validatePrinterIp(ip), config = bambuConfigFor(key);
+    if (!config) throw new Error('No hay una Bambu Lab A1 configurada para esta IP.');
+    const cached = directPrinterCache.get(key);
+    if (!force && cached && cached.value?.printerAdapter === 'bambu-lan' && Date.now() - cached.at < 1200) return { ...cached.value, cached: true };
+    if (bambuStatusInflight.has(key)) return bambuStatusInflight.get(key);
+    const task = (async () => {
+      const client = getBambuClient(config);
+      const report = await client.getReport({ force: !!force, waitMs: 7500 });
+      if (!report || !report.print || typeof report.print !== 'object') throw new Error('La Bambu Lab se ha conectado, pero no ha entregado un informe de estado válido.');
+      const value = normalizeBambuReport(report, { ip: key, serial: config.serial, name: config.name || 'Bambu Lab A1' });
+      directPrinterCache.set(key, { at: Date.now(), value });
+      appendPrinterEvent(key, value);
+      return value;
+    })();
+    bambuStatusInflight.set(key, task);
+    try { return await task; } finally { if (bambuStatusInflight.get(key) === task) bambuStatusInflight.delete(key); }
+  }
+  async function configureBambuPrinter(payload = {}) {
+    const ip = validatePrinterIp(payload.ip);
+    const serial = String(payload.serial || '').trim().toUpperCase();
+    const accessCode = String(payload.accessCode || '').trim();
+    const name = String(payload.name || 'Bambu Lab A1').trim().slice(0, 60) || 'Bambu Lab A1';
+    if (!/^[A-Z0-9-]{8,40}$/.test(serial)) throw new Error('El número de serie de Bambu no tiene un formato válido.');
+    if (!/^[A-Za-z0-9]{8}$/.test(accessCode)) throw new Error('El código de acceso LAN debe tener exactamente 8 letras o números.');
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('Windows no ofrece almacenamiento seguro para proteger el código de acceso LAN.');
+    const candidate = new BambuLanClient({ host: ip, serial, accessCode, connectTimeoutMs: 9000, statusTimeoutMs: 9000 });
+    let report;
+    try {
+      report = await candidate.getReport({ force: true, waitMs: 9000 });
+      if (!report?.print || typeof report.print !== 'object') throw new Error('La impresora ha conectado, pero no ha enviado sus datos de estado.');
+    } catch (error) {
+      candidate.close();
+      throw error;
+    }
+    const configs = readBambuConfigs();
+    const previous = configs[ip];
+    configs[ip] = { ip, serial, name, accessCode };
+    try { writeBambuConfigs(); }
+    catch (error) { if (previous) configs[ip] = previous; else delete configs[ip]; candidate.close(); throw error; }
+    const oldClient = bambuClients.get(ip);
+    if (oldClient && oldClient !== candidate) oldClient.close();
+    bambuClients.set(ip, candidate);
+    const value = normalizeBambuReport(report, { ip, serial, name });
+    directPrinterCache.set(ip, { at: Date.now(), value });
+    appendPrinterEvent(ip, value);
+    return { ok: true, ...safeBambuIdentity(configs[ip], true), status: value.status, printerFilaments: value.printerFilaments, source: value.source };
+  }
+  function listBambuPrinters() {
+    return Object.values(readBambuConfigs()).filter(config => config && config.ip && config.serial).map(config => safeBambuIdentity(config, bambuClients.get(config.ip)?.connected === true ? true : null));
+  }
+  function removeBambuPrinter(ip) {
+    const key = validatePrinterIp(ip), configs = readBambuConfigs();
+    if (!configs[key]) return { ok: true, removed: false, ip: key };
+    const client = bambuClients.get(key); if (client) client.close();
+    bambuClients.delete(key); directPrinterCache.delete(key); bambuStatusInflight.delete(key);
+    delete configs[key]; writeBambuConfigs();
+    return { ok: true, removed: true, ip: key };
+  }
   const printerEventLogFile = () => path.join(app.getPath('userData'),'printer-events.jsonl');
   function appendPrinterEvent(ip,value) {
     const status=value?.status||{},stats=status.print_stats||{},state=String(stats.state||status.webhooks?.state||'unknown'),filename=String(stats.filename||'');
@@ -320,7 +665,18 @@ if (!gotLock) {
     const timeout = setTimeout(() => controller.abort(new Error('Tiempo de espera agotado al conectar con la impresora.')), Math.max(1000, Number(options.timeout) || 6500));
     try {
       const response = await fetch(printerBase(ip) + route, { method: options.method || 'GET', headers: options.headers || {}, body: options.body, signal: controller.signal, cache: 'no-store' });
-      if (!response.ok) { let detail=''; try { detail=(await response.text()).slice(0,400); } catch (_) {} throw new Error(`Moonraker HTTP ${response.status}${detail ? ': '+detail : ''}`); }
+      if (!response.ok) {
+        // The Creality i7 can expose a hidden-style .gcode.3mf path while the
+        // stored Moonraker file omits the leading dot. Let the caller inspect
+        // only that 404 and try the safe, precomputed fallback path.
+        if (response.status === 404 && options.allowNotFound === true) { try { await response.body?.cancel(); } catch (_) {} return response; }
+        // Creality's hidden-style virtual 3MF filename may be rejected by
+        // Moonraker as HTTP 403 before path lookup. Only the exact, prevalidated
+        // dot-prefixed source path may expose this response for its no-dot retry.
+        if (response.status === 403 && options.allowHiddenPathForbidden === true) { try { await response.body?.cancel(); } catch (_) {} return response; }
+        let detail=''; try { detail=(await response.text()).slice(0,400); } catch (_) {}
+        throw new Error(`Moonraker HTTP ${response.status}${detail ? ': '+detail : ''}`);
+      }
       return response;
     } finally { clearTimeout(timeout); }
   }
@@ -460,6 +816,8 @@ if (!gotLock) {
         crealityBoxStatus=boxResponse?.result?.status?.box||null;
       } catch (_) {}
       const crealitySlots=[];
+      const crealityCfsToolSlotMap=crealityBoxStatus&&typeof crealityBoxStatus==='object'
+        ?buildCrealityCfsToolSlotMap(crealityBoxStatus.map):{};
       if(crealityBoxStatus&&typeof crealityBoxStatus==='object'){
         const materialTypes={
           '000001':'PLA','000002':'ABS','000003':'PETG','000004':'TPU',
@@ -563,18 +921,20 @@ if (!gotLock) {
           printerFilamentObjectSummary[name]=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,Array.isArray(v)?'array['+v.length+']':v===null?'null':typeof v==='object'?'object':typeof v]));
         }else if(value!==undefined)printerFilamentObjectSummary[name]=typeof value;
       }
-      const value={ok:true,online:true,printerOffline:false,status,historyTotals,historyJobs,u1Filaments,printerFilaments,filamentAdapter,extruderCount:extruderNames.length,multicolorSlotCount:crealitySlots.length||detectedMulti.length,multicolorSystemDetected:multicolorSystemDetected||crealitySlots.length>0,multicolorObjects,printerFilamentObjectNames,printerFilamentObjectSummary,crealityBoxDetected:!!crealityBoxStatus,printerStatusKeys:Object.keys(status),updatedAt:stamp,lastSuccessAt:stamp,source:'electron-direct-moonraker',printerIp:key};
+      const value={ok:true,online:true,printerOffline:false,status,historyTotals,historyJobs,u1Filaments,printerFilaments,filamentAdapter,crealityCfsToolSlotMap,extruderCount:extruderNames.length,multicolorSlotCount:crealitySlots.length||detectedMulti.length,multicolorSystemDetected:multicolorSystemDetected||crealitySlots.length>0,multicolorObjects,printerFilamentObjectNames,printerFilamentObjectSummary,crealityBoxDetected:!!crealityBoxStatus,printerStatusKeys:Object.keys(status),updatedAt:stamp,lastSuccessAt:stamp,source:'electron-direct-moonraker',printerIp:key};
       directPrinterCache.set(key,{at:Date.now(),value}); appendPrinterEvent(key,value); return value;
     })();
     directPrinterInflight.set(key,task);
     try { return await task; } finally { if(directPrinterInflight.get(key)===task) directPrinterInflight.delete(key); }
   }
 
-  function parseDirectGcode(buffer,filename) {
-    // Se analiza el archivo completo: los laminadores no comparten una cabecera
-    // única y algunos escriben metadatos adicionales después de las primeras líneas.
+  function parseDirectGcode(buffer,filename,{ source = 'Metadatos del archivo G-code completo leídos directamente de la impresora', sourceEntry = '', remotePath = '' } = {}) {
+    // Se analiza el G-code completo: Orca, Bambu Studio, Cura y otros
+    // laminadores no comparten una cabecera única. No se estiman gramos a partir
+    // de longitud, porcentaje de capas ni datos RFID.
     const text=buffer.toString('utf8');
     const lines=text.split(/\r?\n/);
+    const bambu=parseBambuGcodeMetadata(text);
     const firstValue=(patterns)=>{
       for(const pattern of patterns){const line=lines.find(x=>pattern.test(x));if(line){const m=line.match(pattern);if(m&&m[1])return m[1].trim();}}
       return '';
@@ -582,42 +942,106 @@ if (!gotLock) {
     const list=value=>String(value||'').split(/[;,]/).map(x=>x.trim()).filter(Boolean);
     const numericList=value=>list(value).map(x=>Number(String(x).replace(',','.'))).filter(x=>Number.isFinite(x)&&x>=0);
     const gramsPatterns=[
-      /^;\s*(?:total\s+)?filament\s+used\s*\[g\]\s*=\s*(.+)$/i,
+      /^;\s*total\s+filament\s+weight\s*\[g\]\s*[:=]\s*(.+)$/i,
+      /^;\s*(?:total\s+)?filament\s+used\s*\[g\]\s*[:=]\s*(.+)$/i,
       /^;\s*filament\s+(?:weight|mass)\s*(?:\[g\]|\(g\)|\(grams?\))?\s*[:=]\s*(.+)$/i,
-      /^;\s*filament_weights\s*=\s*(.+)$/i,
+      /^;\s*filament_weights\s*[:=]\s*(.+)$/i,
       /^;\s*filament\s+used\s*[:=]\s*(.+?)\s*g\b/i,
       /^;\s*material\s+weight\s*[:=]\s*(.+?)\s*g\b/i
     ];
-    let gramsRaw=firstValue(gramsPatterns), grams=numericList(gramsRaw);
-    // Cura suele indicar longitud por extrusor; no convertir mm a gramos sin
-    // conocer diámetro y densidad, porque produciría un consumo inventado.
+    const gramsRaw=bambu.gramsRaw||firstValue(gramsPatterns);
+    const grams=bambu.grams.length?bambu.grams:numericList(gramsRaw);
     if(!grams.length) throw new Error('El archivo se ha leído completo, pero no contiene metadatos de gramos reconocibles. No se estimará ni se inventará el consumo.');
-    const colorsRaw=firstValue([/^;\s*filament_colour\s*=\s*(.+)$/i,/^;\s*filament\s+colour\s*=\s*(.+)$/i,/^;\s*extruder_colour\s*=\s*(.+)$/i]);
-    const typesRaw=firstValue([/^;\s*filament_type\s*=\s*(.+)$/i,/^;\s*filament\s+type\s*=\s*(.+)$/i,/^;\s*material_type\s*=\s*(.+)$/i]);
+    const colorsRaw=firstValue([/^;\s*filament_colour\s*[:=]\s*(.+)$/i,/^;\s*filament_color\s*[:=]\s*(.+)$/i,/^;\s*filament\s+colour\s*[:=]\s*(.+)$/i,/^;\s*extruder_colour\s*[:=]\s*(.+)$/i])||bambu.colors.join(';');
+    const typesRaw=firstValue([/^;\s*filament_type\s*[:=]\s*(.+)$/i,/^;\s*filament\s+type\s*[:=]\s*(.+)$/i,/^;\s*material_type\s*[:=]\s*(.+)$/i])||bambu.types.join(';');
     const colors=list(colorsRaw),types=list(typesRaw);
-    const items=grams.map((g,i)=>{const color=String(colors[i]||colors[0]||'').trim(),material=String(types[i]||types[0]||'Filamento').trim()||'Filamento';return {extruder:i+1,material,name:`${material} ${color}`.trim(),color,colorName:color,grams:g};});
+    // Conservar el índice de filamento del laminador y los Tn presentes en el
+    // archivo. Un Tn es una herramienta lógica, no un slot físico AMS.
+    const usedGcodeTools=extractUsedGcodeTools(text);
+    const filamentExtruderMap=parseGcodeFilamentMap(text,grams.length);
+    const items=grams.map((g,i)=>{const color=String(colors[i]||'').trim(),material=String(types[i]||types[0]||'Filamento').trim()||'Filamento';return {extruder:filamentExtruderMap.extruders[i],filamentIndex:i,toolId:usedGcodeTools.has(i)?i:null,material,name:`${material} ${color}`.trim(),color,colorName:color,grams:g};});
     let thumbnailData='', bestArea=0; const re=/^;\s*thumbnail(?:\s+begin)?\s+(\d+)x(\d+)(?:\s+\d+)?\s*\r?\n([\s\S]*?)^;\s*thumbnail\s+end\s*$/gim; let m;
     while((m=re.exec(text))){const area=Number(m[1])*Number(m[2]);if(!Number.isFinite(area)||area<=bestArea)continue;const b64=m[3].split(/\r?\n/).map(x=>x.replace(/^;\s?/,'').replace(/\s/g,'')).join('');if(!/^[A-Za-z0-9+/]+={0,2}$/.test(b64))continue;try{const b=Buffer.from(b64,'base64');let mime='';if(b.length>12&&b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71)mime='image/png';else if(b.length>4&&b[0]===255&&b[1]===216)mime='image/jpeg';else if(b.length>12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP')mime='image/webp';if(mime){thumbnailData=`data:${mime};base64,${b.toString('base64')}`;bestArea=area;}}catch(_){}}
-    return {ok:true,state:'completed',progress:100,filename,items,totalGrams:Number(items.reduce((a,x)=>a+x.grams,0).toFixed(2)),thumbnailData,source:'Metadatos del archivo G-code completo leídos directamente de Moonraker',message:'Lectura completada.'};
+    const genericTimeRaw=firstValue([/^;\s*estimated\s+printing\s+time(?:\s*\([^)]*\))?\s*[:=]\s*(.+)$/i,/^;\s*total\s+estimated\s+time\s*[:=]\s*(.+)$/i,/^;\s*model\s+printing\s+time\s*[:=]\s*(.+)$/i]);
+    const estimatedTimeSeconds=bambu.estimatedTimeSeconds||0;
+    const hours=estimatedTimeSeconds>0?estimatedTimeSeconds/3600:(Number(parseGcodeDurationSeconds(genericTimeRaw))||0);
+    return {ok:true,state:'completed',progress:100,filename,items,totalGrams:Number(items.reduce((a,x)=>a+x.grams,0).toFixed(2)),hours,estimatedTimeSeconds:hours*3600,thumbnailData,source,sourceEntry,remotePath,message:'Lectura completada.'};
+  }
+  function parseGcodeDurationSeconds(raw) {
+    const value=String(raw||'').trim().toLowerCase();if(!value)return 0;
+    const tokens=[...value.matchAll(/(\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes|s|sec|secs|second|seconds)\b/g)];
+    if(tokens.length)return tokens.reduce((sum,m)=>sum+Number(m[1])*(/^d/.test(m[2])?86400:(/^(?:h|hr|hour)/.test(m[2])?3600:(/^(?:m|min|minute)/.test(m[2])?60:1))),0);
+    const clock=value.match(/^(\d+):(\d{1,2}):(\d{1,2})$/);return clock?Number(clock[1])*3600+Number(clock[2])*60+Number(clock[3]):0;
   }
   async function startDirectGcodeRead(ip,filename) {
-    const key=validatePrinterIp(ip),name=String(filename||'').split(/[\\/]/).pop().trim();
-    if(!name||name.includes('..')||name.includes('/')||name.includes('\\'))throw new Error('Nombre de G-code no válido.');
-    const jobKey=key+'|'+name.toLowerCase(), existingId=directGcodeJobsByKey.get(jobKey), existing=existingId&&directGcodeJobs.get(existingId);
+    const key=validatePrinterIp(ip),source=resolveMoonrakerGcodeSource(filename),name=source.displayFilename;
+    const jobKey=key+'|'+source.identity;
+    const existingId=directGcodeJobsByKey.get(jobKey), existing=existingId&&directGcodeJobs.get(existingId);
     if(existing&&(['reading','completed'].includes(existing.state))&&Date.now()-(existing.createdAt||0)<10*60*1000)return {ok:true,started:true,shared:true,jobId:existing.id,filename:name,direct:true};
     const id=require('node:crypto').randomBytes(16).toString('hex'), controller=new AbortController();
     const job={id,ip:key,filename:name,state:'reading',progress:0,message:'Conectando directamente con Moonraker…',controller,result:null,createdAt:Date.now()};directGcodeJobs.set(id,job);directGcodeJobsByKey.set(jobKey,id);
     const hardTimeout=setTimeout(()=>controller.abort(new Error('La lectura completa del G-code superó 300 segundos.')),300000);
     (async()=>{try{
-      const route='/server/files/gcodes/'+name.split('/').map(encodeURIComponent).join('/');
-      const response=await moonrakerFetch(key,route,{controller,timeout:300000});
+      const fetchedSource = await fetchMoonrakerGcodeSource(source, remotePath => {
+        const route='/server/files/gcodes/'+remotePath.split('/').map(encodeURIComponent).join('/');
+        return moonrakerFetch(key,route,{controller,timeout:300000,allowNotFound:true,allowHiddenPathForbidden:remotePath===source.remotePath&&source.remotePath.split('/').pop().startsWith('.')&&source.fallbackRemotePath!==source.remotePath});
+      }, () => moonrakerJson(key,'/server/files/list?root=gcodes',{timeout:15000}));
+      const response = fetchedSource.response;
       const reader=response.body?.getReader?.();if(!reader)throw new Error('No se pudo leer progresivamente la respuesta completa de Moonraker.');
       const chunks=[];let total=0;const maxBytes=512*1024*1024,contentLength=Number(response.headers?.get?.('content-length'))||0;
-      if(contentLength>maxBytes)throw new Error('El G-code supera el límite de seguridad de 512 MiB.');
-      while(true){const {done,value}=await reader.read();if(done)break;if(value?.byteLength){total+=value.byteLength;if(total>maxBytes){try{await reader.cancel();}catch(_){}throw new Error('El G-code supera el límite de seguridad de 512 MiB.');}chunks.push(Buffer.from(value));job.progress=contentLength?Math.min(90,Math.max(5,Math.floor(total*90/contentLength))):Math.min(85,Math.max(5,Math.floor(total/(total+16*1024*1024)*85)));job.message=contentLength?`Lectura del G-code completo en curso… ${job.progress}%`:`Lectura del G-code completo en curso… ${(total/1024/1024).toFixed(1)} MiB`;}}
-      const parsed=parseDirectGcode(Buffer.concat(chunks,total),name);Object.assign(job,parsed,{state:'completed',progress:100,result:parsed,controller:null});
-    }catch(error){job.state=controller.signal.aborted?'cancelled':'error';job.error=error.message||String(error);job.message=job.state==='cancelled'?'Lectura cancelada.':'No se pudo leer el G-code.';job.controller=null;}finally{clearTimeout(hardTimeout);if(job.state!=='completed'&&directGcodeJobsByKey.get(jobKey)===id)directGcodeJobsByKey.delete(jobKey);}})();
+      if(contentLength>maxBytes)throw new Error('El G-code o paquete 3MF supera el límite de seguridad de 512 MiB.');
+      while(true){const {done,value}=await reader.read();if(done)break;if(value?.byteLength){total+=value.byteLength;if(total>maxBytes){try{await reader.cancel();}catch(_){}throw new Error('El G-code o paquete 3MF supera el límite de seguridad de 512 MiB.');}chunks.push(Buffer.from(value));job.progress=contentLength?Math.min(90,Math.max(5,Math.floor(total*90/contentLength))):Math.min(85,Math.max(5,Math.floor(total/(total+16*1024*1024)*85)));job.message=contentLength?`Lectura del G-code completo en curso… ${job.progress}%`:`Lectura del G-code completo en curso… ${(total/1024/1024).toFixed(1)} MiB`;}}
+      const downloaded=Buffer.concat(chunks,total);
+      const gcode=source.archiveEntry?extractActiveGcode(downloaded,{gcodeFile:source.archiveEntry,activeName:name,plateIndex:source.plateIndex}):{buffer:downloaded,entryName:''};
+      const parsed=parseDirectGcode(gcode.buffer,name,{source:source.archiveEntry?'G-code extraído del paquete 3MF activo de Moonraker':'G-code descargado directamente de Moonraker',sourceEntry:gcode.entryName,remotePath:fetchedSource.remotePath});
+      Object.assign(job,parsed,{state:'completed',progress:100,result:parsed,controller:null});
+    }catch(error){job.state=controller.signal.aborted?'cancelled':'error';job.error=error.message||String(error);if(job.state==='error')writeLog('[Moonraker G-code] '+job.filename+' · '+job.error);job.message=job.state==='cancelled'?'Lectura cancelada.':'No se pudo leer el G-code.';job.controller=null;}finally{clearTimeout(hardTimeout);if(job.state!=='completed'&&directGcodeJobsByKey.get(jobKey)===id)directGcodeJobsByKey.delete(jobKey);}})();
     return {ok:true,started:true,jobId:id,filename:name,direct:true};
+  }
+  async function startBambuGcodeRead(ip,requestedFilename) {
+    const key=validatePrinterIp(ip),requested=String(requestedFilename||'').split(/[\\/]/).pop().trim();
+    if(!requested||requested.includes('..'))throw new Error('Nombre del trabajo Bambu no válido.');
+    const config=bambuConfigFor(key);if(!config?.accessCode)throw new Error('No hay un código LAN guardado para descargar el G-code de Bambu.');
+    const status=await getBambuStatus(key,true),print=status.status?.print_stats||{},bambu=status.status?.bambu||{};
+    const activeName=String(bambu.activeSubtaskName||print.filename||'').split(/[\\/]/).pop().trim();
+    const activeState=String(print.state||status.status?.webhooks?.state||'').toLowerCase();
+    if(!activeName)throw new Error('La Bambu está conectada, pero MQTT no ha identificado el nombre del trabajo activo.');
+    if(normalizeBambuJobName(activeName)!==normalizeBambuJobName(requested))throw new Error(`El trabajo Bambu ha cambiado: ahora está activo ${activeName}, no ${requested}. No se asociará un G-code distinto.`);
+    if(!['printing','paused','complete'].includes(activeState))throw new Error(`La Bambu no está en una impresión activa (estado: ${activeState||'desconocido'}).`);
+    const gcodeFile=String(bambu.gcodeFile||'');
+    // Distinguish repeated prints with the same filename. Prefer the printer's
+    // task/subtask IDs and G-code start timestamp; never reuse an old parsed job
+    // solely because the basename happens to match.
+    const taskIdentity=[bambu.taskId,bambu.subtaskId,bambu.gcodeStartTime,gcodeFile].filter(value=>value!==null&&value!==undefined&&String(value)!=='').join('|')||activeName.toLowerCase();
+    const jobKey=key+'|'+activeName.toLowerCase()+'|'+taskIdentity,existingId=directGcodeJobsByKey.get(jobKey),existing=existingId&&directGcodeJobs.get(existingId);
+    if(existing&&(['reading','completed'].includes(existing.state))&&Date.now()-(existing.createdAt||0)<10*60*1000)return {ok:true,started:true,shared:true,jobId:existing.id,filename:activeName,direct:true,source:'bambu-ftps'};
+    const id=require('node:crypto').randomBytes(16).toString('hex'),controller=new AbortController();
+    const job={id,ip:key,filename:activeName,state:'reading',progress:0,message:'Conectando por FTPS al almacenamiento local de Bambu…',controller,result:null,createdAt:Date.now(),source:'bambu-ftps',taskIdentity};
+    directGcodeJobs.set(id,job);directGcodeJobsByKey.set(jobKey,id);
+    const hardTimeout=setTimeout(()=>controller.abort(new Error('La descarga del G-code Bambu superó el límite de tiempo de lectura.')),360000);
+    (async()=>{try{
+      job.message='Buscando el paquete del trabajo activo en la Bambu…';job.progress=2;
+      const downloaded=await downloadActiveBambuGcode({host:key,accessCode:config.accessCode,activeName,gcodeFile,signal:controller.signal,onPhase:phase=>{if(controller.signal.aborted)return;job.progress=Math.max(job.progress,Math.min(8,job.progress+1));job.message=String(phase||'Leyendo el trabajo activo de la Bambu…');},onProgress:(received,total)=>{if(controller.signal.aborted)return;const ratio=total>0?Math.min(1,received/total):0;job.progress=Math.max(job.progress,10+Math.floor(ratio*65));job.message='Descargando la placa G-code activa desde la Bambu…';}});
+      if(controller.signal.aborted)throw controller.signal.reason||new Error('Lectura cancelada.');
+      job.progress=86;job.message='Analizando materiales, gramos y tiempo del G-code de Bambu…';
+      // Releer MQTT al finalizar evita asociar un paquete descargado al trabajo
+      // siguiente si la impresora cambió de archivo durante la transferencia.
+      const latest=await getBambuStatus(key,true),latestPrint=latest.status?.print_stats||{},latestBambu=latest.status?.bambu||{},latestFile=String(latestBambu.activeSubtaskName||latestPrint.filename||'').split(/[\\/]/).pop().trim();
+      if(normalizeBambuJobName(latestFile)!==normalizeBambuJobName(activeName))throw new Error(`La impresión Bambu cambió a ${latestFile||'otro trabajo'} durante la descarga. Se descartó el G-code para evitar asociar materiales incorrectos.`);
+      // Same basename is not sufficient: the user can print the same project
+      // twice. Compare every task identity field reported on both MQTT reads.
+      for(const field of ['taskId','subtaskId','gcodeStartTime','gcodeFile']){
+        const before=bambu[field],after=latestBambu[field];
+        if(before!==null&&before!==undefined&&String(before)!==''&&after!==null&&after!==undefined&&String(after)!==''&&String(before)!==String(after)){
+          throw new Error('La Bambu ha iniciado otro trabajo con el mismo nombre durante la descarga. Se descartó el G-code para no asociar datos de otra impresión.');
+        }
+      }
+      const parsed=parseDirectGcode(downloaded.buffer,activeName,{source:'G-code del trabajo activo descargado automáticamente por FTPS LAN de Bambu',sourceEntry:downloaded.entryName,remotePath:downloaded.remotePath});
+      if(!parsed.items.length||!parsed.totalGrams||parsed.items.every(item=>!(item.grams>0)))throw new Error('El G-code de Bambu no contiene gramos positivos por material. No se calcularán costes ni se descontará inventario.');
+      Object.assign(job,parsed,{state:'completed',progress:100,result:parsed,controller:null,projectBytes:downloaded.projectBytes,taskIdentity});
+      job.message='G-code de Bambu leído y asociado al trabajo activo.';
+    }catch(error){job.state=controller.signal.aborted?'cancelled':'error';job.error=error.message||String(error);job.message=job.state==='cancelled'?'Lectura cancelada.':'No se pudo leer automáticamente el G-code de Bambu.';job.controller=null;}finally{clearTimeout(hardTimeout);if(job.state!=='completed'&&directGcodeJobsByKey.get(jobKey)===id)directGcodeJobsByKey.delete(jobKey);}})();
+    return {ok:true,started:true,jobId:id,filename:activeName,direct:true,source:'bambu-ftps'};
   }
   async function scanDirectPrinters() {
     const prefixes=new Set();for(const entries of Object.values(os.networkInterfaces()))for(const item of entries||[]){if(item.family==='IPv4'&&!item.internal){const p=item.address.split('.');if(p.length===4)prefixes.add(p.slice(0,3).join('.'));}}
@@ -625,16 +1049,133 @@ if (!gotLock) {
     const found=[];let active=0;await new Promise(resolve=>{const pump=()=>{while(active<48&&queue.length){const ip=queue.shift();active++;const socket=new net.Socket();let done=false;const finish=async connected=>{if(done)return;done=true;socket.destroy();active--;if(connected){try{const info=await moonrakerJson(ip,'/printer/info',{timeout:1800});if(info?.result)found.push({ip,hostname:info.result.hostname||'',softwareVersion:info.result.software_version||'',state:info.result.state||'ready',online:true});}catch(_){}}if(!queue.length&&!active)resolve();else pump();};socket.setTimeout(650);socket.once('connect',()=>finish(true));socket.once('timeout',()=>finish(false));socket.once('error',()=>finish(false));socket.connect(7125,ip);}if(!queue.length&&!active)resolve();};pump();});
     return {ok:true,printers:found,ip:found[0]?.ip||'',printerInfo:found[0]||null,message:found.length?'':'No se encontraron impresoras Moonraker en la red local.'};
   }
+  ipcMain.handle('pcp-printer-event:sound', async (_event, eventKey='completed') => {
+    if (!isWindows) return {ok:false,unsupported:true};
+    const key=String(eventKey||'completed').toLowerCase();
+    // Louder native WAV is built and unit-tested independently of Electron IPC.
+    const soundResult=createPrinterEventWav(key);
+    const wav=soundResult.wav;
+    const soundPath=path.join(os.tmpdir(),`pcp-printer-event-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2,8)}.wav`);
+    try {
+      await fs.promises.writeFile(soundPath,wav);
+      const safePath=soundPath.replace(/'/g,"''");
+      const command=`$ErrorActionPreference='Stop'; $player=New-Object System.Media.SoundPlayer('${safePath}'); $player.Load(); $player.PlaySync(); $player.Dispose();`;
+      await execFileAsync('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],{windowsHide:true,timeout:10000,maxBuffer:16384});
+      return {ok:true,method:'System.Media.SoundPlayer',event:key};
+    } catch (error) {
+      console.warn('[PCP] SoundPlayer no disponible; se probará el tono nativo de Windows:',error?.message||error);
+      try {
+        const fallbackTones=PRINTER_EVENT_SOUND_PATTERNS[key]||PRINTER_EVENT_SOUND_PATTERNS.completed;
+        const beepScript=[...fallbackTones,...fallbackTones,...fallbackTones].map(({hz,ms})=>`[Console]::Beep(${hz},${ms})`).join('; Start-Sleep -Milliseconds 180; ');
+        await execFileAsync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`$ErrorActionPreference='Stop'; ${beepScript}`],{windowsHide:true,timeout:10000,maxBuffer:16384});
+        return {ok:true,method:'Windows Console.Beep fallback',event:key};
+      } catch (fallbackError) {
+        console.error('[PCP] No se pudo reproducir el aviso sonoro de impresión:',fallbackError?.message||fallbackError);
+        return {ok:false,error:String(fallbackError?.message||error?.message||'No se pudo reproducir el sonido')};
+      }
+    } finally {
+      try { await fs.promises.unlink(soundPath); } catch (_) {}
+    }
+  });
+  ipcMain.handle('pcp-notification:show', async (_event, payload={}) => {
+    if (!Notification.isSupported()) return {ok:false, unsupported:true};
+    const title=String(payload.title||APP_NAME).slice(0,180), body=String(payload.body||'').slice(0,900);
+    const notification=new Notification({title,body,silent:true});
+    notification.show();
+    return {ok:true};
+  });
+
+  // v2.0.14 — consulta de cámaras registradas Moonraker; U1 original keepalive + JPEG.
+  // Los tokens se cifran con safeStorage y nunca se guardan en localStorage.
+  const cameraMonitorLastStart = new Map();
+  function cameraTokenFile(){return path.join(app.getPath('userData'),'camera-tokens.enc');}
+  function readCameraTokens(){
+    try{const file=cameraTokenFile();if(!fs.existsSync(file)||!safeStorage.isEncryptionAvailable())return {};return JSON.parse(safeStorage.decryptString(Buffer.from(fs.readFileSync(file,'utf8'),'base64')))||{};}catch(_){return {};}
+  }
+  function writeCameraTokens(tokens){
+    if(!safeStorage.isEncryptionAvailable())throw new Error('El almacenamiento seguro de Windows no está disponible.');
+    fs.writeFileSync(cameraTokenFile(),safeStorage.encryptString(JSON.stringify(tokens)).toString('base64'),'utf8');
+  }
+  ipcMain.handle('pcp-camera:token-get',(_event,ip)=>{const key=validatePrinterIp(ip);return readCameraTokens()[key]||'';});
+  ipcMain.handle('pcp-camera:token-set',(_event,ip,token)=>{const key=validatePrinterIp(ip),value=String(token||'').trim();if(value.length>1024)throw new Error('Token demasiado largo.');const tokens=readCameraTokens();if(value)tokens[key]=value;else delete tokens[key];writeCameraTokens(tokens);return {ok:true};});
+  async function cameraStartMonitor(ip,token){
+    const key=ip+'|'+(token||''),now=Date.now(),last=cameraMonitorLastStart.get(key)||0;
+    if(now-last<7000)return {ok:true,cached:true};
+    cameraMonitorLastStart.set(key,now);
+    const wsUrl=`ws://${ip}/websocket${token?`?token=${encodeURIComponent(token)}`:''}`;
+    return await new Promise((resolve,reject)=>{
+      let settled=false,ws,commandId=Math.floor(now%1000000);
+      const finish=(err,result)=>{if(settled)return;settled=true;clearTimeout(timeout);try{ws?.close();}catch(_){};err?reject(err):resolve(result||{ok:true});};
+      const timeout=setTimeout(()=>finish(new Error('La impresora no respondió al comando de cámara.')),6000);
+      try{ws=new WebSocket(wsUrl);}catch(e){finish(e);return;}
+      ws.addEventListener('open',()=>{try{ws.send(JSON.stringify({jsonrpc:'2.0',id:commandId,method:'camera.start_monitor',params:{domain:'lan',interval:0}}));}catch(e){finish(e);}});
+      ws.addEventListener('message',ev=>{try{const msg=JSON.parse(String(ev.data));if(msg.id===commandId){if(msg.error)finish(new Error(msg.error.message||'La impresora rechazó camera.start_monitor.'));else finish(null,{ok:true,started:true});}}catch(_){} });
+      ws.addEventListener('error',()=>finish(new Error('No se pudo conectar al WebSocket de la impresora.')));
+      ws.addEventListener('close',ev=>{if(!settled&&ev.code!==1000)finish(new Error('La conexión WebSocket de cámara se cerró.'));});
+    });
+  }
+
+  // v2.0.16 — señalización WebRTC Creality K2 desde PCP, sin CORS ni cambios en impresora.
+  ipcMain.handle('pcp-camera:creality-signal', async (_event, ip, request, encryptedProtocol) => {
+    const key = validatePrinterIp(ip);
+    if (!request || typeof request !== 'object' || request.type !== 'offer' || typeof request.sdp !== 'string' || request.sdp.length > 160000) throw new Error('Oferta WebRTC no válida.');
+    if (request.token !== undefined && (typeof request.token !== 'string' || request.token.length > 2048)) throw new Error('Token de cámara no válido.');
+    const payload = Buffer.from(JSON.stringify(request), 'utf8').toString('base64');
+    const endpoint = encryptedProtocol ? `http://${key}/call/webrtc_local` : `http://${key}:8000/call/webrtc_local`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'plain/text' }, body: payload, signal: controller.signal });
+      const text = (await response.text()).trim();
+      if (!response.ok) throw new Error(`La impresora respondió HTTP ${response.status}.`);
+      if (!text || text === '{}') throw new Error('La impresora no devolvió la respuesta WebRTC.');
+      let answer; try { answer = JSON.parse(Buffer.from(text, 'base64').toString('utf8')); } catch (_) { throw new Error('Respuesta de cámara inválida.'); }
+      if (!answer || answer.type !== 'answer' || typeof answer.sdp !== 'string') throw new Error('La respuesta WebRTC no contiene SDP válido.');
+      return answer;
+    } finally { clearTimeout(timer); }
+  });
+  ipcMain.handle('pcp-camera:webcams-list',async(_event,ip)=>{const key=validatePrinterIp(ip);try{const response=await moonrakerJson(key,'/server/webcams/list',{timeout:5000});return response?.result||response||{};}catch(error){return {ok:false,error:String(error.message||error)};}});
+  ipcMain.handle('pcp-camera:bambu-frame', async (_event, rawIp) => {
+    const key = validatePrinterIp(rawIp);
+    const config = bambuConfigFor(key);
+    if (!config || !config.accessCode) throw new Error('No hay credenciales LAN guardadas para esta cámara Bambu.');
+    if (bambuCameraInflight.has(key)) return bambuCameraInflight.get(key);
+    const task = (async () => {
+      const jpeg = await bambuCameraClient.readFrame({ host: key, accessCode: config.accessCode });
+      return { ok: true, data: jpeg.toString('base64'), contentType: 'image/jpeg', capturedAt: Date.now() };
+    })();
+    bambuCameraInflight.set(key, task);
+    try { return await task; } finally { if (bambuCameraInflight.get(key) === task) bambuCameraInflight.delete(key); }
+  });
+  ipcMain.handle('pcp-camera:frame',async(_event,ip,cameraPath='/server/files/camera/monitor.jpg')=>{
+    const key=validatePrinterIp(ip),token=readCameraTokens()[key]||'';
+    const safePath=String(cameraPath||'/server/files/camera/monitor.jpg');if(!safePath.startsWith('/')||safePath.includes('..')||safePath.length>256||/[\\\r\n]/.test(safePath))throw new Error('Ruta de cámara no válida.');
+    await cameraStartMonitor(key,token);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+    try{const response=await fetch(`http://${key}${safePath}${safePath.includes('?')?'&':'?'}pcp=${Date.now()}`,{signal:controller.signal,cache:'no-store',headers:{'Cache-Control':'no-cache'}});if(!response.ok)throw new Error(`La cámara respondió HTTP ${response.status}`);const buffer=Buffer.from(await response.arrayBuffer());if(buffer.length<100||buffer.length>8*1024*1024)throw new Error('Imagen de cámara no válida.');return {ok:true,data:buffer.toString('base64'),contentType:'image/jpeg',capturedAt:Date.now()};}finally{clearTimeout(timer);}
+  });
+
   ipcMain.handle('pcp-printer:request',async(_event,ip,action,params={})=>{
     const operation=String(action||'');
-    if(operation==='discover') return scanDirectPrinters();
+    if(operation==='bambu-list') return { ok: true, printers: listBambuPrinters() };
+    if(operation==='bambu-configure') return configureBambuPrinter({ ...params, ip: params.ip || ip });
+    if(operation==='bambu-remove') return removeBambuPrinter(params.ip || ip);
+    if(operation==='discover') {
+      const discovered = await scanDirectPrinters();
+      const bambu = listBambuPrinters();
+      const merged = new Map((discovered.printers || []).map(printer => [printer.ip, printer]));
+      for (const printer of bambu) merged.set(printer.ip, printer);
+      const printers = Array.from(merged.values());
+      return { ...discovered, printers, ip: discovered.ip || printers[0]?.ip || '', message: printers.length ? '' : discovered.message };
+    }
     const job=String(params.id||'')?directGcodeJobs.get(String(params.id)):null;
     const key=validatePrinterIp(ip||job?.ip||defaultPrinterIp());
+    const bambuConfig = bambuConfigFor(key);
     switch(operation){
-      case 'config': return {ok:true,ip:key,online:null,direct:true};
-      case 'status': return directPrinterStatus(key,!!params.force);
-      case 'printer': {const info=await moonrakerJson(key,'/printer/info'),status=await directPrinterStatus(key,true),ps=status.status?.print_stats||{},wh=status.status?.webhooks||{};return {ok:true,online:true,printerOffline:false,ip:key,baseUrl:printerBase(key),name:info.result?.hostname||key,softwareVersion:info.result?.software_version||'',state:ps.state||wh.state||'ready',filename:ps.filename||'',status:status.status,direct:true};}
-      case 'gcode-start': return startDirectGcodeRead(key,params.filename);
+      case 'config': return bambuConfig ? { ok:true, ip:key, online:bambuClients.get(key)?.connected===true, direct:true, model:'Bambu Lab A1', protocol:'bambu-mqtts' } : {ok:true,ip:key,online:null,direct:true};
+      case 'status': return bambuConfig ? getBambuStatus(key,!!params.force) : directPrinterStatus(key,!!params.force);
+      case 'printer': { if (bambuConfig) { const status=await getBambuStatus(key,true),ps=status.status?.print_stats||{},wh=status.status?.webhooks||{};return { ...safeBambuIdentity(bambuConfig,true), ok:true, online:true, printerOffline:false, state:ps.state||wh.state||'ready', filename:ps.filename||'', status:status.status, printerAdapter:'bambu-lan', source:status.source }; } const info=await moonrakerJson(key,'/printer/info'),status=await directPrinterStatus(key,true),ps=status.status?.print_stats||{},wh=status.status?.webhooks||{};return {ok:true,online:true,printerOffline:false,ip:key,baseUrl:printerBase(key),name:info.result?.hostname||key,softwareVersion:info.result?.software_version||'',state:ps.state||wh.state||'ready',filename:ps.filename||'',status:status.status,direct:true};}
+      case 'gcode-start': return bambuConfig ? startBambuGcodeRead(key,params.filename) : startDirectGcodeRead(key,params.filename);
       case 'gcode-progress': {if(!job||job.ip!==key)return {ok:false,state:'error',progress:0,error:'La lectura G-code ya no está disponible.'};const {controller,...safe}=job;return safe.state==='completed'?{...safe,...safe.result}:safe;}
       case 'gcode-cancel': {if(job&&job.ip===key&&job.controller){job.controller.abort();job.state='cancelled';job.progress=0;job.message='Lectura cancelada.';for(const [jobKey,value] of directGcodeJobsByKey)if(value===job.id)directGcodeJobsByKey.delete(jobKey);}return {ok:true,cancelled:true};}
       default: throw new Error('Operación directa de impresora no permitida.');
@@ -758,7 +1299,8 @@ if (!gotLock) {
         sandbox: true,
         preload: path.join(__dirname, 'preload.cjs'),
         webSecurity: true,
-        spellcheck: true
+        spellcheck: true,
+        backgroundThrottling: false
       }
     });
 
@@ -1012,6 +1554,30 @@ if (!gotLock) {
     } catch(error) {writeLog(`[ORCA-EXTERNO] No se pudo iniciar: ${error.stack||error.message}`);return {ok:false,error:error.message};}
   });
 
+  // Read-only: obtain the selected Orca machine's actual printable polygon.
+  // MoldLab uses these live profile dimensions for all printer brands; it never writes
+  // profile settings back to Orca or changes the selected printer/filaments.
+  ipcMain.handle('pcp-orca:bed-profile', async (_event, requestedTarget = 'auto', selectionOverrides = null) => {
+    const startedAt = Date.now();
+    try {
+      const profile = await resolveSlicerBedProfileInWorker({
+        appDataPath: app.getPath('appData'),
+        roamingPath: process.env.APPDATA,
+        executablePath: orcaExecutable,
+        targetSlicer: requestedTarget,
+        selectionOverrides,
+      });
+      const elapsedMs = Date.now() - startedAt;
+      if (!profile.ok) writeLog(`[MOLDLAB/3MF] No se pudo resolver la cama (${requestedTarget}) en ${elapsedMs} ms: ${profile.error}`);
+      else writeLog(`[MOLDLAB/3MF] Cama ${profile.slicer}/${profile.printer}: ${profile.width.toFixed(2)} x ${profile.depth.toFixed(2)} mm; perfil=${profile.profilePath}; lectura=${elapsedMs} ms`);
+      return profile;
+    } catch (error) {
+      const elapsedMs = Date.now() - startedAt;
+      writeLog(`[MOLDLAB/3MF] Error leyendo el perfil de cama (${requestedTarget}) en ${elapsedMs} ms: ${error.stack || error.message}`);
+      return { ok: false, error: error?.message || 'No se pudo leer el perfil de cama del laminador seleccionado.' };
+    }
+  });
+
   ipcMain.handle('pcp-orca:detach', async () => {
     try{await runOrcaEmbed('Detach');return {ok:true};}
     catch(error){return {ok:false,error:error.message};}
@@ -1103,7 +1669,8 @@ if (!gotLock) {
     try {
       writeLog(`Inicio de ${APP_NAME} ${PUBLIC_VERSION}.`);
       updateStartupSplash('checking');
-      // v2.0.246: Electron carga el HTML local y atiende SQLite/servicios por IPC.
+      await startThermoformAssetServer();
+      // v2.0.265: Electron carga el HTML local y atiende SQLite/servicios por IPC.
       // No se inicia, consulta ni detiene ningún servidor HTTP de localhost.
       getDirectStorageDb();
       updateStartupSplash('opening');
@@ -1152,6 +1719,8 @@ if (!gotLock) {
     (async () => {
       if (orcaResizeTimer) { clearTimeout(orcaResizeTimer); orcaResizeTimer = null; }
       if (integrationInboxWatcher) { try { integrationInboxWatcher.close(); } catch (_) {} integrationInboxWatcher = null; }
+      for (const client of bambuClients.values()) { try { client.close(); } catch (_) {} }
+      bambuClients.clear();
       // No ejecutar PowerShell de separación durante el cierre: terminar el árbol
       // del proceso de Orca libera también su ventana Qt sin bloquear la salida.
       const pids = [...new Set([orcaWindowProcessId, orcaProcess?.pid, orcaExternalProcess?.pid].map(Number).filter(pid => Number.isInteger(pid) && pid > 0 && pid !== process.pid))];
@@ -1165,6 +1734,9 @@ if (!gotLock) {
       if (orcaExternalProcess && !orcaExternalProcess.killed) { try { orcaExternalProcess.kill(); } catch (_) {} }
       orcaProcess = null; orcaExternalProcess = null; orcaWindowHandle = null; orcaWindowProcessId = null;
       if (directStorageDb) { try { directStorageDb.close(); } catch (_) {} directStorageDb = null; }
+      if (thermoformAssetServer) { try { await new Promise(resolve => thermoformAssetServer.close(resolve)); } catch (_) {} thermoformAssetServer = null; thermoformAssetBaseUrl = ''; }
+      for (const server of thermoformLegacyServers.splice(0)) { try { await new Promise(resolve => server.close(resolve)); } catch (_) {} }
+      thermoformAssetPorts = [];
     })().catch(error => writeLog(`[CIERRE] Error durante la limpieza: ${error.stack || error.message}`)).finally(() => app.quit());
   });
 

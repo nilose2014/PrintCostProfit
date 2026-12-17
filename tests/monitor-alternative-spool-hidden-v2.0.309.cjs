@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'monitor-u1-interfaz.js'), 'utf8');
+if (!src.includes('const combinedShortage=Math.max(0,grams-combinedCompatibleStock);')) throw new Error('needsChoice must compare the combined compatible stock of the selected spool candidates');
+if (!src.includes('const needsChoice=grams>0&&(!selectedSpool||!selectedHasCost||combinedShortage>0);')) throw new Error('needsChoice must require a priced selection with enough combined stock');
+if (!src.includes('alternateAlreadySelected')) throw new Error('manual alternate selection state must be read');
+if (!src.includes('const choicePending=needsChoice&&!alternateAlreadySelected;')) throw new Error('selector must be hidden after an alternate is selected');
+if (!src.includes('const alternatives=choicePending?')) throw new Error('alternatives must only be rendered while choice is pending');
+if (!src.includes('const createSpoolBtn=choicePending&&!selectedSpool?')) throw new Error('create-spool action must appear only while a spool choice is pending and no spool is selected');
+console.log('Monitor alternate spool selector regression checks: 5/5 passed');

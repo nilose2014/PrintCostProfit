@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const css = fs.readFileSync(path.join(__dirname, '..', 'moldlab-workspace', 'workspace.css'), 'utf8');
+const controller = fs.readFileSync(path.join(__dirname, '..', 'moldlab-core', 'src', 'hardware', 'accessory-panel-controller.mjs'), 'utf8');
+const panelRule = css.match(/\.thermoform-accessory-panel\{([^}]+)\}/)?.[1] || '';
+assert.match(panelRule, /background:var\(--ml-panel\)/, 'hardware panel must use MoldLab light/dark theme surface');
+assert.match(panelRule, /color:var\(--ml-text\)/, 'hardware panel text must use MoldLab theme text');
+assert.doesNotMatch(panelRule, /var\(--panel|var\(--line|var\(--muted/, 'host PCP variables must not leak into MoldLab panel');
+assert.match(css, /\.thermoform-accessory-note\[hidden\]\{display:none!important\}/, 'empty-state note must never show when hidden');
+assert.match(controller, /this\.note\.hidden\s*=\s*accessories\.length\s*===\s*0/, 'empty-state visibility must follow actual accessory count');
+assert.ok(controller.includes("Herrajes configurados: {count}"), 'configured hardware count must replace stale empty-state text');
+for (const token of ['.tf-acc-controles input', '.tf-acc-controles select', '.tf-acc-eliminar']) assert.ok(css.includes(token), `missing themed control styling: ${token}`);
+console.log('PASS PCP 2.0.387: MoldLab hardware panel theme, native control styling and empty-state visibility contract.');

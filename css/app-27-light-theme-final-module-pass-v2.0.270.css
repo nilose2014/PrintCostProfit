@@ -1,4 +1,4 @@
-/* v2.0.268 — pasada de contraste final para módulos que conservaban superficies oscuras.
+/* v2.0.269 — pasada de contraste final para módulos que conservaban superficies oscuras.
    Solo actúa cuando el usuario tiene activo el tema claro. */
 body.pcp-light-theme {
   --pcp268-ink:#172b45;

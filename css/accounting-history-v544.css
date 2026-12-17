@@ -127,5 +127,5 @@ body.pcp-light-theme #accountingRows .accounting-history .acc-reference-details>
  #accountingRows .accounting-history .acc-actions button{font-size:9px!important}
 }
 
-/* v2.0.241 — canales de filamento U1 */
+/* v2.0.244 — canales de filamento U1 */
 .pcp-u1-filaments{grid-column:1/-1}.pcp-u1-filament-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pcp-u1-filament-slot{border:1px solid var(--border,#334155);border-radius:10px;padding:10px;background:rgba(15,23,42,.28);min-width:0}.pcp-u1-filament-slot header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pcp-u1-filament-slot small{display:block;color:var(--muted,#94a3b8);margin-top:6px}.pcp-u1-filament-body{margin-top:8px;overflow-wrap:anywhere}.pcp-u1-filaments .pcp-section-note{margin-top:10px;color:var(--muted,#94a3b8)}@media(max-width:900px){.pcp-u1-filament-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.pcp-u1-filament-grid{grid-template-columns:1fr}}

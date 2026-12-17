@@ -3,16 +3,30 @@
 (function(){
  'use strict';
  const $=id=>document.getElementById(id);
+ function syncMoldLabContext(){
+   const active=$('thermoformKitView')?.classList.contains('active')===true;
+   document.documentElement.classList.toggle('pcp-moldlab-open',active);
+   document.body.classList.toggle('pcp-moldlab-open',active);
+ }
  function showTab(id){
    const page=$(id); if(!page || !page.classList.contains('tab-page')) return;
    document.querySelectorAll('.tab-page').forEach(p=>p.classList.toggle('active',p===page));
    document.querySelectorAll('.tab-button').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+   syncMoldLabContext();
    try{if(id==='quotesView'&&typeof renderSavedQuotes==='function')renderSavedQuotes();}catch(e){}
    try{if(id==='clientsView'&&typeof renderClientManager==='function')renderClientManager();}catch(e){}
    try{if(id==='invoicesView'&&typeof renderSavedInvoices==='function')renderSavedInvoices();}catch(e){}
    window.scrollTo({top:0,behavior:'auto'});
  }
  document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('.tab-button[data-tab]');if(!b)return;e.preventDefault();showTab(b.dataset.tab);},true);
+ // Algunas secciones también se activan desde accesos rápidos o módulos legacy.
+ // Observamos únicamente el estado de las páginas para mantener sincronizado el monitor.
+ const pages=document.querySelectorAll('.tab-page');
+ if(typeof MutationObserver==='function'){
+   const observer=new MutationObserver(syncMoldLabContext);
+   pages.forEach(page=>observer.observe(page,{attributes:true,attributeFilter:['class']}));
+ }
+ syncMoldLabContext();
  // Recupera los campos del vendedor incluso si falla la inicialización de otro módulo.
  const sellerIds=['quoteCompany','quoteSellerEmail','quoteSellerPhone','quoteSellerAddress','quoteSellerPostalCode','quoteSellerCity','quoteSellerProvince','quoteTaxId'];
  function loadSeller(){try{const d=JSON.parse(localStorage.getItem('pcp_seller_data')||'{}');sellerIds.forEach(id=>{if($(id)&&d[id]!=null)$(id).value=d[id];});}catch(e){}}

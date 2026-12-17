@@ -1,0 +1,38 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+
+const html = read('moldlab-workspace/index.html');
+const app = read('moldlab-workspace/workspace.mjs');
+const thermoform = read('moldlab-workspace/thermoform-workspace.mjs');
+const worker = read('moldlab-core/src/automatic/automatic-thermoform.worker.mjs');
+const css = read('moldlab-workspace/workspace.css');
+const translations = read('js/traducciones.js');
+const pkg = JSON.parse(read('package.json'));
+
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+assert.match(html, /value="full" selected data-ml="Vista completa: láminas, matrices y herrajes"/);
+assert.match(html, /Paso 2 · Máquina y color/);
+assert.match(html, /Paso 3 · Herrajes/);
+assert.match(html, /Paso 4 · Diseños y descargas/);
+assert.match(thermoform, /tooling-preview-pair/);
+assert.match(thermoform, /offsetPreviewMesh/);
+assert.match(worker, /action === 'tooling-preview-pair'/);
+assert.match(thermoform, /this\.pitch = Math\.max/);
+assert.match(thermoform, /projectBed/);
+assert.match(css, /object-fit:contain;object-position:center/);
+assert.match(css, /height:clamp\(190px,28vh,300px\)/);
+assert.match(translations, /Conjunto completo: dos caras y herrajes/);
+assert.match(translations, /Vista conjunta de las dos matrices/);
+assert.match(translations, /Paso 2 · Máquina y color/);
+assert.match(translations, /Paso 3 · Herrajes/);
+assert.match(translations, /Paso 4 · Diseños y descargas/);
+assert.doesNotMatch(html, /workspace-splitter|open-offline-splitter|Separador 3D sin conexión/);
+assert.doesNotMatch(app, /splitter-offline|OFFLINE_SPLITTER_PHRASES|workspace-splitter|open-offline-splitter/);
+assert.doesNotMatch(css, /\.splitter-view|#split-preview/);
+assert.doesNotMatch(read('moldlab-core/src/index.mjs'), /offline-split-3mf/);
+assert.ok(!fs.existsSync(path.join(root, 'moldlab-workspace/splitter-offline.mjs')));
+assert.ok(!fs.existsSync(path.join(root, 'moldlab-core/src/export/offline-split-3mf.mjs')));
+console.log(`PASS PCP ${pkg.version} MoldLab viewer, image, two-face/hardware view and splitter removal`);

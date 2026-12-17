@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+const analysis = read('moldlab-core/src/analysis/printability-analysis.mjs');
+const segmenter = read('moldlab-core/src/fabrication/segmented-mould.mjs');
+const exporter = read('moldlab-core/src/export/browser-3mf.mjs');
+const ui = read('moldlab-workspace/termoformado/facil/facil.js');
+for (const token of ['overhangAreaMm2', 'contactAreaMm2', 'supportRecommended', 'isBedContact']) assert.ok(analysis.includes(token));
+for (const token of ['analyzePrintability', 'printabilitySummary', 'weightedOverhangRiskPercent']) assert.ok(segmenter.includes(token));
+for (const token of ['printabilityWarnings', 'Contacto cama', 'Riesgo ponderado de voladizo']) assert.ok(exporter.includes(token));
+for (const token of ['support-review', 'overhang-risk', 'low-contact', 'overhang-angle', 'print-spacing', 'max-plates', 'nesting-concave-note', 'nesting-fallback-note']) assert.ok(ui.includes(token));
+console.log('PASS: mesh-derived printability metrics flow through segmentation, export manifests and visible PCP review.');

@@ -1,4 +1,4 @@
-/* PCP 2.0.274 — evita que una posición horizontal residual deje fuera
+/* PCP 2.0.276 — evita que una posición horizontal residual deje fuera
    el logotipo, el menú lateral o los extremos de la aplicación. */
 (() => {
   'use strict';

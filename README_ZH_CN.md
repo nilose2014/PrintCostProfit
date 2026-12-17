@@ -1,7 +1,7 @@
 # Print Cost & Profit
 ## 3D 打印成本计算、库存与打印机管理软件
 
-**Windows 桌面版：2.0 | Linux：1.4**  
+**Windows 桌面版：2.1.0 | Linux：2.1.0**  
 开发者：Beatriz Toro Martin
 
 官方仓库：https://github.com/nilose2014/PrintCostProfit  
@@ -11,45 +11,45 @@
 
 请始终从 GitHub 官方发行页面下载。
 
-### Windows 10 / 11 — 版本 2.0
+### Windows 10 / 11 — 版本 2.1.0
 
-**安装程序 ZIP：** `PrintCostProfit-Setup-v2.0.zip`  
-[Windows 2.0 发行页面](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**安装程序 ZIP：** `PrintCostProfit-Setup-v2.1.0.exe`  
+[Windows 2.1.0 发行页面](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. 下载 ZIP 并选择**全部解压缩**。
 2. 打开解压后的文件夹。
-3. 运行 `PrintCostProfit-Setup.exe`，按照安装向导操作。
+3. 运行 `PrintCostProfit-Setup-v2.1.0.exe`，按照安装向导操作。
 
-**便携版 ZIP：** `PrintCostProfit-Portable-v2.0.zip`  
-[Windows 2.0 发行页面](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**便携版 ZIP：** `PrintCostProfit-Portable-v2.1.0.zip`  
+[Windows 2.1.0 发行页面](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. 下载 ZIP 并将其解压到固定文件夹。
 2. 在解压后的文件夹中运行 `PrintCostProfit-Portable.exe`。
 
 请勿直接从 ZIP 内运行可执行文件。请将解压后的应用文件保存在一起。
 
-### Linux — 版本 1.4
+### Linux — 版本 2.1.0
 
-[Linux 1.4 发行页面](https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-v1.4)
+[Linux 2.1.0 发行页面](https://github.com/nilose2014/PrintCostProfit/releases)
 
-**Debian / Ubuntu：** `printcostprofit_1.4.1_amd64.deb`  
-[下载 .deb](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/printcostprofit_1.4.1_amd64.deb)
+**Debian / Ubuntu：** `PrintCostProfit-2.1.0-amd64.deb`  
+[下载 .deb](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-sudo apt install ./printcostprofit_1.4.1_amd64.deb
+sudo apt install ./PrintCostProfit-2.1.0-amd64.deb
 ```
 
 也可以双击 `.deb` 文件，使用系统软件包安装程序。
 
-**AppImage：** `PrintCostProfit-Linux-x86_64.AppImage`  
-[下载 AppImage](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/PrintCostProfit-Linux-x86_64.AppImage)
+**AppImage：** `PrintCostProfit-2.1.0-amd64.AppImage`  
+[下载 AppImage](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-chmod +x PrintCostProfit-Linux-x86_64.AppImage
-./PrintCostProfit-Linux-x86_64.AppImage
+chmod +x PrintCostProfit-2.1.0-amd64.AppImage
+./PrintCostProfit-2.1.0-amd64.AppImage
 ```
 
-Linux 软件包面向 64 位 AMD64 系统。**Windows 版本为 2.0，已发布的 Linux 版本为 1.4，两者属于独立的发行版本线。**
+Linux 软件包面向 64 位 AMD64 系统。**Windows 版本为 2.1.0，已发布的 Linux 版本为 2.1.0，两者属于独立的发行版本线。**
 
 ## 2. Windows 安全提示
 
@@ -65,11 +65,11 @@ Linux 软件包面向 64 位 AMD64 系统。**Windows 版本为 2.0，已发布�
 - **切片软件集成：** 面向 Snapmaker Orca、OrcaSlicer 和 Creality Print。兼容性约为 90%，可能因版本和配置而异，不保证达到 100%。
 - **G-code 处理：** 读取可用文件信息、预计打印时间、预计材料消耗和耗材元数据。切片软件估算不一定等于打印机实际消耗。
 - **报价、发票和财务管理：** 用于整理商业单据和财务活动。
-- **本地 SQLite：** Windows 2.0 使用 SQLite 和 Electron IPC 在本地保存数据。
+- **本地 SQLite：** Windows 2.1.0 使用 SQLite 和 Electron IPC 在本地保存数据。
 
-## 4. Windows 架构 — 版本 2.0
+## 4. Windows 架构 — 版本 2.1.0
 
-Windows 2.0 从 Electron 本地文件加载界面，不再使用旧版 PowerShell HTTP 桥接架构。界面通过 IPC 与 SQLite 通信。兼容打印机通过网络使用 Moonraker 访问。Orca G-code 流程使用由 Electron 管理的本地文件监控机制。旧版 HTTP 服务器或 PowerShell 桥接说明不适用于 Windows 2.0。
+Windows 2.1.0 从 Electron 本地文件加载界面，不再使用旧版 PowerShell HTTP 桥接架构。界面通过 IPC 与 SQLite 通信。兼容打印机通过网络使用 Moonraker 访问。Orca G-code 流程使用由 Electron 管理的本地文件监控机制。旧版 HTTP 服务器或 PowerShell 桥接说明不适用于 Windows 2.1.0。
 
 ## 5. 切片软件集成
 
@@ -81,7 +81,7 @@ Windows 2.0 从 Electron 本地文件加载界面，不再使用旧版 PowerShel
 4. 按照相应软件包附带的集成说明操作。
 5. 保存配置文件，生成测试 G-code，并检查 Print Cost & Profit 是否收到可用信息。
 
-Windows 2.0 使用 Electron 管理的本地文件监控。请勿使用要求启动旧版 PowerShell HTTP 桥接程序的说明。
+Windows 2.1.0 使用 Electron 管理的本地文件监控。请勿使用要求启动旧版 PowerShell HTTP 桥接程序的说明。
 
 ## 6. 打印机网络配置
 
@@ -116,6 +116,34 @@ Windows 桌面版使用本地 SQLite 数据库。请定期备份，尤其是在�
 - **数据未保存：** 保留数据库，检查 SQLite 初始化并记录错误。不要通过删除数据来临时修复。
 - **Linux AppImage 无法启动：** 执行 `chmod +x`，从终端启动并检查错误。对于 `.deb`，检查安装和依赖提示。
 
+
+
+## 2.1.0 版本更新
+
+- 新增受支持打印机的摄像头集成，包括 Bambu Lab A1、Snapmaker U1 和 Creality 摄像头连接方式。
+- 扩展通知中心以及打印机和工作室提醒。
+- 集成 MoldLab：2D 编辑、3D 建模、盒子/托盘 Mold Studio 和热成型工具。
+- 修复了一些小问题并改进多项界面翻译。
+- Windows、Linux 和 MoldLab Core 统一为 2.1.0。
+
+## 应用截图
+
+
+![成本计算器](docs/screenshots/pcp-01-calculadora-datos.png)
+
+![打印机监控](docs/screenshots/pcp-20-monitor-impresoras.png)
+
+![打印机摄像头](docs/screenshots/pcp-26-camaras.png)
+
+![通知中心](docs/screenshots/pcp-17-centro-notificaciones.png)
+
+![MoldLab 2D 编辑器](docs/screenshots/moldlab-01-editor-2d.png)
+
+![3D 建模](docs/screenshots/moldlab-04-modelado-3d.png)
+
+![热成型](docs/screenshots/moldlab-03-termoformado.png)
+
+
 ## 11. 源代码与开发
 
 源代码：https://github.com/nilose2014/PrintCostProfit
@@ -139,5 +167,5 @@ Print Cost & Profit 按照仓库中 `LICENSE.txt` 的条件发布。重新分发
 
 报告问题时，请提供应用版本、操作系统、相关打印机和切片软件型号及版本、问题描述、完整错误信息和复现步骤。请勿提供密码、私钥或不必要的个人信息。
 
-**Print Cost & Profit — Windows 2.0 / Linux 1.4**  
+**Print Cost & Profit — Windows 2.1.0 / Linux 2.1.0**  
 由 Beatriz Toro Martin 开发。

@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const ui = fs.readFileSync(path.join(root, 'moldlab-workspace/thermoform-workspace.mjs'), 'utf8');
+const i18n = fs.readFileSync(path.join(root, 'js/traducciones.js'), 'utf8');
+assert.match(ui, /issue\?\.code \|\| issue\?\.type \|\| issue\?\.kind/);
+assert.match(ui, /Incidencia de fabricación no clasificada/);
+assert.match(ui, /issue\.regionId/);
+assert.match(ui, /renderManufacturingPreflight\(result\.physicalManufacturingPreflight, errors\)/);
+assert.match(ui, /\.\.\.\(result\.physicalManufacturingPreflight\?\.errors \|\| \[\]\),/);
+assert.match(ui, /details\.open = issues\.length > 0/);
+assert.match(ui, /Export blocked by manufacturing validation/);
+assert.match(ui, /blockingErrors,/);
+assert.match(i18n, /PCP 2\.0\.467 — detalles explícitos de errores de prevalidación/);
+assert.match(i18n, /Incidencia de fabricación no clasificada/);
+console.log('PASS PCP 2.0.472 manufacturing preflight diagnostics');

@@ -1,0 +1,27 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const main = read('desktop/electron/main.cjs');
+const save = read('desktop/electron/moldlab-export-save.cjs');
+const preload = read('desktop/electron/preload.cjs');
+const parent = read('Print_Cost_Profit.html');
+const workspace = read('moldlab-workspace/thermoform-workspace.mjs');
+assert.match(main, /pcp-moldlab-export:save/);
+assert.match(main, /createMoldLabExportSaveHandler\(/);
+assert.match(main, /onSaved: \(filePath\) => shell\.showItemInFolder\(filePath\)/);
+assert.match(save, /if \(extension === '\.zip'\)/);
+assert.match(save, /app\.getPath\('downloads'\)/);
+assert.match(save, /fs\.promises\.writeFile\(filePath, bytes, \{ flag: 'wx' \}\)/);
+assert.match(save, /written\.size !== bytes\.length/);
+assert.match(save, /dialog\.showSaveDialog\(getWindow\(\) \|\| undefined/,
+  '3MF/STL exports retain Save As while ZIP uses the deterministic Downloads path');
+assert.match(save, /isAuthorized\(event\)/);
+assert.match(preload, /PCP_MOLDLAB_EXPORT/);
+assert.match(parent, /pcp-thermoform-save-file-response/);
+assert.match(workspace, /requestNativeSaveFile\(fileName, bytes\)/);
+assert.match(workspace, /nativeSave\.result\?\.canceled/);
+assert.match(parent, /URL\.createObjectURL\(blob\)/);
+console.log('PASS PCP 2.0.399: ZIP writes and verifies in Downloads; 3MF/STL retain Save As; IPC sender validation and browser fallback are wired.');

@@ -1,0 +1,11 @@
+/* PCP MoldLab v2.0.230: palette consolidation and processing feedback */
+.tf-facil-palette-top{margin:12px 0 16px;max-width:100%;}
+.tf-facil-palette-top .tf-facil-colores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px;}
+.tf-facil-palette-top .tf-facil-color{min-width:0;max-width:100%;}
+.tf-facil-moldlab-loading{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:12px 0;border:1px solid #9dd8d1;border-radius:12px;background:linear-gradient(135deg,#eaf8f6,#f5fbfa);color:#087f78;font-weight:600;box-shadow:0 2px 8px rgba(8,127,120,.08);}
+.tf-facil-moldlab-spinner{width:22px;height:22px;border:3px solid rgba(8,127,120,.22);border-top-color:#087f78;border-radius:50%;animation:tf-moldlab-spin .8s linear infinite;flex:0 0 22px;}
+@keyframes tf-moldlab-spin{to{transform:rotate(360deg)}}
+.tf-facil-auto-plan-head button[disabled],.tf-facil-image-mould-generate[disabled]{opacity:.72;cursor:wait;}
+@media(max-width:480px){.tf-facil-palette-top .tf-facil-colores{grid-template-columns:1fr 1fr;}}
+.tf-facil-loading-button.is-loading{display:inline-flex;align-items:center;gap:10px;}
+.tf-facil-loading-button.is-loading::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:tf-moldlab-spin .75s linear infinite;flex:0 0 16px;}

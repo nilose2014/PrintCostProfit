@@ -1,4 +1,4 @@
-/* v2.0.263 — normalización final del tema claro para todos los módulos.
+/* v2.0.265 — normalización final del tema claro para todos los módulos.
    Se carga al final del documento. Solo actúa con body.pcp-light-theme. */
 :root[data-theme="light"] { color-scheme: light; }
 body.pcp-light-theme {

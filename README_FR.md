@@ -1,7 +1,7 @@
 # Print Cost & Profit
 ## Calculateur de coûts d’impression 3D, inventaire et gestion des imprimantes
 
-**Windows Desktop : 2.0 | Linux : 1.4**  
+**Windows Desktop : 2.1.0 | Linux : 2.1.0**  
 Développeuse : Beatriz Toro Martin
 
 Dépôt officiel : https://github.com/nilose2014/PrintCostProfit  
@@ -11,45 +11,45 @@ Toutes les versions : https://github.com/nilose2014/PrintCostProfit/releases
 
 Téléchargez toujours depuis les publications officielles GitHub.
 
-### Windows 10 / 11 — Version 2.0
+### Windows 10 / 11 — Version 2.1.0
 
-**ZIP de l’installateur :** `PrintCostProfit-Setup-v2.0.zip`  
-[Publication Windows 2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**ZIP de l’installateur :** `PrintCostProfit-Setup-v2.1.0.exe`  
+[Publication Windows 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. Téléchargez le ZIP et choisissez **Extraire tout**.
 2. Ouvrez le dossier extrait.
-3. Lancez `PrintCostProfit-Setup.exe` et suivez l’assistant.
+3. Lancez `PrintCostProfit-Setup-v2.1.0.exe` et suivez l’assistant.
 
-**ZIP portable :** `PrintCostProfit-Portable-v2.0.zip`  
-[Publication Windows 2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**ZIP portable :** `PrintCostProfit-Portable-v2.1.0.zip`  
+[Publication Windows 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. Téléchargez et extrayez le ZIP dans un dossier permanent.
 2. Lancez `PrintCostProfit-Portable.exe` depuis le dossier extrait.
 
 Ne lancez pas de fichier depuis le ZIP. Conservez ensemble tous les fichiers extraits.
 
-### Linux — Version 1.4
+### Linux — Version 2.1.0
 
-[Publication Linux 1.4](https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-v1.4)
+[Publication Linux 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
-**Debian / Ubuntu :** `printcostprofit_1.4.1_amd64.deb`  
-[Télécharger le .deb](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/printcostprofit_1.4.1_amd64.deb)
+**Debian / Ubuntu :** `PrintCostProfit-2.1.0-amd64.deb`  
+[Télécharger le .deb](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-sudo apt install ./printcostprofit_1.4.1_amd64.deb
+sudo apt install ./PrintCostProfit-2.1.0-amd64.deb
 ```
 
 Vous pouvez aussi double-cliquer sur le `.deb` et utiliser le gestionnaire de paquets.
 
-**AppImage :** `PrintCostProfit-Linux-x86_64.AppImage`  
-[Télécharger AppImage](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/PrintCostProfit-Linux-x86_64.AppImage)
+**AppImage :** `PrintCostProfit-2.1.0-amd64.AppImage`  
+[Télécharger AppImage](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-chmod +x PrintCostProfit-Linux-x86_64.AppImage
-./PrintCostProfit-Linux-x86_64.AppImage
+chmod +x PrintCostProfit-2.1.0-amd64.AppImage
+./PrintCostProfit-2.1.0-amd64.AppImage
 ```
 
-Les paquets Linux ciblent les systèmes AMD64 64 bits. **Windows est en version 2.0 et la publication Linux disponible est en version 1.4. Il s’agit de lignes de publication distinctes.**
+Les paquets Linux ciblent les systèmes AMD64 64 bits. **Windows et Linux partagent la version 2.1.0. Les paquets Linux ciblent AMD64 (x86_64).**
 
 ## 2. Sécurité Windows
 
@@ -65,11 +65,11 @@ Les exécutables Windows sont actuellement distribués sans certificat commercia
 - **Intégration des trancheurs :** conçue pour Snapmaker Orca, OrcaSlicer et Creality Print. La compatibilité est d’environ 90 % et varie selon la version et la configuration ; elle n’est pas garantie à 100 %.
 - **Traitement G-code :** lit les informations disponibles, le temps estimé, la consommation estimée et les métadonnées des filaments. Les estimations du trancheur ne correspondent pas nécessairement à la consommation réelle.
 - **Devis, factures et comptabilité :** outils d’organisation des documents commerciaux et de l’activité financière.
-- **SQLite local :** Windows 2.0 stocke les données localement avec SQLite et Electron IPC.
+- **SQLite local :** Windows 2.1.0 stocke les données localement avec SQLite et Electron IPC.
 
-## 4. Architecture Windows — Version 2.0
+## 4. Architecture Windows — Version 2.1.0
 
-Windows 2.0 charge l’interface depuis les fichiers locaux Electron et n’utilise plus l’ancienne passerelle HTTP PowerShell. L’interface communique avec SQLite via IPC. Les imprimantes compatibles sont accessibles sur le réseau avec Moonraker. La réception du G-code Orca utilise une surveillance locale des fichiers gérée par Electron. Les anciennes instructions relatives au serveur HTTP ou à la passerelle PowerShell ne décrivent pas Windows 2.0.
+Windows 2.1.0 charge l’interface depuis les fichiers locaux Electron et n’utilise plus l’ancienne passerelle HTTP PowerShell. L’interface communique avec SQLite via IPC. Les imprimantes compatibles sont accessibles sur le réseau avec Moonraker. La réception du G-code Orca utilise une surveillance locale des fichiers gérée par Electron. Les anciennes instructions relatives au serveur HTTP ou à la passerelle PowerShell ne décrivent pas Windows 2.0.
 
 ## 5. Intégration du trancheur
 
@@ -81,7 +81,7 @@ L’intégration vise les applications basées sur OrcaSlicer, notamment Snapmak
 4. Suivez les instructions fournies avec le paquet correspondant.
 5. Enregistrez le profil, générez un G-code de test et vérifiez la réception des informations disponibles.
 
-Windows 2.0 utilise une surveillance locale des fichiers gérée par Electron. N’utilisez pas les anciennes instructions exigeant la passerelle HTTP PowerShell.
+Windows 2.1.0 utilise une surveillance locale des fichiers gérée par Electron. N’utilisez pas les anciennes instructions exigeant la passerelle HTTP PowerShell.
 
 ## 6. Réseau de l’imprimante
 
@@ -116,6 +116,34 @@ Ne supprimez pas les données existantes. Windows et Linux ont des lignes de pub
 - **Données non enregistrées :** conservez la base, vérifiez SQLite et notez l’erreur. Ne supprimez pas les données comme solution improvisée.
 - **AppImage ne démarre pas :** exécutez `chmod +x`, lancez depuis un terminal et examinez les erreurs. Pour `.deb`, vérifiez installation et dépendances.
 
+
+
+## Nouveautés de la version 2.1.0
+
+- Ajout d’intégrations de caméras pour les imprimantes prises en charge : Bambu Lab A1, Snapmaker U1 et chemins caméra Creality.
+- Centre de notifications et alertes de l’imprimante et de l’atelier étendus.
+- MoldLab inclus : édition 2D, modélisation 3D, Mold Studio pour boîtes/plateaux et outils de thermoformage.
+- Correction de bugs mineurs et de plusieurs traductions de l’interface.
+- Windows, Linux et MoldLab Core utilisent la version 2.1.0.
+
+## Captures de l’application
+
+
+![Calculateur de coûts](docs/screenshots/pcp-01-calculadora-datos.png)
+
+![Moniteur des imprimantes](docs/screenshots/pcp-20-monitor-impresoras.png)
+
+![Caméras des imprimantes](docs/screenshots/pcp-26-camaras.png)
+
+![Centre de notifications](docs/screenshots/pcp-17-centro-notificaciones.png)
+
+![Éditeur 2D MoldLab](docs/screenshots/moldlab-01-editor-2d.png)
+
+![Modélisation 3D](docs/screenshots/moldlab-04-modelado-3d.png)
+
+![Thermoformage](docs/screenshots/moldlab-03-termoformado.png)
+
+
 ## 11. Code source et développement
 
 Code source : https://github.com/nilose2014/PrintCostProfit
@@ -139,5 +167,5 @@ Print Cost & Profit est distribué selon les conditions de `LICENSE.txt` du dép
 
 Pour signaler un problème, indiquez la version, le système, les modèles/versions d’imprimante et de trancheur si nécessaire, la description, le message complet et les étapes de reproduction. N’incluez pas de mots de passe, de clés privées ni de données personnelles inutiles.
 
-**Print Cost & Profit — Windows 2.0 / Linux 1.4**  
+**Print Cost & Profit — Windows 2.1.0 / Linux 2.1.0**  
 Développé par Beatriz Toro Martin.

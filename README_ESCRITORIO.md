@@ -1,12 +1,28 @@
-# Print Cost & Profit 2.0 — aplicación de escritorio para Windows
+# Print Cost & Profit 2.1.0 — aplicación de escritorio para Windows
 
-Esta publicación es exclusivamente para **Windows 10/11 de 64 bits**. Los tres formatos distribuidos tienen la misma versión pública: **2.0**.
+**Versión actual de publicación: 2.1.0** (Windows y Linux) · **MoldLab Core: 2.1.0**
+
+Descargas oficiales: https://github.com/nilose2014/PrintCostProfit/releases
+
+## Instalación de Windows 2.1.0
+
+1. Abre la página oficial de [GitHub Releases](https://github.com/nilose2014/PrintCostProfit/releases).
+2. Descarga `PrintCostProfit-Setup-v2.1.0.exe`.
+3. Ejecuta el instalador y acepta el aviso de Windows si aparece.
+4. Selecciona la carpeta de destino si deseas cambiar la ubicación predeterminada.
+5. Completa el asistente y abre Print Cost & Profit desde Inicio o el acceso directo.
+
+Para compilar desde el código fuente, extrae el ZIP completo en Windows y ejecuta `COMPILAR_RAPIDO_WINDOWS.bat`. El instalador esperado es `dist\PrintCostProfit-Setup-v2.1.0.exe`.
+
+# Print Cost & Profit 2.1.0 — aplicación de escritorio para Windows
+
+Esta publicación es exclusivamente para **Windows 10/11 de 64 bits**. Los paquetes de la publicación actual tienen la versión pública **2.1.0**.
 
 ## Los tres paquetes de la publicación GitHub
 
-- `PrintCostProfit-v2.0-Codigo-Fuente.zip`: código fuente completo para revisar, modificar y compilar.
-- `PrintCostProfit-Setup.exe`: instalador de Windows, con accesos directos y desinstalador.
-- `PrintCostProfit-Portable-v2.0.zip`: contiene `PrintCostProfit-Portable.exe`, que se ejecuta sin instalación.
+- Código fuente completo para revisar, modificar y compilar: disponible en el [repositorio oficial](https://github.com/nilose2014/PrintCostProfit) y en el paquete fuente de la publicación.
+- `PrintCostProfit-Setup-v2.1.0.exe`: instalador de Windows, con accesos directos y desinstalador.
+- `PrintCostProfit-Portable-v2.1.0.zip`: contiene `PrintCostProfit-Portable.exe`, que se ejecuta sin instalación.
 
 ## Compilar en Windows
 
@@ -15,7 +31,7 @@ Esta publicación es exclusivamente para **Windows 10/11 de 64 bits**. Los tres 
 3. Ejecuta `COMPILAR_ESCRITORIO_WINDOWS.bat`.
 4. Los dos ejecutables y el ZIP portable se generan en `dist`.
 
-La publicación automática de GitHub Actions compila también en `windows-latest` al crear la etiqueta `v2.0` y adjunta los tres paquetes. No se generan binarios Windows desde Linux.
+La publicación automática de GitHub Actions compila también en `windows-latest` al crear la etiqueta `v2.1.0` y adjunta los tres paquetes. No se generan binarios Windows desde Linux.
 
 ---
 
@@ -65,7 +81,7 @@ El puente local permanece activo al cerrar la ventana, ya que Orca también pued
 1. Extrae el paquete completo.
 2. Ejecuta `COMPILAR_ESCRITORIO_WINDOWS.bat`.
 3. El script instala las dependencias y genera el instalador.
-4. El resultado esperado es `dist\PrintCostProfit-Desktop-Setup-2.0.3.exe`.
+4. El resultado esperado es `dist\PrintCostProfit-Setup-v2.1.0.exe`.
 5. Instala y abre Print Cost & Profit desde el acceso directo del escritorio o del menú Inicio.
 
 La instalación es por usuario y la desinstalación no elimina los datos de `%LOCALAPPDATA%`. El instalador no está firmado digitalmente y Windows puede mostrar una advertencia de editor desconocido.

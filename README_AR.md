@@ -1,7 +1,7 @@
 # Print Cost & Profit
 ## حاسبة تكاليف الطباعة ثلاثية الأبعاد وإدارة المخزون والطابعات
 
-**Windows Desktop: الإصدار 2.0 | Linux: الإصدار 1.4**  
+**Windows Desktop: الإصدار 2.1.0 | Linux: الإصدار 2.1.0**  
 المطوّرة: Beatriz Toro Martin
 
 المستودع الرسمي: https://github.com/nilose2014/PrintCostProfit  
@@ -11,45 +11,45 @@
 
 نزّل البرنامج دائمًا من إصدارات GitHub الرسمية.
 
-### Windows 10 / 11 — الإصدار 2.0
+### Windows 10 / 11 — الإصدار 2.1.0
 
-**ملف ZIP للتثبيت:** `PrintCostProfit-Setup-v2.0.zip`  
-[إصدار Windows 2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**ملف ZIP للتثبيت:** `PrintCostProfit-Setup-v2.1.0.exe`  
+[إصدار Windows 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. نزّل ملف ZIP واختر **Extract All**.
 2. افتح المجلد المستخرج.
-3. شغّل `PrintCostProfit-Setup.exe` واتبع معالج التثبيت.
+3. شغّل `PrintCostProfit-Setup-v2.1.0.exe` واتبع معالج التثبيت.
 
-**ملف ZIP المحمول:** `PrintCostProfit-Portable-v2.0.zip`  
-[إصدار Windows 2.0](https://github.com/nilose2014/PrintCostProfit/releases/tag/v2.0)
+**ملف ZIP المحمول:** `PrintCostProfit-Portable-v2.1.0.zip`  
+[إصدار Windows 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
 1. نزّل ملف ZIP وفك ضغطه في مجلد دائم.
 2. شغّل `PrintCostProfit-Portable.exe` من المجلد المستخرج.
 
 لا تشغّل الملفات التنفيذية من داخل ZIP. احتفظ بجميع ملفات التطبيق المستخرجة معًا.
 
-### Linux — الإصدار 1.4
+### Linux — الإصدار 2.1.0
 
-[إصدار Linux 1.4](https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-v1.4)
+[إصدار Linux 2.1.0](https://github.com/nilose2014/PrintCostProfit/releases)
 
-**Debian / Ubuntu:** `printcostprofit_1.4.1_amd64.deb`  
-[تنزيل .deb](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/printcostprofit_1.4.1_amd64.deb)
+**Debian / Ubuntu:** `PrintCostProfit-2.1.0-amd64.deb`  
+[تنزيل .deb](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-sudo apt install ./printcostprofit_1.4.1_amd64.deb
+sudo apt install ./PrintCostProfit-2.1.0-amd64.deb
 ```
 
 يمكنك أيضًا النقر مرتين على ملف `.deb` واستخدام مدير الحزم.
 
-**AppImage:** `PrintCostProfit-Linux-x86_64.AppImage`  
-[تنزيل AppImage](https://github.com/nilose2014/PrintCostProfit/releases/download/linux-v1.4/PrintCostProfit-Linux-x86_64.AppImage)
+**AppImage:** `PrintCostProfit-2.1.0-amd64.AppImage`  
+[تنزيل AppImage](https://github.com/nilose2014/PrintCostProfit/releases)
 
 ```bash
-chmod +x PrintCostProfit-Linux-x86_64.AppImage
-./PrintCostProfit-Linux-x86_64.AppImage
+chmod +x PrintCostProfit-2.1.0-amd64.AppImage
+./PrintCostProfit-2.1.0-amd64.AppImage
 ```
 
-حزم Linux مخصصة لأنظمة AMD64 ذات 64 بت. **إصدار Windows هو 2.0، أما إصدار Linux المنشور فهو 1.4. وهما مساران منفصلان للإصدارات.**
+حزم Linux مخصصة لأنظمة AMD64 ذات 64 بت. **إصدار Windows هو 2.1.0، أما إصدار Linux المنشور فهو 1.4. وهما مساران منفصلان للإصدارات.**
 
 ## 2. تنبيه أمان Windows
 
@@ -65,11 +65,11 @@ chmod +x PrintCostProfit-Linux-x86_64.AppImage
 - **تكامل برامج التقطيع:** مصمم لـ Snapmaker Orca وOrcaSlicer وCreality Print. تبلغ نسبة التوافق نحو 90% وقد تختلف حسب الإصدار والإعدادات؛ ولا يُضمن التوافق بنسبة 100%.
 - **معالجة G-code:** قراءة معلومات الملف المتاحة ووقت الطباعة المقدر واستهلاك المادة المقدر وبيانات الخيوط. لا تعادل تقديرات برنامج التقطيع بالضرورة الاستهلاك الفعلي للطابعة.
 - **عروض الأسعار والفواتير والمحاسبة:** أدوات لتنظيم المستندات التجارية والأنشطة المالية.
-- **SQLite محلي:** يخزن Windows 2.0 البيانات محليًا باستخدام SQLite وElectron IPC.
+- **SQLite محلي:** يخزن Windows 2.1.0 البيانات محليًا باستخدام SQLite وElectron IPC.
 
-## 4. بنية Windows — الإصدار 2.0
+## 4. بنية Windows — الإصدار 2.1.0
 
-يحمّل Windows 2.0 الواجهة من ملفات Electron المحلية ولم يعد يستخدم جسر HTTP القديم المعتمد على PowerShell. تتواصل الواجهة مع SQLite عبر IPC. يتم الوصول إلى الطابعات المتوافقة عبر الشبكة باستخدام Moonraker. ويستخدم تدفق G-code الخاص بـ Orca مراقبة ملفات محلية تديرها Electron. لا تصف التعليمات القديمة الخاصة بخادم HTTP أو جسر PowerShell بنية Windows 2.0.
+يحمّل Windows 2.1.0 الواجهة من ملفات Electron المحلية ولم يعد يستخدم جسر HTTP القديم المعتمد على PowerShell. تتواصل الواجهة مع SQLite عبر IPC. يتم الوصول إلى الطابعات المتوافقة عبر الشبكة باستخدام Moonraker. ويستخدم تدفق G-code الخاص بـ Orca مراقبة ملفات محلية تديرها Electron. لا تصف التعليمات القديمة الخاصة بخادم HTTP أو جسر PowerShell بنية Windows 2.0.
 
 ## 5. تكامل برنامج التقطيع
 
@@ -81,7 +81,7 @@ chmod +x PrintCostProfit-Linux-x86_64.AppImage
 4. اتبع تعليمات التكامل المرفقة مع الحزمة المناسبة.
 5. احفظ ملف التعريف وأنشئ G-code تجريبيًا وتحقق من وصول المعلومات المتاحة.
 
-يستخدم Windows 2.0 مراقبة ملفات محلية تديرها Electron. لا تستخدم التعليمات القديمة التي تتطلب جسر HTTP في PowerShell.
+يستخدم Windows 2.1.0 مراقبة ملفات محلية تديرها Electron. لا تستخدم التعليمات القديمة التي تتطلب جسر HTTP في PowerShell.
 
 ## 6. شبكة الطابعة
 
@@ -116,6 +116,34 @@ chmod +x PrintCostProfit-Linux-x86_64.AppImage
 - **لا تُحفظ البيانات:** احتفظ بقاعدة البيانات وافحص تهيئة SQLite وسجّل الخطأ. لا تحذف البيانات كحل مؤقت.
 - **لا يبدأ AppImage:** نفّذ `chmod +x` وشغّله من الطرفية وراجع الأخطاء. بالنسبة إلى `.deb`، تحقق من التثبيت والاعتماديات.
 
+
+
+## أبرز ميزات الإصدار 2.1.0
+
+- إضافة تكاملات الكاميرات للطابعات المدعومة، بما في ذلك Bambu Lab A1 وSnapmaker U1 ومسارات كاميرات Creality.
+- توسيع مركز الإشعارات وتنبيهات الطابعة والورشة.
+- تضمين MoldLab لتحرير 2D والنمذجة ثلاثية الأبعاد وتصميم الصناديق والقوالب وأدوات التشكيل الحراري.
+- إصلاح أخطاء صغيرة وتحسين ترجمات متعددة للواجهة.
+- إصدار Windows وLinux وMoldLab Core هو 2.1.0.
+
+## لقطات من التطبيق
+
+
+![حاسبة التكلفة](docs/screenshots/pcp-01-calculadora-datos.png)
+
+![مراقبة الطابعات](docs/screenshots/pcp-20-monitor-impresoras.png)
+
+![كاميرات الطابعات](docs/screenshots/pcp-26-camaras.png)
+
+![مركز الإشعارات](docs/screenshots/pcp-17-centro-notificaciones.png)
+
+![محرر MoldLab ثنائي الأبعاد](docs/screenshots/moldlab-01-editor-2d.png)
+
+![النمذجة ثلاثية الأبعاد](docs/screenshots/moldlab-04-modelado-3d.png)
+
+![التشكيل الحراري](docs/screenshots/moldlab-03-termoformado.png)
+
+
 ## 11. الشيفرة المصدرية والتطوير
 
 الشيفرة المصدرية: https://github.com/nilose2014/PrintCostProfit
@@ -139,5 +167,5 @@ npm run dist:win
 
 عند الإبلاغ عن مشكلة، اذكر إصدار التطبيق ونظام التشغيل وطرازات وإصدارات الطابعة وبرنامج التقطيع عند الحاجة، ووصف المشكلة ورسالة الخطأ كاملة وخطوات إعادة حدوثها. لا ترفق كلمات مرور أو مفاتيح خاصة أو بيانات شخصية غير ضرورية.
 
-**Print Cost & Profit — Windows 2.0 / Linux 1.4**  
+**Print Cost & Profit — Windows 2.1.0 / Linux 2.1.0**  
 تطوير Beatriz Toro Martin.

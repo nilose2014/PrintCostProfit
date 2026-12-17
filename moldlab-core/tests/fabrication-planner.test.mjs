@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {planSplitGrid,planRegistrationConnectors,generateScrewPattern} from '../src/fabrication/split-planner.mjs';
+test('split planner creates printer-envelope cells',()=>{const p=planSplitGrid({bounds:{min:[0,0,0],max:[450,300,100]},printerBed:[220,220,250],clearance:5});assert.equal(p.totalParts,p.parts.length);assert.ok(p.totalParts>1);assert.ok(p.parts.every(q=>q.size.every(v=>v<=210+1e-9)))});
+test('connector planner places configurable registration points',()=>{const p=planRegistrationConnectors({bounds:{min:[0,0,0],max:[100,80,20]},splitAxis:'x',count:4,diameter:5,clearance:.2});assert.equal(p.count,4);assert.equal(p.connectors[0].holeDiameterMm,5.4)});
+test('screw pattern includes edge and intermediate points',()=>{const p=generateScrewPattern({width:100,depth:80,edgeInset:10,spacing:30});assert.ok(p.length>=8);assert.ok(p.every(q=>Math.abs(q.x)<=40&&Math.abs(q.y)<=30))});

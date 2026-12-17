@@ -1,4 +1,20 @@
-# Print Cost & Profit — Windows desktop application (v2.0.3)
+# Print Cost & Profit 2.1.0 — Windows desktop application
+
+**Current release: 2.1.0** (Windows and Linux) · **MoldLab Core: 2.1.0**
+
+Official downloads: https://github.com/nilose2014/PrintCostProfit/releases
+
+## Windows 2.1.0 installation
+
+1. Open the official [GitHub Releases](https://github.com/nilose2014/PrintCostProfit/releases) page.
+2. Download `PrintCostProfit-Setup-v2.1.0.exe`.
+3. Run the installer and approve the Windows prompt if shown.
+4. Choose the destination folder if you want to change the default location.
+5. Complete the wizard and launch Print Cost & Profit from Start or the desktop shortcut.
+
+To build from source, extract the complete ZIP on Windows and run `COMPILAR_RAPIDO_WINDOWS.bat`. The expected installer is `dist\PrintCostProfit-Setup-v2.1.0.exe`.
+
+## Desktop application background
 
 This build opens Print Cost & Profit in its own desktop window, without browser tabs, an address bar or an external browser. The existing HTML/CSS/JavaScript interface is hosted in Electron; application features are not being rewritten or duplicated.
 
@@ -24,7 +40,7 @@ The desktop app checks that the server responding on port 8700 belongs to the sa
 1. Extract the complete package.
 2. Run `COMPILAR_ESCRITORIO_WINDOWS.bat`.
 3. The script installs dependencies and builds the installer.
-4. Expected output: `dist\PrintCostProfit-Desktop-Setup-2.0.3.exe`.
+4. Expected output: `dist\PrintCostProfit-Setup-v2.1.0.exe`.
 5. Install and launch from the desktop or Start menu shortcut.
 
 Installation is per-user. Uninstalling does not remove data from `%LOCALAPPDATA%`. The installer is not digitally signed, so Windows may show an unknown-publisher warning.

@@ -41,3 +41,9 @@
 html[dir="rtl"] .pcp-notification-panel{right:auto;left:22px}
 html[dir="rtl"] .pcp-notification-item.priority-high:not(.is-resolved){box-shadow:inset -3px 0 0 rgba(238,166,76,.75)}
 @media(max-width:700px){html[dir="rtl"] .pcp-notification-panel{left:10px;right:auto}}
+
+.pcp-event-speech-volume{display:grid;gap:6px;margin:12px 0;color:var(--txt,#e8eef8);font-size:12px;font-weight:650}
+.pcp-event-speech-volume-control{display:flex;align-items:center;gap:12px;max-width:440px}
+.pcp-event-speech-volume input[type="range"]{flex:1;min-width:120px;accent-color:#31c8e9;cursor:pointer}
+.pcp-event-speech-volume output{min-width:46px;text-align:right;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.pcp-event-speech-volume small{color:var(--muted,#aabbd0);font-weight:450;line-height:1.45}

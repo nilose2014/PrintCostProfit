@@ -34,8 +34,8 @@
    const prev=map.get(p.ip)||{};
    // SQLite conserva solo identidad estable. online/state cambian durante cada
    // sondeo y pertenecen a memoria, nunca a la lista persistente de impresoras.
-   const next={...prev,ip:p.ip,hostname:p.hostname||prev.hostname||'',softwareVersion:p.softwareVersion||prev.softwareVersion||'',model:p.model||prev.model||''};
-   if(!prev.ip||next.hostname!==prev.hostname||next.softwareVersion!==prev.softwareVersion||next.model!==prev.model)identityChanged=true;
+   const next={...prev,ip:p.ip,hostname:p.hostname||prev.hostname||'',softwareVersion:p.softwareVersion||prev.softwareVersion||'',model:p.model||prev.model||'',protocol:p.protocol||prev.protocol||'',printerAdapter:p.printerAdapter||prev.printerAdapter||''};
+   if(!prev.ip||next.hostname!==prev.hostname||next.softwareVersion!==prev.softwareVersion||next.model!==prev.model||next.protocol!==prev.protocol||next.printerAdapter!==prev.printerAdapter)identityChanged=true;
    // El estado vivo se conserva para la interfaz sin convertirlo en una escritura.
    next.online=p.online!==undefined?p.online:prev.online;
    next.state=p.state||prev.state||'';
@@ -43,14 +43,14 @@
   });
   savedPrinters=Array.from(map.values());
   if(!storageReady||!identityChanged)return;
-  const stable=savedPrinters.map(p=>({ip:p.ip,hostname:p.hostname||'',softwareVersion:p.softwareVersion||'',model:p.model||''}));
+  const stable=savedPrinters.map(p=>({ip:p.ip,hostname:p.hostname||'',softwareVersion:p.softwareVersion||'',model:p.model||'',protocol:p.protocol||'',printerAdapter:p.printerAdapter||''}));
   try{localStorage.setItem(DISCOVERED_KEY,JSON.stringify(stable));}catch(e){say(tr('No se pudo guardar la lista de impresoras: {message}',{message:e.message}));}
  };
 
  const req=async(url,ms=20000)=>{if(window.PCP_PRINTER_DIRECT&&new URL(url,location.href).pathname.startsWith('/api/u1/'))return window.PCP_PRINTER_DIRECT.fetch(url);const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{cache:'no-store',signal:c.signal})}finally{clearTimeout(t)}};
  function render(printers,selected){
- const previous=[...readSaved(),...Array.from(select.options).filter(o=>o.value).map(o=>({ip:o.value,hostname:o.dataset.hostname||o.textContent.split(' · ')[1]||'',softwareVersion:o.dataset.softwareVersion||''}))];
- const merged=new Map();previous.forEach(p=>merged.set(p.ip,p));(printers||[]).forEach(p=>{const old=merged.get(p.ip)||{};merged.set(p.ip,{...old,...p,hostname:p.hostname||old.hostname,softwareVersion:p.softwareVersion||old.softwareVersion})});
+ const previous=[...readSaved(),...Array.from(select.options).filter(o=>o.value).map(o=>({ip:o.value,hostname:o.dataset.hostname||o.textContent.split(' · ')[1]||'',softwareVersion:o.dataset.softwareVersion||'',model:o.dataset.model||'',protocol:o.dataset.protocol||'',printerAdapter:o.dataset.printerAdapter||''}))];
+ const merged=new Map();previous.forEach(p=>merged.set(p.ip,p));(printers||[]).forEach(p=>{const old=merged.get(p.ip)||{};merged.set(p.ip,{...old,...p,hostname:p.hostname||old.hostname,softwareVersion:p.softwareVersion||old.softwareVersion,model:p.model||old.model,protocol:p.protocol||old.protocol,printerAdapter:p.printerAdapter||old.printerAdapter})});
  const list=Array.from(merged.values());saveDiscovered(list);select.innerHTML='';
  if(!list.length){select.add(new Option(tr('No se han encontrado impresoras'),''));return}
  select.add(new Option(tr('Selecciona una impresora…'),''));
@@ -60,7 +60,7 @@
   const safeModel=/^[\p{L}\p{N} ._-]{2,40}$/u.test(rawName)&&!/(dirty|unknown|offline|sin conexión)/i.test(rawName)?rawName:'';
   const displayName=alias||safeModel||('Impresora · '+p.ip);
   const label=displayName;
-  const o=new Option(label,p.ip);o.dataset.hostname='';o.dataset.softwareVersion='';o.dataset.displayName=displayName;select.add(o)});
+  const o=new Option(label,p.ip);o.dataset.hostname=p.hostname||'';o.dataset.softwareVersion=p.softwareVersion||'';o.dataset.model=p.model||'';o.dataset.protocol=p.protocol||'';o.dataset.printerAdapter=p.printerAdapter||'';o.dataset.displayName=displayName;select.add(o)});
  if(selected&&list.some(p=>p.ip===selected))select.value=selected;syncQuickSelect();
 }
 async function useIp(ip){
@@ -124,7 +124,7 @@ async function useIp(ip){
     const r=await req(root()+'/api/u1/printer?ip='+encodeURIComponent(current||ipInput.value.trim())+'&t='+Date.now(),6000),d=await r.json();
     if(r.ok&&d.ok&&d.ip){
      current=d.ip;verified=d;ipInput.value=d.ip;
-     saveDiscovered([{ip:d.ip,hostname:d.name||'',softwareVersion:d.softwareVersion||'',online:d.online!==false,state:d.online===false?'offline':'ready'}]);
+     saveDiscovered([{ip:d.ip,hostname:d.name||'',softwareVersion:d.softwareVersion||'',model:d.model||'',protocol:d.protocol||'',printerAdapter:d.printerAdapter||'',online:d.online!==false,state:d.online===false?'offline':'ready'}]);
     }
    }catch(_){}
   }

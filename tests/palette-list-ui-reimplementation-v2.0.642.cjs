@@ -1,0 +1,31 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const ui = read('moldlab-core/src/editor/palette-list-ui.mjs');
+const controller = read('moldlab-core/src/editor/color-palette-controller.mjs');
+const index = read('moldlab-core/src/index.mjs');
+const pkg = JSON.parse(read('package.json'));
+const core = JSON.parse(read('moldlab-core/package.json'));
+
+assert.match(ui, /function materialize\(/);
+assert.match(ui, /function descriptor\(/);
+assert.match(ui, /function switchDescription\(/);
+assert.match(ui, /function swatchDescription\(/);
+assert.match(ui, /function groupSwatchDescription\(/);
+assert.match(ui, /export function createPaletteListUI\(/);
+assert.match(ui, /translate\('tf\.l\.cambiar-color'/);
+assert.match(ui, /translate\('tf\.l\.mas-acciones'/);
+assert.match(ui, /aria-controls/);
+assert.match(ui, /aria-expanded/);
+assert.match(ui, /textContent/);
+assert.doesNotMatch(ui, /li\.append\(sw,\s*nom\)|nom\.append\(b\)|fl\.addEventListener\('click'/,
+  'legacy imperative row/group construction must not be reintroduced');
+assert.ok(controller.includes(`palette-list-ui.mjs?build=${pkg.version}`), 'controller must use the active runtime cache key');
+assert.ok(index.includes(`palette-list-ui.mjs?build=${pkg.version}`), 'Core index must use the active runtime cache key');
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+assert.equal(core.version, pkg.version, 'MoldLab Core version must match the PCP release');
+assert.ok(pkg.scripts['test:moldlab-palette-feedback']?.includes('palette-list-ui-reimplementation.test.mjs'));
+console.log(`PASS PCP ${pkg.version}: palette list/group DOM is produced by MoldLab declarative rendering, not the inherited imperative list builder.`);

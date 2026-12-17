@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+const layout = read('moldlab-core/src/fabrication/print-layout.mjs');
+const segmenter = read('moldlab-core/src/fabrication/segmented-mould.mjs');
+const integrationTest = read('moldlab-core/tests/polygon-nesting.test.mjs');
+for (const token of ['convexHull2D', 'createSolidPrintFootprint', 'normaliseFootprintPolygon', 'polygonsSeparate', 'concave-outline-polygon-distance']) assert.ok(layout.includes(token), `Missing polygon nesting feature ${token}`);
+for (const token of ['createSolidPrintFootprint', 'createSolidConcavePrintFootprint', 'footprintPolygonMm', 'planPrintPlates']) assert.ok(segmenter.includes(token), `Missing segmentation link ${token}`);
+assert.ok(integrationTest.includes('bounding rectangles overlap'));
+assert.ok(read('moldlab-core/src/index.mjs').includes('createSolidPrintFootprint'));
+console.log('PASS: polygon-derived mesh footprints and SAT nesting are connected to segmented mould plate planning.');

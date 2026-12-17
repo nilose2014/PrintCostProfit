@@ -1,697 +1,122 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Manual de Print Cost &amp; Profit</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-<style>
-:root{color-scheme:dark;--bg:#081326;--panel:#12243d;--line:#294766;--text:#eaf3ff;--muted:#aac0dc;--accent:#55d6c5}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#081326,#101d3c);color:var(--text);font:16px/1.7 Segoe UI,Arial,sans-serif}
-main{max-width:1050px;margin:34px auto;padding:36px 46px;background:rgba(18,36,61,.96);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0006}
-h1,h2,h3{line-height:1.25;color:#fff}h1{font-size:2.1rem;border-bottom:1px solid var(--line);padding-bottom:18px}h2{margin-top:2.1em;color:#7fe4dc}a{color:#79dcd5}code,pre{background:#09182c;border-radius:6px}code{padding:.15em .35em}pre{padding:16px;overflow:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:9px 12px;text-align:start}blockquote{border-inline-start:3px solid var(--accent);margin-inline:0;padding-inline:18px;color:var(--muted)}img{max-width:100%;height:auto;border-radius:10px}li{margin:.35em 0}.doc-top{color:var(--muted);font-size:.85rem;margin-bottom:18px}
-@media(max-width:700px){main{margin:0;padding:22px;border-radius:0}body{font-size:15px}}
-</style>
-<style id="pcp-doc-v207">
-html,body{background:#081426!important;color:#e8f2ff!important}
-body{max-width: min(1180px, calc(100% - 48px))!important;margin:0 auto!important;padding:34px 24px 60px!important;font:16px/1.72 "Segoe UI",Arial,sans-serif!important;hyphens:auto}
-main{max-width:100%!important}
-h1,h2,h3,h4{color:#64ddd7!important;line-height:1.25}
-h1.title{font-size:2.15rem!important;color:#f4f8ff!important}
-p,li,td,th{color:#e0ebfa!important}
-a{color:#65dcd7!important}
-a:visited{color:#9bbcff!important}
-code,pre{background:#10233d!important;color:#d9eaff!important;border-radius:7px;padding:2px 5px}
-img{display:block;max-width:min(100%,900px)!important;height:auto!important;margin:18px auto!important;border:1px solid #34506f;border-radius:12px;background:#10233d;box-shadow:0 8px 24px #0005}
-.doc-image-fallback{width:min(100%,900px);min-height:180px;margin:18px auto;padding:24px;display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid #34506f;border-radius:12px;background:linear-gradient(135deg,#10233d,#172a49);color:#bcd2e9}
-.doc-image-fallback svg{width:86px;height:86px;flex:none}
-.doc-image-fallback strong{display:block;color:#64ddd7;font-size:1.05rem}
-.doc-top{color:#7ee5df!important;border-bottom:1px solid #284361;padding-bottom:12px;margin-bottom:24px}
-table{display:block;max-width:100%;overflow-x:auto}
-blockquote{border-left:3px solid #45c9c7!important;color:#bfd1e5!important}
-hr{background:#2b4564!important}
-@media(max-width:700px){body{max-width:100%!important;padding:18px 14px 40px!important;font-size:15px!important}h1.title{font-size:1.7rem!important}}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('img').forEach(function(img){
-  img.addEventListener('error',function(){
-   if(img.dataset.pcpFallback)return;img.dataset.pcpFallback='1';
-   var box=document.createElement('div');box.className='doc-image-fallback';
-   var svg='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="18" width="76" height="62" rx="9" fill="#173b5d" stroke="#55d7d2" stroke-width="3"/><path d="M25 65l17-18 12 12 10-11 12 17" fill="none" stroke="#72e2d9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="34" r="6" fill="#f0b65a"/></svg>';
-   var label=document.createElement('div');var strong=document.createElement('strong');strong.textContent=img.alt||'Print Cost & Profit';label.appendChild(strong);
-   var small=document.createElement('span');small.textContent='Ilustración del apartado';label.appendChild(small);
-   box.innerHTML=svg;box.appendChild(label);img.replaceWith(box);
-  },{once:true});
-  if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));
- });
-});
-</script>
-
-</head>
-<body><main><div class="doc-top">Print Cost &amp; Profit · Manual de Print Cost & Profit</div>
-<header id="title-block-header">
-<h1 class="title">Manual de Print Cost &amp; Profit</h1>
-</header>
-<p>****# Instalación rápida</p>
-<p>Elige el paquete correspondiente a tu sistema operativo:</p>
-<h3 id="windows-10--11--versión-estable-v12">Windows 10 / 11 — versión
-estable v1.2</h3>
+<!doctype html>
+<html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Español — Print Cost & Profit</title><style>
+:root{color-scheme:light;--ink:#17263a;--muted:#607187;--line:#dce5ef;--surface:#fff;--accent:#087f85;--soft:#f3f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1f5f9;color:var(--ink);font:15px/1.72 "Segoe UI",Arial,sans-serif}
+main{max-width:1180px;margin:26px auto;padding:42px 54px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(24,44,68,.08)}
+h1,h2,h3,h4{line-height:1.28;color:#1c314c;margin:1.45em 0 .58em}h1{font-size:2.1rem;margin-top:0;border-bottom:1px solid var(--line);padding-bottom:16px}h2{font-size:1.55rem;border-bottom:1px solid #e8eef4;padding-bottom:9px}h3{font-size:1.2rem;color:#24516a}h4{font-size:1.05rem}
+p{margin:.65em 0}a{color:#087d91;text-decoration:none}a:hover{text-decoration:underline}img{display:block;max-width:100%;height:auto;margin:18px auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 18px rgba(20,40,60,.08)}
+figure{margin:22px 0}blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid #49a8ad;background:#f1f8f8;color:#42596e}
+code{font: .9em Consolas,monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{overflow:auto;padding:16px;background:#17263a;color:#ecf4fb;border-radius:10px}pre code{padding:0;background:none;color:inherit}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf4f8}hr{border:0;border-top:1px solid var(--line);margin:28px 0}ul,ol{padding-left:1.6em}li{margin:.3em 0}.langbar{position:sticky;top:0;z-index:5;padding:11px 20px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);text-align:center;font-size:13px}.langbar a{display:inline-block;margin:2px 7px}
+@media(max-width:760px){main{margin:0;padding:24px 18px;border-radius:0;border-width:0}.langbar{position:static}}
+html[dir="rtl"] body{text-align:right}html[dir="rtl"] blockquote{border-left:0;border-right:4px solid #49a8ad;padding-left:12px;padding-right:18px}html[dir="rtl"] ul,html[dir="rtl"] ol{padding-left:0;padding-right:1.6em}html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+</style></head>
+<body><nav class="langbar" aria-label="Language"><a href="documentacion-es.html">Español</a> · <a href="documentacion-en.html">English</a> · <a href="documentacion-fr.html">Français</a> · <a href="documentacion-de.html">Deutsch</a> · <a href="documentacion-it.html">Italiano</a> · <a href="documentacion-pl.html">Polski</a> · <a href="documentacion-ar.html">العربية</a> · <a href="documentacion-zh-CN.html">简体中文</a></nav><main><h1>Print Cost &amp; Profit</h1>
+<h2>Calculadora de costes de impresión 3D, gestión de impresoras y MoldLab</h2>
+<p><strong>Windows de escritorio: versión 2.1.0</strong><br />
+<strong>Linux de escritorio: versión 2.1.0 (AMD64)</strong></p>
+<p><a href="documentacion-en.html">English</a> · <a href="documentacion-fr.html">Français</a> · <a href="documentacion-de.html">Deutsch</a> · <a href="documentacion-it.html">Italiano</a> · <a href="documentacion-pl.html">Polski</a> · <a href="documentacion-ar.html">العربية</a> · <a href="documentacion-zh-CN.html">繁體中文</a> · <a href="documentacion-zh-CN.html">简体中文</a></p>
+<p>Print Cost &amp; Profit (PCP) es una aplicación de escritorio para controlar los costes y la rentabilidad de la impresión 3D. Reúne calculadora, perfiles de impresoras, inventario de filamentos, monitor, cámaras, avisos, clientes, presupuestos, facturas, pedidos, contabilidad, mantenimiento e integración con laminadores. Incluye además <strong>MoldLab</strong>, un conjunto de herramientas para crear y preparar diseños 2D y modelos 3D, moldes y piezas para termoformado.</p>
+<p><strong>Desarrolladora:</strong> Beatriz Toro Martin<br />
+<strong>Repositorio:</strong> <a href="https://github.com/nilose2014/PrintCostProfit">https://github.com/nilose2014/PrintCostProfit</a><br />
+<strong>Descargas oficiales:</strong> <a href="https://github.com/nilose2014/PrintCostProfit/releases">https://github.com/nilose2014/PrintCostProfit/releases</a></p>
+<blockquote>
+<p><strong>Nota de versión y capturas:</strong> esta documentación describe las ediciones de escritorio Windows y Linux publicadas como <strong>2.1.0</strong>. Las capturas se han conservado sin editar y corresponden al paquete de referencia facilitado; ilustran los apartados y funciones que aparecen en ellas. Esta actualización modifica únicamente los README y sus imágenes: no cambia el código, los metadatos de versión ni los ejecutables.</p>
+</blockquote>
+<hr />
+<h2>2. Print Cost &amp; Profit — guía completa de funciones</h2>
+<p>PCP reúne el flujo habitual de un taller de impresión 3D: calcular un trabajo, registrar material y otros costes, preparar documentos para clientes, supervisar máquinas, controlar existencias y revisar el resultado económico. La información que muestra el monitor o una cámara depende de la impresora, el firmware, los servicios de red y los permisos disponibles.</p>
+<h3>2.1. Panel principal y accesos rápidos</h3>
+<p>La pantalla de inicio ofrece una visión general del taller: estado de las impresoras, filamento disponible, avisos, tasaciones recientes y accesos directos a las tareas habituales. Desde aquí se puede pasar a la calculadora, clientes, pedidos, stock, contabilidad y monitorización.</p>
+<p><img src="../docs/screenshots/pcp-03-panel-principal.png" alt="Panel principal de PCP" /></p>
+<h3>2.2. Calculadora de costes — ventas y uso personal</h3>
+<p>La calculadora dispone de dos flujos diferenciados: un cálculo completo orientado a ventas y un modo personal para registrar el gasto de producción sin tratarlo como una venta a un cliente. Puedes cargar un G-code de un laminador compatible o introducir los datos manualmente. Permite identificar la pieza, adjuntar una imagen de referencia y añadir varias entradas de filamento o material por color.</p>
+<p>El cálculo puede tener en cuenta el consumo y precio del filamento, electricidad, potencia de la impresora, mantenimiento y recambios por hora, amortización procedente del perfil de impresora, posprocesado, mano de obra, montaje, pintura y acabados, embalaje y otros costes por unidad o trabajo. Después puedes revisar coste total, coste por unidad, precio de venta, beneficio y margen estimados. Al guardar una tasación puedes decidir si también debe generar un movimiento en Contabilidad.</p>
+<p><img src="../docs/screenshots/pcp-01-calculadora-datos.png" alt="Datos de la calculadora" /></p>
+<p><img src="../docs/screenshots/pcp-02-calculadora-resultados.png" alt="Resultados y rentabilidad" /></p>
+<h3>2.3. G-code, datos del laminador e historial de tasaciones</h3>
+<p>Cuando el archivo contiene los metadatos compatibles, PCP puede leer el nombre del trabajo, el tiempo estimado, el consumo de filamento/material y la información de color. El desglose puede incluir el material de la pieza, soportes, torre de limpieza y purgas según las estadísticas del laminador. Son estimaciones proporcionadas por el laminador, no una medición física del material realmente gastado. Las tasaciones se pueden guardar, recuperar, buscar, ordenar y comparar para estudiar diferencias de costes y rentabilidad.</p>
+<p><img src="../docs/screenshots/pcp-05-historial-calculos.png" alt="Historial de tasaciones" /></p>
+<p><img src="../docs/screenshots/pcp-14-rentabilidad-avanzada.png" alt="Rentabilidad avanzada" /></p>
+<h3>2.4. Perfiles de impresora y costes de máquina</h3>
+<p>Los perfiles guardan los parámetros económicos asociados a cada equipo: identificación de la impresora y valores configurados de compra/amortización, funcionamiento y mantenimiento. Seleccionar el perfil correcto ayuda a no mezclar los costes de distintas máquinas. PCP también dispone de opciones de conexión para protocolos de red compatibles e integraciones específicas de determinados equipos.</p>
+<p><img src="../docs/screenshots/pcp-04-perfiles-impresoras.png" alt="Perfiles de impresora" /></p>
+<h3>2.5. Clientes y documentación comercial</h3>
+<p>La agenda de clientes guarda información reutilizable del cliente y sus datos de facturación o entrega. Los clientes registrados se pueden seleccionar desde presupuestos, pedidos y facturas, evitando introducir los mismos datos repetidamente. El presupuesto puede partir de una tasación guardada o de los datos actuales de la calculadora, generar el documento para el cliente y permitir su impresión o salida en PDF. La vista del presupuesto para el cliente no muestra los costes internos ni el margen de PCP.</p>
+<p>Los pedidos organizan encargos y entregas, relacionando cada pedido con una tasación o presupuesto guardado y permitiendo preparar desde allí un presupuesto o factura. El apartado de facturas guarda los documentos, propone numeración correlativa editable y permite configurar vencimientos y opciones de impuestos por país cuando están disponibles. Antes de emitir documentos, revisa siempre los impuestos y requisitos legales aplicables en tu zona.</p>
+<p><img src="../docs/screenshots/pcp-07-clientes.png" alt="Agenda de clientes" /></p>
+<p><img src="../docs/screenshots/pcp-08-presupuestos.png" alt="Gestión de presupuestos" /></p>
+<p><img src="../docs/screenshots/pcp-09-presupuesto-pdf.png" alt="Vista PDF del presupuesto" /></p>
+<p><img src="../docs/screenshots/pcp-15-pedidos.png" alt="Gestión de pedidos" /></p>
+<p><img src="../docs/screenshots/pcp-11-facturas.png" alt="Gestión de facturas" /></p>
+<h3>2.6. Inventario de filamento y bobinas</h3>
+<p>El stock registra bobinas y materiales, incluyendo tipo de material, marca, color, código de color, cantidad restante y precio por kilogramo. Puedes dar de alta bobinas, actualizar su cantidad y utilizar la información como referencia en los siguientes cálculos. La detección de material desde G-code puede ayudar a seleccionar una bobina coincidente cuando material y color identifican una única entrada del inventario; si no hay una coincidencia única, PCP puede trabajar con una entrada genérica basada en el color informado por el laminador.</p>
+<p><img src="../docs/screenshots/pcp-12-alta-filamento.png" alt="Alta de bobina" /></p>
+<p><img src="../docs/screenshots/pcp-13-inventario-filamento.png" alt="Inventario de filamento" /></p>
+<h3>2.7. Contabilidad y análisis de rentabilidad</h3>
+<p>La contabilidad diferencia los ingresos y gastos registrados de las tasaciones que solo se han guardado en el historial. La vista de rentabilidad avanzada reúne indicadores de actividad económica por periodos seleccionables y, cuando hay datos, por impresora. Puede mostrar ingresos estimados y registrados, costes, beneficio y margen sobre ventas. Las cifras dependen de los movimientos que se hayan registrado: una tasación no equivale automáticamente a un cobro ni a un gasto contable, salvo que se utilice la opción o acción correspondiente.</p>
+<p><img src="../docs/screenshots/pcp-18-contabilidad.png" alt="Contabilidad" /></p>
+<p><img src="../docs/screenshots/pcp-14-rentabilidad-avanzada.png" alt="Panel de rentabilidad avanzada" /></p>
+<h3>2.8. Monitor de impresoras, estado y telemetría</h3>
+<p>El apartado de impresoras se conecta a equipos compatibles a través de la red local y muestra la información que ofrece el firmware o servicio correspondiente. Según el dispositivo, puede presentar conexión y estado de impresión, archivo activo, progreso, capas, temperaturas, información de cama, malla de nivelación, canales de filamento y estadísticas de impresión. Las máquinas basadas en Moonraker necesitan que Moonraker y las extensiones requeridas estén disponibles. Las funciones dependen del modelo: no todas las impresoras exponen la misma telemetría ni los mismos controles.</p>
+<p>El paquete incluye una configuración de conexión específica para Bambu Lab A1 por red local, con IP, número de serie y código de acceso LAN, además de integración para Snapmaker U1. Mantén privados los códigos y credenciales. El código LAN de la impresora no es la contraseña de tu cuenta.</p>
+<p><img src="../docs/screenshots/pcp-20-monitor-impresoras.png" alt="Monitor de impresoras" /></p>
+<p><img src="../docs/screenshots/pcp-21-detalles-impresora.png" alt="Detalles de impresora y canales de filamento" /></p>
+<p><img src="../docs/screenshots/pcp-22-temperaturas-y-malla.png" alt="Temperaturas y malla de cama" /></p>
+<p><img src="../docs/screenshots/pcp-24-historial-temperaturas.png" alt="Historial de temperaturas" /></p>
+<p><img src="../docs/screenshots/pcp-25-estadisticas-impresion.png" alt="Estadísticas de impresión" /></p>
+<p><img src="../docs/screenshots/pcp-27-malla-cama.png" alt="Visualización de la malla de cama" /></p>
+<h3>2.9. Cámaras de impresoras</h3>
+<p>PCP incluye una vista de cámaras para las impresoras configuradas y admite distintas vías de visualización según la máquina y su firmware. El proyecto contempla la ruta de cámara LAN de Bambu Lab A1, la cámara original de Snapmaker U1, soporte WebRTC para la familia Creality K2, una página/iframe de cámara para Creality i7, detección de cámaras mediante servicios Moonraker cuando están disponibles y URL manuales de vídeo o MJPEG. Son vías de integración alternativas; no garantizan que cualquier cámara funcione en cualquier red. Para mostrar imagen es necesario que el endpoint sea accesible, que la autenticación sea válida y que el navegador y firmware sean compatibles.</p>
+<p><img src="../docs/screenshots/pcp-26-camaras.png" alt="Vista de cámaras de impresoras" /></p>
+<h3>2.10. Centro de avisos y notificaciones</h3>
+<p>El centro de notificaciones agrupa los avisos que requieren atención y permite configurar las categorías disponibles. Incluye avisos de stock de filamento, mantenimiento, copias de seguridad, contabilidad, actualizaciones y eventos de impresora. Los avisos de stock pueden configurarse por gramos restantes o por número de bobinas. Entre los eventos de impresión pueden encontrarse finalización, error, pausa, desconexión y cancelación; las alertas visuales, sonoras y de voz dependen de las opciones activadas y del soporte del sistema operativo. Es posible revisar notificaciones, marcarlas como leídas y borrar las ya leídas.</p>
+<p><img src="../docs/screenshots/pcp-06-configuracion-avisos.png" alt="Configuración de avisos" /></p>
+<p><img src="../docs/screenshots/pcp-17-centro-notificaciones.png" alt="Centro de notificaciones" /></p>
+<h3>2.11. Mantenimiento de impresoras</h3>
+<p>El centro de mantenimiento permite controlar las horas de máquina, las revisiones previstas y las tareas realizadas. Se pueden registrar impresoras y horas de funcionamiento, crear tareas por categoría y programarlas por horas y, opcionalmente, por días. El apartado muestra próximos mantenimientos y conserva un historial con observaciones. Los consejos de cuidado son informativos y no crean tareas automáticamente. Las indicaciones del fabricante prevalecen frente a cualquier recordatorio genérico.</p>
+<p><img src="../docs/screenshots/pcp-16-mantenimiento.png" alt="Centro de mantenimiento" /></p>
+<h3>2.12. Snapmaker Orca y flujo con laminadores</h3>
+<p>El espacio de laminador integrado permite abrir Snapmaker Orca dentro de la ventana de PCP o en una ventana independiente. Los perfiles y ajustes de laminado siguen perteneciendo a Snapmaker Orca; PCP no los modifica. PCP también puede recibir información G-code de flujos compatibles basados en Orca, como Snapmaker Orca, OrcaSlicer y Creality Print, dependiendo de la versión del laminador y de los metadatos generados.</p>
+<p><img src="../docs/screenshots/pcp-19-orca-integrado.png" alt="Snapmaker Orca integrado" /></p>
+<p><img src="../docs/screenshots/pcp-23-orca-modelo.png" alt="Modelo en el entorno Orca" /></p>
+<h3>2.13. Opciones, datos del vendedor y copias locales</h3>
+<p>Las opciones del programa incluyen preferencias generales y configuración de cámaras. Las rutas de cámara se pueden ajustar por impresora cuando una instalación utiliza un endpoint diferente. Los datos del vendedor o empresa se configuran una vez y pueden reutilizarse en los documentos destinados al cliente. PCP incluye herramientas de copia de seguridad local; conserva también una copia fuera del ordenador y crea una copia reciente antes de actualizar o realizar tareas sobre la base de datos.</p>
+<p><img src="../docs/screenshots/pcp-06-configuracion-avisos.png" alt="Preferencias del programa" /></p>
+<p><img src="../docs/screenshots/pcp-10-copias-seguridad.png" alt="Copias de seguridad" /></p>
+<h3>2.14. Datos locales y privacidad</h3>
+<p>La aplicación de escritorio guarda sus datos de trabajo localmente mediante el sistema de almacenamiento de escritorio configurado. Los datos de clientes, inventario, tasaciones, pedidos y contabilidad deben tratarse como información empresarial: protege el ordenador, limita el acceso a las copias y no compartas códigos de acceso ni credenciales de impresoras en capturas o avisos de incidencias.</p>
+<h2>3. MoldLab — espacios integrados de diseño y fabricación</h2>
+<p>MoldLab reúne varios espacios de trabajo para diseñar piezas, preparar geometría y crear moldes. El centro de trabajo separa Diseño 2D, Modelado 3D, Termoformado y Estudio de moldes. Cada espacio dispone de herramientas y exportaciones específicas; los modelos exportados deben revisarse siempre en el laminador antes de imprimir.</p>
+<p><img src="../docs/screenshots/moldlab-02-workspace.png" alt="Centro de trabajo MoldLab" /></p>
+<h3>3.1. Editor de Diseño 2D</h3>
+<p>El editor 2D está pensado para crear diseños vectoriales en milímetros, como llaveros, marcapáginas, tarjetas, placas personalizadas y productos planos. Se puede partir de plantillas o comenzar desde cero. Según la herramienta activa, ofrece formas, polígonos, símbolos, texto, imágenes de referencia, selección y manipulación directa, alineación, duplicado, controles dimensionales, cuadrícula, ajuste y distribución repetida. El diseño vectorial puede exportarse a SVG; los flujos compatibles permiten transformarlo en geometría 3D y exportar STL, OBJ o 3MF.</p>
+<p><img src="../docs/screenshots/moldlab-01-editor-2d.png" alt="Editor de Diseño 2D" /></p>
+<h3>3.2. Estudio de Modelado 3D</h3>
+<p>El espacio de modelado trabaja en milímetros y permite crear sólidos básicos y plantillas paramétricas. Admite importar STL, OBJ, 3MF, GLB y geometría SVG compatible. Entre las operaciones se encuentran mover, rotar, escalar (también con el ratón), duplicar, centrar la vista, colocar sobre la cama, aplicar dimensiones y organizar objetos. Las operaciones geométricas incluyen unión, sustracción, intersección, división, espejo y edición de mallas seleccionadas, como mover vértices, extruir caras y reparar una malla cuando la herramienta lo permite. Las opciones de exportación incluyen STL/3MF de la selección o de la escena completa y proyecto GLB editable.</p>
+<p><img src="../docs/screenshots/moldlab-04-modelado-3d.png" alt="Modelado 3D de MoldLab" /></p>
+<p><img src="../docs/screenshots/moldlab-05-plantillas-3d.png" alt="Plantillas paramétricas 3D" /></p>
+<h3>3.3. Mold Studio — cajas, moldes y conjuntos</h3>
+<p>Mold Studio ofrece un flujo específico para diseñar y preparar moldes y carcasas funcionales. Entre los tipos de proyecto se encuentran moldes rígidos, bandejas compartimentadas, cajas para moldes de silicona y diseños de cajas o envolventes. Sus parámetros permiten definir dimensiones, cavidades, paredes, bases, tapas y holguras. Según el diseño, se pueden incorporar ventilación o canales de vacío, ángulos de salida, elementos de alineación, bisagras, grapas, cierres y alojamientos para herrajes. El espacio incluye vista previa 3D y comprobaciones de fabricación, y puede preparar conjuntos de varias piezas para exportación STL/3MF. Cuando hay perfiles locales compatibles, se pueden aplicar perfiles reales de impresora y filamento.</p>
+<p>Las grapas y sus alojamientos deben dimensionarse según el grosor real de la base; antes de fabricar hay que comprobar en el proyecto generado y en la vista previa del laminador que existen los elementos de anclaje y que ambas mitades encajan correctamente.</p>
+<p><img src="../docs/screenshots/moldlab-02-workspace.png" alt="Espacio de trabajo Mold Studio" /></p>
+<h3>3.4. Espacio de Termoformado</h3>
+<p>Las herramientas de termoformado preparan geometría de moldes a partir de diseños basados en imágenes o regiones. El flujo puede analizar una imagen, identificar regiones de color o forma y permitir revisarlas, dividirlas, fusionarlas o editarlas. Después utiliza dimensiones físicas y parámetros de fabricación como grosor de lámina, campos de altura, paredes, base, perímetro, ángulo de salida y holguras para construir geometría macho o hembra. La vista previa 3D y las comprobaciones de fabricación ayudan a revisar el resultado antes de exportar STL, 3MF o un kit empaquetado, según el flujo seleccionado.</p>
+<p><img src="../docs/screenshots/moldlab-03-termoformado.png" alt="Espacio de termoformado" /></p>
+<h3>3.5. Importación, biblioteca de proyectos y formatos de exportación</h3>
+<p>Los espacios de MoldLab permiten guardar y reabrir proyectos mediante la biblioteca local y los flujos de exportación disponibles. Los formatos dependen de la herramienta: SVG para diseños vectoriales; STL para piezas imprimibles individuales; 3MF para proyectos o conjuntos de varias piezas; OBJ/MTL para geometría con materiales; y formatos de proyecto editables GLB/JSON cuando la herramienta correspondiente los ofrece. Un archivo generado no sustituye la comprobación de escala, geometría cerrada, grosor de paredes, tolerancias, colocación en la cama y materiales en el laminador.</p>
+<h3>3.6. Diseños plegables — en construcción</h3>
+<p>La entrada de Diseños plegables aparece marcada expresamente como <strong>En construcción</strong> en el centro de MoldLab. Permanece desactivada mientras se rediseñan los mecanismos, cierres y la estabilidad. No es una función disponible para producción y no debe anunciarse como herramienta terminada.</p>
+<h3>3.7. Preparación de diseños para impresión 3D</h3>
+<p>Antes de imprimir, revisa cada pieza exportada en el laminador de destino. Comprueba dimensiones en milímetros, orientación, necesidad de soportes, grosor de paredes, holguras, piezas que encajan entre sí, agujeros y anclajes. En conjuntos y mecanismos móviles, realiza pruebas físicas de ajuste y ciclos con el material y la impresora previstos. Las comprobaciones geométricas automáticas no sustituyen la validación física.</p>
+<h2>4. Novedades de la versión 2.1.0</h2>
 <ul>
-<li><strong><a
-href="https://github.com/nilose2014/PrintCostProfit/releases/download/v1.2/PrintCostProfit-Windows-Installer-v1.2.zip">Descargar
-el instalador de Windows v1.2</a></strong>.</li>
-<li>Extrae el archivo ZIP y ejecuta
-<code>PrintCostProfit-Setup-1.2.exe</code>.</li>
-<li>Sigue los pasos del instalador. Después, inicia Print Cost &amp;
-Profit desde el acceso directo creado.</li>
-<li>El instalador incluye los componentes necesarios para el
-almacenamiento local SQLite; no necesitas instalar Python
-manualmente.</li>
+<li>Añadidas y ampliadas las integraciones de cámaras para impresoras compatibles, incluida la ruta de cámara LAN de Bambu Lab A1 y otras vías de cámara según el equipo.</li>
+<li>Ampliado el sistema de avisos y el centro de notificaciones, con categorías configurables de stock, mantenimiento, copias de seguridad, contabilidad, actualizaciones y eventos de impresora.</li>
+<li>Resueltos bugs menores y realizados ajustes de estabilidad, flujo de trabajo e interfaz en PCP y MoldLab.</li>
+<li>Corregidos textos y traducciones en varios idiomas.</li>
+<li>Documentado el flujo integrado de MoldLab: Diseño 2D, Modelado 3D, Mold Studio y Termoformado. Diseños plegables continúa en construcción.</li>
 </ul>
-<p><strong>Repositorio de Windows:</strong> <a
-href="https://github.com/nilose2014/PrintCostProfit">PrintCostProfit —
-rama principal</a>. Si prefieres instalar desde el código fuente, entra
-en <strong>Code → Download ZIP</strong>, extrae todos los archivos en
-una carpeta permanente y ejecuta
-<code>Integracion_Orca_Postprocesado.bat</code>.</p>
-<h3 id="linux--ubuntu--versión-estable">Linux / Ubuntu — versión
-estable</h3>
-<ul>
-<li><strong><a
-href="https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-preview-0.1">Descargar
-la versión estable de Linux</a></strong>.</li>
-<li>Extrae el archivo ZIP descargado.</li>
-<li>Sigue las instrucciones de instalación y arranque incluidas en el
-paquete.</li>
-</ul>
-<p><strong>Repositorio / versión de Linux:</strong> <a
-href="https://github.com/nilose2014/PrintCostProfit/tree/linux">PrintCostProfit
-— Linux</a>.</p>
-<hr />
-<h1 id="print-cost--profit-v12">Print Cost &amp; Profit v1.2</h1>
-<h2
-id="calculadora-de-costes-producción-y-gestión-para-impresión-3d">Calculadora
-de costes, producción y gestión para impresión 3D</h2>
-<p>Print Cost &amp; Profit es una aplicación diseñada para ayudar a los
-usuarios de impresión 3D a calcular los costes reales de fabricación,
-controlar el consumo de filamento, gestionar materiales y organizar la
-actividad comercial relacionada con sus impresiones.</p>
-<p>La aplicación integra una calculadora de costes con herramientas de
-gestión, almacenamiento local e integración con laminadores basados en
-OrcaSlicer, especialmente Snapmaker Orca, OrcaSlicer y Creality Print.
-También incluye un monitor para impresoras compatibles, con distintos
-niveles de compatibilidad según el modelo y la conexión disponible.</p>
-<h2 id="capturas-de-la-aplicación">Capturas de la aplicación</h2>
-<p>A continuación se muestran algunas pantallas de Print Cost &amp;
-Profit. Las imágenes ilustran distintas áreas de la interfaz; las
-funciones disponibles dependen de la versión y de la configuración
-instalada.</p>
-<p><img src="galeria/es/01-calculadora-de-costes.jpg"
-alt="Calculadora de costes" /></p>
-<p><img src="galeria/es/02-resultado-y-beneficio.jpg"
-alt="Resultado y beneficio" /></p>
-<p><img src="galeria/es/03-panel-flotante-de-impresion.jpg"
-alt="Panel flotante de impresión" /></p>
-<p><strong>Autoría:</strong> Beatriz Toro Martin  </p>
-<p><strong>Versión publicada:</strong> v1.2  </p>
-<p><strong>Sistema operativo de referencia:</strong> Windows 10 y
-Windows 11  </p>
-<p><strong>Repositorio oficial:</strong>
-https://github.com/nilose2014/PrintCostProfit</p>
-<hr />
-<h1 id="1-características-principales">1. Características
-principales</h1>
-<h2 id="11-calculadora-de-costes-de-impresión-3d">1.1. Calculadora de
-costes de impresión 3D</h2>
-<p>La calculadora permite estimar el coste de fabricación de una pieza a
-partir de los parámetros de impresión y los costes asociados.</p>
-<p>Entre los conceptos de coste que se pueden utilizar, según la
-configuración disponible, se encuentran:</p>
-<ul>
-<li><p>Consumo de filamento.</p></li>
-<li><p>Precio del material utilizado.</p></li>
-<li><p>Tiempo de impresión.</p></li>
-<li><p>Coste de funcionamiento y desgaste de la impresora.</p></li>
-<li><p>Amortización del equipo.</p></li>
-<li><p>Otros gastos asociados a la fabricación.</p></li>
-<li><p>Margen de beneficio deseado.</p></li>
-<li><p>Impuestos y moneda seleccionados.</p></li>
-</ul>
-<p>El objetivo es conocer cuánto cuesta fabricar una pieza antes de
-decidir su precio de venta.</p>
-<h2 id="12-precio-de-venta-beneficio-y-margen">1.2. Precio de venta,
-beneficio y margen</h2>
-<p>La calculadora permite estudiar el resultado económico estimado de
-una impresión.</p>
-<p>Los cálculos ayudan a distinguir entre:</p>
-<ul>
-<li><p><strong>Coste de fabricación:</strong> importe estimado de los
-recursos utilizados.</p></li>
-<li><p><strong>Precio de venta:</strong> cantidad que se plantea cobrar
-por la pieza.</p></li>
-<li><p><strong>Beneficio estimado:</strong> diferencia calculada entre
-los ingresos y los costes considerados.</p></li>
-<li><p><strong>Margen:</strong> relación entre el beneficio y el precio
-de venta, según la definición empleada por el cálculo.</p></li>
-<li><p><strong>Precio recomendado:</strong> propuesta de precio
-calculada a partir de los parámetros configurados.</p></li>
-</ul>
-<p>Los resultados dependen de los precios, porcentajes, tiempos y demás
-valores introducidos. Para obtener estimaciones útiles, conviene
-mantener actualizados los costes del filamento, la impresora y los
-gastos adicionales.</p>
-<p><img src="galeria/es/04-inventario-de-productos.jpg"
-alt="Inventario de productos" /></p>
-<h2 id="13-perfiles-de-impresora">1.3. Perfiles de impresora</h2>
-<p>Los perfiles permiten configurar los parámetros económicos asociados
-a los equipos utilizados.</p>
-<p>Pueden servir para tener en cuenta datos como el coste de
-adquisición, la vida útil estimada y los costes de funcionamiento cuando
-estén contemplados en el perfil.</p>
-<p>Si se utilizan varias impresoras, es importante seleccionar el perfil
-adecuado para que las estimaciones reflejen las diferencias entre
-equipos.</p>
-<p><img src="galeria/es/06-perfiles-y-monitor-de-impresoras.jpg"
-alt="Perfiles y monitor de impresoras" /></p>
-<h2 id="14-compatibilidad-con-laminadores">1.4. Compatibilidad con
-laminadores</h2>
-<p>La integración está diseñada para laminadores basados en OrcaSlicer,
-especialmente <strong>Snapmaker Orca, OrcaSlicer y Creality
-Print</strong>. La compatibilidad con estos laminadores está
-aproximadamente al <strong>90 %</strong>; todavía puede haber
-diferencias de comportamiento según la versión y la configuración. Por
-tanto, no debe describirse como una compatibilidad del 100 %.</p>
-<p>La integración mediante scripts de posprocesamiento permite procesar
-archivos G-code generados por el laminador y utilizar los datos
-disponibles en el flujo de trabajo de Print Cost &amp; Profit. La
-información recuperable depende del archivo, de la configuración y de la
-versión del laminador.</p>
-<p><img src="galeria/es/08-presupuestos.jpg" alt="Presupuestos" /></p>
-<h2 id="15-monitor-y-compatibilidad-con-impresoras">1.5. Monitor y
-compatibilidad con impresoras</h2>
-<p>La impresora con compatibilidad confirmada al <strong>100 %</strong>
-es la <strong>Snapmaker U1</strong>. El monitor también funciona con
-otras impresoras, incluidas las que permiten acceder a través de
-<strong>Fluidd</strong> o <strong>Mainsail/Moonraker</strong> (según la
-configuración), pero la compatibilidad de esos modelos todavía está en
-fase de ajuste. Algunas funciones pueden no estar disponibles o
-comportarse de forma diferente mientras continúan las pruebas.</p>
-<h2 id="16-almacenamiento-local-sqlite">1.6. Almacenamiento local
-SQLite</h2>
-<p>La aplicación incluye componentes de almacenamiento local mediante
-SQLite.</p>
-<p>El objetivo es conservar los datos en una base de datos del ordenador
-y evitar que se repartan entre el almacenamiento del PC y el del
-navegador.</p>
-<p>Si el almacenamiento local no puede iniciarse, la aplicación debe
-mostrar el error correspondiente en lugar de cambiar silenciosamente a
-otro almacenamiento.</p>
-<h2 id="17-herramientas-de-diagnóstico">1.7. Herramientas de
-diagnóstico</h2>
-<p>El proyecto incluye scripts para ayudar a comprobar el inicio de la
-aplicación, el funcionamiento del puente local y determinados problemas
-de integración.</p>
-<p>Estas herramientas permiten obtener información útil cuando un
-componente no se inicia o una operación no termina correctamente.</p>
-<hr />
-<h1 id="2-requisitos-previos">2. Requisitos previos</h1>
-<p>Antes de iniciar el programa, se recomienda disponer de:</p>
-<ul>
-<li><p>Un ordenador con Windows 10 o Windows 11 o linux.</p></li>
-<li><p>Una carpeta local permanente para instalar el proyecto.</p></li>
-<li><p>Un laminador basado en OrcaSlicer —especialmente Snapmaker Orca,
-OrcaSlicer o Creality Print— si se desea utilizar la
-integración.</p></li>
-<li><p>Los archivos completos de la distribución descargada.</p></li>
-<li><p>Los componentes de almacenamiento y configuración incluidos en el
-paquete de distribución.</p></li>
-</ul>
-<p>La distribución debe incluir el ejecutable de SQLite preparado para
-Windows para evitar que el usuario final tenga que instalar Python
-manualmente.</p>
-<p>No ejecutes la aplicación directamente desde el archivo ZIP. Extrae
-primero todos los archivos.</p>
-<hr />
-<h1 id="3-descargar-e-instalar-print-cost--profit">3. Descargar e
-instalar Print Cost &amp; Profit</h1>
-<h2 id="paso-1-descargar-el-programa">Paso 1. Descargar el programa</h2>
-<ol type="1">
-<li>Abre el repositorio oficial:</li>
-</ol>
-<p>   https://github.com/nilose2014/PrintCostProfit para windows y <a
-href="https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-preview-0.1">https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-preview-0.1</a>
-para linux</p>
-<ol start="2" type="1">
-<li><p>Pulsa <strong>Code</strong>.</p></li>
-<li><p>Selecciona <strong>Download ZIP</strong>.</p></li>
-<li><p>Espera a que finalice la descarga.</p></li>
-<li><p>Extrae el contenido del ZIP.</p></li>
-</ol>
-<h2 id="paso-2-elegir-la-carpeta">Paso 2. Elegir la carpeta</h2>
-<p>Puedes utilizar una carpeta como:</p>
-<p><code>C:\PrintCostProfit</code></p>
-<p>También puedes escoger otra ubicación permanente. Evita utilizar
-carpetas temporales y no muevas el programa después de configurar las
-rutas de OrcaSlicer, salvo que actualices dichas rutas.</p>
-<h2 id="paso-3-iniciar-el-programa">Paso 3. Iniciar el programa</h2>
-<p>Abre la carpeta donde has extraído los archivos y haz doble clic
-en:</p>
-<p><strong><code>Integracion_Orca_Postprocesado.bat</code></strong></p>
-<p>Este archivo sirve tanto para el inicio manual como para la
-integración con OrcaSlicer.</p>
-<p>Cuando se ejecuta manualmente, comprueba si el servicio local está
-disponible. Si no responde, intenta iniciarlo y espera a que esté
-preparado antes de abrir la interfaz en el navegador.</p>
-<p>No necesitas abrir primero el archivo HTML ni iniciar por separado el
-puente local cuando el lanzador puede encargarse de ello.</p>
-<p><strong>Importante:</strong> para utilizar las funciones que
-necesitan almacenamiento local, inicia la aplicación mediante este
-archivo y no abriendo directamente
-<code>Print_Cost_Profit.html</code>.</p>
-<hr />
-<h1 id="4-configurar-un-laminador-basado-en-orcaslicer">4. Configurar un
-laminador basado en OrcaSlicer</h1>
-<p>La integración está pensada para laminadores basados en OrcaSlicer,
-especialmente Snapmaker Orca, OrcaSlicer y Creality Print. Los nombres
-de menús y algunos detalles pueden variar entre ellos. La compatibilidad
-general está aproximadamente al 90 %, por lo que conviene realizar una
-prueba con la versión instalada.</p>
-<p>La integración utiliza el script de posprocesamiento para procesar el
-G-code cuando el laminador termina de laminar.</p>
-<h2 id="paso-1-localizar-el-archivo-de-integración">Paso 1. Localizar el
-archivo de integración</h2>
-<p>En la carpeta del programa, localiza:</p>
-<p><code>Integracion_Orca_Postprocesado.bat</code></p>
-<p>Copia su ruta completa. Si has utilizado la carpeta de ejemplo,
-será:</p>
-<p><code>C:\PrintCostProfit\Integracion_Orca_Postprocesado.bat</code></p>
-<p>Si has instalado el programa en otra ubicación, utiliza la ruta
-real.</p>
-<h2 id="paso-2-abrir-los-ajustes-de-impresión">Paso 2. Abrir los ajustes
-de impresión</h2>
-<ol type="1">
-<li><p>Abre OrcaSlicer.</p></li>
-<li><p>Selecciona el perfil de impresora que deseas utilizar.</p></li>
-<li><p>Entra en los ajustes de impresión.</p></li>
-<li><p>Activa el modo avanzado o experto si es necesario.</p></li>
-<li><p>Abre la sección <strong>Otros</strong>.</p></li>
-<li><p>Localiza el apartado <strong>Scripts de
-posprocesamiento</strong>.</p></li>
-</ol>
-<p>Los nombres y la disposición de los menús pueden variar según el
-laminador, su versión y el idioma seleccionado.</p>
-<h2 id="paso-3-añadir-el-script">Paso 3. Añadir el script</h2>
-<p>Introduce la ruta completa de:</p>
-<p><code>Integracion_Orca_Postprocesado.bat</code></p>
-<p>Guarda los ajustes del perfil.</p>
-<p>Si tu laminador necesita una sintaxis concreta para las rutas o los
-argumentos, utiliza el formato correspondiente a esa versión.</p>
-<h2 id="paso-4-realizar-una-prueba">Paso 4. Realizar una prueba</h2>
-<ol type="1">
-<li><p>Carga un modelo sencillo.</p></li>
-<li><p>Selecciona la impresora y el perfil de impresión.</p></li>
-<li><p>Configura el material.</p></li>
-<li><p>Lamina el modelo.</p></li>
-<li><p>Exporta el G-code.</p></li>
-<li><p>Comprueba que el posprocesamiento se ejecuta sin
-errores.</p></li>
-</ol>
-<p>El script procesa el archivo G-code cuando OrcaSlicer lo llama con la
-ruta del archivo. En ese caso, el comportamiento es distinto del inicio
-manual: procesa el archivo y termina sin abrir una segunda ventana de la
-aplicación.</p>
-<hr />
-<h1 id="5-procesamiento-de-archivos-g-code">5. Procesamiento de archivos
-G-code</h1>
-<p>El G-code contiene instrucciones que el laminador genera para la
-impresora 3D.</p>
-<p>La integración de Print Cost &amp; Profit permite procesar estos
-archivos para recuperar los datos disponibles que resulten útiles para
-el cálculo y el registro de trabajos.</p>
-<p>Según la información presente en el archivo y las funciones
-disponibles, pueden resultar relevantes datos como:</p>
-<ul>
-<li><p>Nombre o ruta del archivo.</p></li>
-<li><p>Información de impresión generada por el laminador.</p></li>
-<li><p>Datos estimados de tiempo y consumo de material.</p></li>
-<li><p>Información de filamentos cuando está disponible.</p></li>
-</ul>
-<p>Los valores procedentes del G-code son estimaciones del laminado. No
-deben confundirse automáticamente con el consumo real confirmado por la
-impresora.</p>
-<h2 id="prueba-manual-con-un-g-code">Prueba manual con un G-code</h2>
-<p>El proyecto incluye:</p>
-<p><code>Probar_Integracion_con_Gcode.bat</code></p>
-<p>Para realizar una prueba:</p>
-<ol type="1">
-<li><p>Localiza un archivo G-code generado por el laminador compatible
-que estés utilizando.</p></li>
-<li><p>Arrastra el archivo sobre
-<code>Probar_Integracion_con_Gcode.bat</code>.</p></li>
-<li><p>Espera a que termine el proceso.</p></li>
-<li><p>Comprueba el resultado y cualquier mensaje de error.</p></li>
-</ol>
-<p>Esta prueba ayuda a distinguir entre un problema del procesamiento
-del archivo y un problema del servicio local.</p>
-<hr />
-<h1 id="6-gestión-de-costes-y-rentabilidad-resumen-de-costes">6. Gestión
-de costes y rentabilidad <img src="galeria/es/14-resumen-de-costes.jpg"
-alt="Resumen de costes" /></h1>
-<p>Para obtener resultados útiles, conviene configurar los datos
-económicos antes de calcular el precio de una pieza.</p>
-<h2 id="filamento">Filamento</h2>
-<p>Mantén actualizado el precio de cada material utilizado. Una
-variación en el precio por kilogramo puede modificar significativamente
-el coste de las piezas fabricadas.</p>
-<h2 id="impresora">Impresora</h2>
-<p>Utiliza el perfil del equipo con el que se va a fabricar la pieza.
-Los parámetros de amortización y desgaste deben basarse en estimaciones
-razonables de coste y vida útil.</p>
-<h2 id="tiempo-de-fabricación">Tiempo de fabricación</h2>
-<p>El tiempo previsto por el laminador permite estimar el coste asociado
-al uso de la máquina. El resultado real puede variar por pausas, cambios
-de material, fallos o diferencias entre el tiempo estimado y el
-efectivo.</p>
-<h2 id="gastos-adicionales">Gastos adicionales</h2>
-<p>Incluye los gastos que correspondan al trabajo y que estén
-contemplados en la configuración de la calculadora.</p>
-<h2 id="precio-de-venta">Precio de venta</h2>
-<p>Revisa el precio recomendado junto con el coste, el beneficio y el
-margen. Un precio calculado solo es fiable en la medida en que los datos
-introducidos sean adecuados.</p>
-<hr />
-<h1 id="7-almacenamiento-y-conservación-de-los-datos">7. Almacenamiento
-y conservación de los datos</h1>
-<p>Print Cost &amp; Profit utiliza un servicio local y una base de datos
-SQLite para las funciones que dependen de ese almacenamiento.</p>
-<p>La ubicación utilizada por la instalación puede encontrarse dentro
-del perfil local del usuario de Windows.</p>
-<h2 id="recomendaciones">Recomendaciones</h2>
-<ul>
-<li><p>No elimines la base de datos mientras el servicio está
-funcionando.</p></li>
-<li><p>No muevas manualmente la carpeta de datos.</p></li>
-<li><p>Haz una copia de seguridad antes de actualizar el
-programa.</p></li>
-<li><p>Comprueba que el servicio local se inicia correctamente después
-de una actualización.</p></li>
-<li><p>Verifica que los datos se conservan después de cerrar y volver a
-abrir la aplicación.</p></li>
-</ul>
-<h2 id="si-aparece-un-error-de-almacenamiento">Si aparece un error de
-almacenamiento</h2>
-<p>Si la aplicación indica que no puede iniciar el almacenamiento del
-PC, no continúes registrando datos como si se estuvieran guardando
-correctamente.</p>
-<p>Comprueba el servicio local y utiliza las herramientas de
-diagnóstico. No borres la base de datos para intentar resolver el
-problema.</p>
-<p>La protección contra el cambio silencioso al almacenamiento del
-navegador está diseñada para evitar que existan datos separados en dos
-ubicaciones distintas.</p>
-<hr />
-<h1 id="8-scripts-y-herramientas-incluidos-documentación-y-ayuda">8.
-Scripts y herramientas incluidos <img
-src="galeria/es/19-documentacion-y-ayuda.jpg"
-alt="Documentación y ayuda" /></h1>
-<p>El repositorio contiene diferentes archivos auxiliares. No todos
-deben ejecutarse manualmente en el uso habitual.</p>
-<p>| Archivo | Función |</p>
-<p>|---|---|</p>
-<p>| <code>Integracion_Orca_Postprocesado.bat</code> | Inicio manual de
-la aplicación y entrada del posprocesamiento de laminadores compatibles
-basados en OrcaSlicer. |</p>
-<p>| <code>Iniciar_Puente_Orca.ps1</code> | Inicio o comprobación del
-puente de integración. |</p>
-<p>| <code>Iniciar_Puente_Orca_Independiente.cmd</code> | Lanzador
-independiente del puente local. |</p>
-<p>| <code>Integracion_Print_Cost_Profit.ps1</code> | Procesamiento de
-la integración con el archivo G-code. |</p>
-<p>| <code>Probar_Integracion_con_Gcode.bat</code> | Prueba manual del
-procesamiento de un G-code. |</p>
-<p>| <code>Comprobar_Puente_U1.bat</code> | Comprobación del puente
-relacionado con la Snapmaker U1. |</p>
-<p>| <code>Diagnostico_Arranque.bat</code> | Ayuda para investigar
-problemas de inicio. |</p>
-<p>| <code>Diagnostico_Print_Cost_Profit.bat</code> | Herramienta de
-diagnóstico de la aplicación. |</p>
-<p>| <code>Diagnostico_Version.bat</code> | Comprobación de información
-de versión. |</p>
-<p>| <code>pcp_sqlite_api.py</code> | Código del servicio de
-almacenamiento SQLite. |</p>
-<p>| <code>pcp_sqlite_store.py</code> | Componente de acceso y gestión
-del almacenamiento SQLite. |</p>
-<p>| <code>storage-client.js</code> | Cliente utilizado por la interfaz
-para comunicarse con el almacenamiento. |</p>
-<p>| <code>VERSION</code> | Información de versión del proyecto. |</p>
-<p>| <code>LICENSE.txt</code> | Condiciones de uso y aviso de derechos
-de autor. |</p>
-<p>La disponibilidad y el comportamiento exacto de cada función dependen
-de los archivos incluidos en la distribución y de su configuración.</p>
-<hr />
-<h1 id="9-solución-de-problemas">9. Solución de problemas</h1>
-<h2 id="la-aplicación-no-se-abre">La aplicación no se abre</h2>
-<ol type="1">
-<li><p>Comprueba que has extraído todos los archivos.</p></li>
-<li><p>Ejecuta <code>Integracion_Orca_Postprocesado.bat</code>.</p></li>
-<li><p>Espera a que el servicio local responda.</p></li>
-<li><p>Si no se abre, ejecuta
-<code>Diagnostico_Arranque.bat</code>.</p></li>
-<li><p>Conserva el mensaje de error completo.</p></li>
-</ol>
-<h2 id="el-almacenamiento-del-pc-no-se-inicia">El almacenamiento del PC
-no se inicia</h2>
-<p>Comprueba que el paquete incluye el ejecutable de SQLite para Windows
-y que se encuentra en la ubicación esperada por el servidor.</p>
-<p>Si aparece un error HTTP 500, revisa el estado del servicio y los
-mensajes de diagnóstico antes de intentar modificar los datos.</p>
-<p>No cambies al almacenamiento del navegador ni elimines la base de
-datos como solución improvisada.</p>
-<h2 id="el-laminador-no-ejecuta-la-integración">El laminador no ejecuta
-la integración</h2>
-<ol type="1">
-<li><p>Verifica la ruta del archivo <code>.bat</code>.</p></li>
-<li><p>Comprueba que el archivo existe.</p></li>
-<li><p>Revisa la configuración del perfil de impresión.</p></li>
-<li><p>Prueba con
-<code>Probar_Integracion_con_Gcode.bat</code>.</p></li>
-<li><p>Conserva el error y la ruta del G-code utilizado.</p></li>
-</ol>
-<h2 id="los-datos-no-se-conservan">Los datos no se conservan</h2>
-<p>Comprueba que has iniciado la aplicación mediante el lanzador y que
-el servicio local está funcionando.</p>
-<p>Después, realiza una prueba con un dato no crítico y verifica que se
-conserva tras reiniciar la aplicación.</p>
-<p>No borres los datos existentes para intentar reparar el
-almacenamiento.</p>
-<hr />
-<h1 id="10-seguridad-y-buenas-prácticas">10. Seguridad y buenas
-prácticas</h1>
-<ul>
-<li><p>Descarga el programa desde el repositorio oficial.</p></li>
-<li><p>No compartas contraseñas, claves privadas ni
-credenciales.</p></li>
-<li><p>No ejecutes scripts de procedencia desconocida.</p></li>
-<li><p>No expongas el servicio local a Internet sin una configuración de
-seguridad adecuada.</p></li>
-<li><p>Conserva copias de seguridad de los datos importantes.</p></li>
-<li><p>Comprueba las dependencias y el funcionamiento del programa antes
-de sustituir archivos por una actualización.</p></li>
-</ul>
-<hr />
-<h1 id="11-derechos-de-autor-y-condiciones-de-uso">11. Derechos de autor
-y condiciones de uso</h1>
-<p>Print Cost &amp; Profit está sujeto a las condiciones indicadas en
-<code>LICENSE.txt</code>.</p>
-<p>La publicación del código en GitHub no concede por sí sola
-autorización para comercializar, revender, sublicenciar, redistribuir o
-explotar comercialmente el software, sus versiones modificadas o los
-productos derivados cuando esas actividades estén prohibidas por la
-licencia aplicable.</p>
-<p>Las solicitudes de autorización deberán realizarse por escrito y
-estar expresamente aceptadas por la titular de los derechos.</p>
-<hr />
-<h1 id="12-ayuda-e-incidencias">12. Ayuda e incidencias</h1>
-<p>Para comunicar un problema, incluye:</p>
-<ul>
-<li><p>Versión de Print Cost &amp; Profit.</p></li>
-<li><p>Versión de Windows.</p></li>
-<li><p>Nombre y versión del laminador (Snapmaker Orca, OrcaSlicer,
-Creality Print u otro).</p></li>
-<li><p>Impresora utilizada, si es relevante.</p></li>
-<li><p>Operación realizada.</p></li>
-<li><p>Mensaje de error completo.</p></li>
-<li><p>Pasos para reproducir el problema.</p></li>
-</ul>
-<p>No incluyas contraseñas, claves privadas ni datos personales
-innecesarios.</p>
-<hr />
-<p><strong>Print Cost &amp; Profit v1.2</strong>  </p>
-<p>Desarrollado por Beatriz Toro Martin.</p>
-<p> Calcula tus costes, controla tus trabajos y mejora la gestión
-económica d </p>
-</main></body>
-</html>
+<h2>5. Compatibilidad y notas importantes</h2>
+<p>El monitor y las cámaras dependen del firmware compatible, el acceso a la red local, los endpoints de los servicios, la autenticación y los permisos. Los valores del G-code son estimaciones del laminador. Las opciones fiscales y las facturas deben revisarse según la normativa local. La geometría de MoldLab debe comprobarse en un laminador y validarse físicamente antes de confiar en su ajuste, resistencia o seguridad.</p>
+</main></body></html>

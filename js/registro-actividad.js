@@ -1,4 +1,4 @@
-/* v2.0.259 — registro centralizado limitado a errores y fallos. */
+/* v2.0.265 — registro centralizado limitado a errores y fallos. */
 (()=>{
  'use strict';
  const API='/api/logs';

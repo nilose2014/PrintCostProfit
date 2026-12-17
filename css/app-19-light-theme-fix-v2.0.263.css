@@ -1,4 +1,4 @@
-/* v2.0.262 — reparación integral del tema claro en las vistas principales.
+/* v2.0.265 — reparación integral del tema claro en las vistas principales.
    Se limita a pcp-light-theme: el tema oscuro conserva sus estilos originales. */
 body.pcp-light-theme{
   color:#1f2f46!important;

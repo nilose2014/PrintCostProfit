@@ -24,7 +24,9 @@ function allocateFilamentForExpense(breakdown){
  const filaments=Array.isArray(breakdown?.filaments)?breakdown.filaments:[];
  if(!filaments.length)return {ok:true,deductions:[],message:''};
  const spools=getSpools(),deductions=[],issues=[];
- const cleanHex=v=>String(v||'').trim().replace(/^#?/,'').toUpperCase();
+ const cleanHex=v=>{const parsed=window.PCPColorUtils?.parseHex?.(v);return parsed?.rgb?String(parsed.rgb).replace(/^#?/,'').toUpperCase():String(v||'').trim().replace(/^#?/,'').toUpperCase()};
+ const spoolHex=spool=>cleanHex(window.PCPColorUtils?.resolveSpoolColor?.(spool)||spool?.hex||spool?.colorHex||spool?.rgb||spool?.color||spool?.colorName||'');
+ const materialCompatible=(a,b)=>window.PCPMonitorU1Utils?.materialCompatible?.(a,b)??(genericMaterial(a)||genericMaterial(b)||normSpool(a)===normSpool(b));
  const genericMaterial=v=>!v||['filamento','filament','material','generic','otro','other',''].includes(normSpool(v));
  for(const f of filaments){
   const grams=Math.max(0,Number(f.grams)||0);if(!grams)continue;
@@ -36,22 +38,22 @@ function allocateFilamentForExpense(breakdown){
   const rawHex=f.hex||f.colorHex||f.hexColor||f.color_code||(typeof f.color==='string'&&/^#?[0-9a-f]{6}$/i.test(f.color.trim())?f.color:'')||embeddedHex;
   const hex=cleanHex(rawHex);
   const color=normSpool(f.colorName||f.color_name||label.replace(/#[0-9a-f]{6}/ig,'').split('·').pop()||f.color);
-  let candidates=spools.map((spool,index)=>({spool,index,hexMatch:hex&&cleanHex(spool.hex)===hex,colorMatch:color&&[spool.colorName,spool.color,spool.name].some(v=>normSpool(v)===color)})).filter(({spool,hexMatch,colorMatch})=>{
-   const materialMatch=genericMaterial(material)||genericMaterial(spool.material)||normSpool(spool.material)===material;
+  let candidates=spools.map((spool,index)=>({spool,index,hexMatch:hex&&spoolHex(spool)===hex,colorMatch:color&&[spool.colorName,spool.color,spool.name].some(v=>normSpool(v)===color)})).filter(({spool,hexMatch,colorMatch})=>{
+   const materialMatch=materialCompatible(rawMaterial,spool.material);
    // Prefer exact HEX; if the saved document has a generic/missing material or stale color name, the HEX is authoritative.
    const colorMatchOK=hex?hexMatch:(color?(colorMatch||[spool.colorName,spool.color,spool.name].some(v=>normSpool(v).includes(color)||color.includes(normSpool(v)))):true);
    return materialMatch&&colorMatchOK;
   });
   // If exact HEX exists in inventory but material label differs (e.g. saved quote says "Filamento"),
   // allow HEX to identify the spool and use material only as a secondary preference.
-  if(!candidates.length&&hex)candidates=spools.map((spool,index)=>({spool,index,hexMatch:cleanHex(spool.hex)===hex,colorMatch:false})).filter(x=>x.hexMatch);
+  if(!candidates.length&&hex)candidates=spools.map((spool,index)=>({spool,index,hexMatch:spoolHex(spool)===hex,colorMatch:false})).filter(x=>x.hexMatch);
   // If no HEX match, use exact normalized color name with material compatibility.
-  if(!candidates.length&&color)candidates=spools.map((spool,index)=>({spool,index,hexMatch:false,colorMatch:[spool.colorName,spool.color,spool.name].some(v=>normSpool(v)===color||normSpool(v).includes(color)||color.includes(normSpool(v)))})).filter(({spool})=>genericMaterial(material)||genericMaterial(spool.material)||normSpool(spool.material)===material).filter(x=>x.colorMatch);
+  if(!candidates.length&&color)candidates=spools.map((spool,index)=>({spool,index,hexMatch:false,colorMatch:[spool.colorName,spool.color,spool.name].some(v=>normSpool(v)===color||normSpool(v).includes(color)||color.includes(normSpool(v)))})).filter(({spool})=>materialCompatible(rawMaterial,spool.material)).filter(x=>x.colorMatch);
   candidates=candidates.sort((a,b)=>(Number(b.spool.remaining)||0)-(Number(a.spool.remaining)||0));
   let left=grams;
   for(const c of candidates){
    const available=Math.max(0,Number(c.spool.remaining)||0),take=Math.min(available,left);
-   if(take>0){deductions.push({index:c.index,signature:spoolSig(c.spool),spoolId:c.spool.id??null,brand:c.spool.brand||'',material:c.spool.material||'',hex:c.spool.hex||'',color:c.spool.colorName||c.spool.color||'',grams:take});left-=take;}
+   if(take>0){deductions.push({index:c.index,signature:spoolSig(c.spool),spoolId:c.spool.id??null,brand:c.spool.brand||'',material:c.spool.material||'',hex:spoolHex(c.spool)||'',color:c.spool.colorName||c.spool.color||'',grams:take});left-=take;}
    if(left<=0.0001)break;
   }
   if(left>0.0001)issues.push((rawMaterial&&!genericMaterial(rawMaterial)?rawMaterial:'Filamento')+' '+(f.colorName||f.color||rawHex||'')+': faltan '+left.toFixed(2)+' g');

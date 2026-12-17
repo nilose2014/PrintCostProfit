@@ -1,0 +1,31 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const ui = read('moldlab-core/src/editor/palette-list-ui.mjs');
+const controller = read('moldlab-core/src/editor/color-palette-controller.mjs');
+const index = read('moldlab-core/src/index.mjs');
+const pkg = JSON.parse(read('package.json'));
+const core = JSON.parse(read('moldlab-core/package.json'));
+
+assert.match(ui, /function materialize\(/);
+assert.match(ui, /function descriptor\(/);
+assert.match(ui, /function switchDescription\(/);
+assert.match(ui, /function swatchDescription\(/);
+assert.match(ui, /function groupSwatchDescription\(/);
+assert.match(ui, /export function createPaletteListUI\(/);
+assert.match(ui, /translate\('tf\.l\.cambiar-color'/);
+assert.match(ui, /translate\('tf\.l\.mas-acciones'/);
+assert.match(ui, /aria-controls/);
+assert.match(ui, /aria-expanded/);
+assert.match(ui, /textContent/);
+assert.doesNotMatch(ui, /li\.append\(sw,\s*nom\)|nom\.append\(b\)|fl\.addEventListener\('click'/,
+  'legacy imperative row/group construction must not be reintroduced');
+assert.match(controller, /palette-list-ui\.mjs\?build=2\.0\.633/);
+assert.match(index, /palette-list-ui\.mjs\?build=2\.0\.633/);
+assert.equal(pkg.version, '2.0.633');
+assert.equal(core.version, '2.172.162');
+assert.ok(pkg.scripts['test:moldlab-palette-feedback']?.includes('palette-list-ui-reimplementation.test.mjs'));
+console.log('PASS PCP 2.0.633: palette list/group DOM is produced by MoldLab declarative rendering, not the inherited imperative list builder.');

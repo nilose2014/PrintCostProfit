@@ -4,7 +4,7 @@
 
 ### Windows 10 / 11 — 稳定版本 v1.2
 
-- **[下载 Windows v1.2 安装程序](https://github.com/nilose2014/PrintCostProfit/releases/download/v1.2/PrintCostProfit-Windows-Installer-v1.2.zip)**。
+- **[下载 Windows v1.2 安装程序](https://github.com/nilose2014/PrintCostProfit/releases)**。
 - 解压 ZIP 文件并运行 `PrintCostProfit-Setup-1.2.exe`。
 - 按照安装程序中的步骤操作。然后使用创建的快捷方式启动 Print Cost & Profit。
 - 安装程序包含本地 SQLite 存储所需的组件；无需手动安装 Python。
@@ -13,7 +13,7 @@
 
 ### Linux / Ubuntu — 稳定版本
 
-- **[下载 Linux 稳定版本](https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-preview-0.1)**。
+- **[下载 Linux 稳定版本](https://github.com/nilose2014/PrintCostProfit/releases)**。
 - 解压下载的 ZIP 文件。
 - 按照软件包中提供的安装和启动说明操作。
 
@@ -33,11 +33,11 @@ Print Cost & Profit 是一款应用程序，旨在帮助 3D 打印用户计算�
 
 以下图片展示了 Print Cost & Profit 的部分界面。这些图片说明了不同的界面区域；可用功能取决于已安装的版本和配置。
 
-![成本计算器](galeria/es/01-calculadora-de-costes.jpg)
+![成本计算器](docs/screenshots/pcp-01-calculadora-datos.png)
 
-![结果和利润](galeria/es/02-resultado-y-beneficio.jpg)
+![结果和利润](docs/screenshots/pcp-02-calculadora-resultados.png)
 
-![浮动打印面板](galeria/es/03-panel-flotante-de-impresion.jpg)
+![浮动打印面板](docs/screenshots/pcp-03-panel-principal.png)
 
 **作者：** Beatriz Toro Martin
 
@@ -82,7 +82,7 @@ Print Cost & Profit 是一款应用程序，旨在帮助 3D 打印用户计算�
 
 结果取决于输入的价格、百分比、时间和其他数值。为了获得有用的估算，请及时更新耗材、打印机和额外费用的成本。
 
-![产品库存](galeria/es/04-inventario-de-productos.jpg)
+![产品库存](docs/screenshots/pcp-13-inventario-filamento.png)
 
 ## 1.3. 打印机配置文件
 
@@ -92,7 +92,7 @@ Print Cost & Profit 是一款应用程序，旨在帮助 3D 打印用户计算�
 
 如果使用多台打印机，请选择相应的配置文件，以便估算结果反映不同设备之间的差异。
 
-![打印机配置文件和监控器](galeria/es/06-perfiles-y-monitor-de-impresoras.jpg)
+![打印机配置文件和监控器](docs/screenshots/pcp-04-perfiles-impresoras.png)
 
 ## 1.4. 与切片软件的兼容性
 
@@ -100,7 +100,7 @@ Print Cost & Profit 是一款应用程序，旨在帮助 3D 打印用户计算�
 
 通过后处理脚本，可以处理切片软件生成的 G-code 文件，并在 Print Cost & Profit 工作流程中使用可获取的数据。能够读取的信息取决于文件、配置和切片软件版本。
 
-![报价](galeria/es/08-presupuestos.jpg)
+![报价](docs/screenshots/pcp-08-presupuestos.png)
 
 ## 1.5. 打印机监控与兼容性
 
@@ -144,7 +144,7 @@ Print Cost & Profit 是一款应用程序，旨在帮助 3D 打印用户计算�
 
 1. 打开官方仓库：
 
-   Windows：https://github.com/nilose2014/PrintCostProfit；Linux：https://github.com/nilose2014/PrintCostProfit/releases/tag/linux-preview-0.1
+   Windows：https://github.com/nilose2014/PrintCostProfit；Linux：https://github.com/nilose2014/PrintCostProfit/releases
 
 2. 点击 **Code**。
 3. 选择 **Download ZIP**。
@@ -259,7 +259,7 @@ Print Cost & Profit 集成可以处理这些文件，以获取可用于计算和
 
 ---
 
-# 6. 成本与盈利能力管理 ![成本汇总](galeria/es/14-resumen-de-costes.jpg)
+# 6. 成本与盈利能力管理 ![成本汇总](docs/screenshots/pcp-14-rentabilidad-avanzada.png)
 
 为了获得有用的结果，请在计算零件价格之前配置财务数据。
 
@@ -309,7 +309,7 @@ Print Cost & Profit 使用本地服务和 SQLite 数据库，为依赖此存储�
 
 ---
 
-# 8. 附带的脚本和工具 ![文档与帮助](galeria/es/19-documentacion-y-ayuda.jpg)
+# 8. 附带的脚本和工具 ![文档与帮助](docs/screenshots/pcp-10-copias-seguridad.png)
 
 仓库包含多个辅助文件。正常使用时，并非所有文件都需要手动运行。
 
@@ -412,3 +412,30 @@ Print Cost & Profit 受 `LICENSE.txt` 中所列条款约束。
 由 Beatriz Toro Martin 开发。
 
 计算成本、跟踪任务并改善财务管理。
+
+
+## 2.1.0 版本更新
+
+- 新增支援印表機的相機整合，包括 Bambu Lab A1、Snapmaker U1 與 Creality 相機連線方式。
+- 擴充通知中心以及印表機和工作室提醒。
+- 整合 MoldLab：2D 編輯、3D 建模、盒子/托盤 Mold Studio 與熱成型工具。
+- 修正小問題並改善多項介面翻譯。
+- Windows、Linux 與 MoldLab Core 統一為 2.1.0。
+
+## 應用程式畫面
+
+
+![成本計算器](docs/screenshots/pcp-01-calculadora-datos.png)
+
+![印表機監控](docs/screenshots/pcp-20-monitor-impresoras.png)
+
+![印表機相機](docs/screenshots/pcp-26-camaras.png)
+
+![通知中心](docs/screenshots/pcp-17-centro-notificaciones.png)
+
+![MoldLab 2D 編輯器](docs/screenshots/moldlab-01-editor-2d.png)
+
+![3D 建模](docs/screenshots/moldlab-04-modelado-3d.png)
+
+![熱成型](docs/screenshots/moldlab-03-termoformado.png)
+

@@ -1,0 +1,23 @@
+/* PCP 2.0.587 — Monitor refresh progress animation; carried forward with accessible reduced-motion fallback. */
+#u1-monitor-panel .u1-refresh-status{margin:0 11px 11px;padding:10px 11px;border:1px solid rgba(101,214,196,.46);border-radius:9px;background:linear-gradient(110deg,rgba(20,54,76,.96),rgba(17,39,62,.96));color:#eaf4ff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#u1-monitor-panel .u1-refresh-status[hidden]{display:none!important}
+#u1-monitor-panel .u1-refresh-status-head{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px}
+#u1-monitor-panel .u1-refresh-status-head strong{flex:1;min-width:0;font-weight:700;color:inherit}
+#u1-monitor-panel #u1-refresh-count{font-variant-numeric:tabular-nums;color:#8ee9dc;font-size:11px;white-space:nowrap}
+#u1-monitor-panel .u1-refresh-spinner{width:15px;height:15px;flex:0 0 15px;border:2px solid rgba(148,205,222,.28);border-top-color:#5eead4;border-right-color:#5eead4;border-radius:50%;animation:u1-refresh-spin .8s linear infinite}
+#u1-monitor-panel .u1-refresh-track{height:5px;margin:9px 0 6px;overflow:hidden;border-radius:99px;background:rgba(148,163,184,.22)}
+#u1-monitor-panel .u1-refresh-track>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#14b8a6,#67e8f9,#5eead4);transition:width .24s ease;position:relative}
+#u1-monitor-panel .u1-refresh-track>span.is-indeterminate{width:38%!important;animation:u1-refresh-sweep 1.15s ease-in-out infinite}
+#u1-monitor-panel #u1-refresh-detail{display:block;color:#b9c9df;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+#u1-monitor-panel .u1-refresh-status.is-done{border-color:rgba(74,222,128,.5)}
+#u1-monitor-panel .u1-refresh-status.is-done #u1-refresh-count{color:#86efac}
+#u1-monitor-panel .u1-refresh-status.is-error{border-color:rgba(248,113,113,.65)}
+#u1-monitor-panel .u1-refresh-status.is-error #u1-refresh-count{color:#fca5a5}
+#u1-monitor-panel .u1-refresh-status.is-done .u1-refresh-spinner,#u1-monitor-panel .u1-refresh-status.is-error .u1-refresh-spinner{display:none}
+body.pcp-light-theme #u1-monitor-panel .u1-refresh-status{background:linear-gradient(110deg,#edf9f7,#edf5fb);color:#16334d;border-color:#94cfc6;box-shadow:0 2px 10px rgba(24,52,81,.08)}
+body.pcp-light-theme #u1-monitor-panel .u1-refresh-status-head strong{color:#16334d!important}
+body.pcp-light-theme #u1-monitor-panel #u1-refresh-detail{color:#47627d!important}
+body.pcp-light-theme #u1-monitor-panel #u1-refresh-count{color:#087d70}
+@keyframes u1-refresh-spin{to{transform:rotate(360deg)}}
+@keyframes u1-refresh-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){#u1-monitor-panel .u1-refresh-spinner{animation:none;border-top-color:#5eead4}#u1-monitor-panel .u1-refresh-track>span{transition:none}#u1-monitor-panel .u1-refresh-track>span.is-indeterminate{animation:none;width:55%!important;margin-left:22%}}

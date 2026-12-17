@@ -1,0 +1,102 @@
+/* v2.0.2 local: contraste y legibilidad de controles en tema claro. */
+body.pcp-light-theme #printersView .pcp-printers-heading,
+body.pcp-light-theme #printersView .pcp-printers-heading :is(h1,h2,h3,p,span),
+body.pcp-light-theme #printersView .pcp-printers-statusline,
+body.pcp-light-theme #printersView .pcp-printers-statusline *,
+body.pcp-light-theme #printersView .pcp-printer-card,
+body.pcp-light-theme #printersView .pcp-printer-card :is(h1,h2,h3,h4,p,span,strong,b,small,dt,dd,label),
+body.pcp-light-theme #printersView .pcp-printers-details,
+body.pcp-light-theme #printersView .pcp-printers-details :is(h1,h2,h3,h4,p,span,strong,b,small,dt,dd,label) {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body.pcp-light-theme #printersView button,
+body.pcp-light-theme #printersView .btn,
+body.pcp-light-theme #orcaView button,
+body.pcp-light-theme #orcaView .btn,
+body.pcp-light-theme #maintenanceView button,
+body.pcp-light-theme #maintenanceView .btn,
+body.pcp-light-theme #accountingView button,
+body.pcp-light-theme #accountingView .btn {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+}
+body.pcp-light-theme #printersView button:disabled,
+body.pcp-light-theme #printersView .btn:disabled,
+body.pcp-light-theme #orcaView button:disabled,
+body.pcp-light-theme #orcaView .btn:disabled,
+body.pcp-light-theme #maintenanceView button:disabled,
+body.pcp-light-theme #maintenanceView .btn:disabled,
+body.pcp-light-theme #accountingView button:disabled,
+body.pcp-light-theme #accountingView .btn:disabled {
+  color:#405873!important;
+  -webkit-text-fill-color:#405873!important;
+  background:#e5edf5!important;
+  border-color:#bdcddd!important;
+  opacity:1!important;
+  filter:none!important;
+}
+body.pcp-light-theme #orcaView .pcp-orca-heading,
+body.pcp-light-theme #orcaView .pcp-orca-heading :is(h1,h2,h3,p,span),
+body.pcp-light-theme #orcaView .pcp-orca-status,
+body.pcp-light-theme #orcaView #pcpOrcaStatus {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body.pcp-light-theme #maintenanceView .maintenance-card,
+body.pcp-light-theme #maintenanceView .maintenance-task-card,
+body.pcp-light-theme #maintenanceView .maintenance-item,
+body.pcp-light-theme #maintenanceView .maintenance-card :is(button,span,strong,b,p,h1,h2,h3,h4,small,label),
+body.pcp-light-theme #maintenanceView .maintenance-task-card :is(button,span,strong,b,p,h1,h2,h3,h4,small,label),
+body.pcp-light-theme #maintenanceView .maintenance-item :is(button,span,strong,b,p,h1,h2,h3,h4,small,label) {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body.pcp-light-theme #maintenanceView .maintenance-card button,
+body.pcp-light-theme #maintenanceView .maintenance-task-card button,
+body.pcp-light-theme #maintenanceView .maintenance-item button {
+  background:#e7eef6!important;
+  border-color:#bdcddd!important;
+}
+body.pcp-light-theme #accountingView .acc-entry-panel .actions .btn,
+body.pcp-light-theme #accountingView .acc-history-panel .actions .btn,
+body.pcp-light-theme #accountingView #advancedProfitabilityPanel .pcp-profit-filters .btn {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  background:#e7eef6!important;
+  border-color:#bdcddd!important;
+  opacity:1!important;
+}
+body.pcp-light-theme #accountingView .acc-entry-panel .actions .btn.primary,
+body.pcp-light-theme #accountingView .acc-history-panel .actions .btn.primary {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#17608c!important;
+  border-color:#17608c!important;
+}
+body.pcp-light-theme #clientsView .clients-modern .field label,
+body.pcp-light-theme #clientsView .clients-modern .field :is(label,small),
+body.pcp-light-theme #clientsView .clients-modern > .section-note,
+body.pcp-light-theme #clientsView .clients-modern .seller-modal-head h2,
+body.pcp-light-theme #clientsView .clients-modern > h3 {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  font-weight:750!important;
+}
+body.pcp-light-theme #clientsView .clients-modern input,
+body.pcp-light-theme #clientsView .clients-modern select,
+body.pcp-light-theme #clientsView .clients-modern textarea {
+  color:#243b55!important;
+  -webkit-text-fill-color:#243b55!important;
+}

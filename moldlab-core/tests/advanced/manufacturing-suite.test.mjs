@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {analyzePotentialUndercuts,estimateSheetDraw,planAssemblyLayout,planCutPlanes,createSplitConnectorSpecs,makeFastenerSpecs} from '../../src/advanced/manufacturing-suite.mjs';
+const fakeMesh={triVerts:[0,1,2,0,2,3],position(i){return [[0,0,0],[10,0,0],[10,10,0],[0,10,0]][i]}};
+test('directional face scan categorizes faces',()=>{const r=analyzePotentialUndercuts(fakeMesh);assert.equal(r.triangleCount,2);assert.ok(r.faces.every(f=>['potential-undercut','release-facing','transition'].includes(f.classification)));});
+test('sheet draw estimate uses area ratio and thickness',()=>{const r=estimateSheetDraw(fakeMesh,{initialThicknessMm:1});assert.equal(r.triangleCount,2);assert.equal(r.estimatedMinThicknessMm,1);assert.equal(r.trianglesBelowMinimum,0);});
+test('assembly planner places and rotates XY components',()=>{const r=planAssemblyLayout({bed:[100,100,100],margin:5,spacing:2,components:[{id:'a',size:[70,30,10]},{id:'b',size:[30,70,10]},{id:'c',size:[96,96,10]}]});assert.equal(r.placedCount,2);assert.equal(r.unplacedCount,1);});
+test('cut plane plan calculates segment count and material loss',()=>{const r=planCutPlanes({bounds:{min:[0,0,0],max:[240,40,20]},axis:'x',maxSegment:100,kerf:0.5});assert.equal(r.segments,3);assert.equal(r.cutCount,2);assert.equal(r.estimatedMaterialLossMm,1);});
+test('split connector specs are located on requested seam axis',()=>{const r=createSplitConnectorSpecs({bounds:{min:[0,0,0],max:[100,80,20]},axis:'x',count:2,inset:10});assert.equal(r.length,2);assert.ok(r.every(c=>c.center[0]===50&&c.holeDiameterMm>c.diameterMm));});
+test('fastener specs produce counterbore metadata',()=>{const r=makeFastenerSpecs([{x:1,y:2},{x:3,y:4}],{holeDiameter:3,counterboreDiameter:6,counterboreDepth:2});assert.equal(r.length,2);assert.equal(r[0].headDepthMm,2);});
+test('invalid axes and inputs are rejected',()=>{assert.throws(()=>planCutPlanes({bounds:{min:[0,0,0],max:[1,1,1]},axis:'q'}));assert.throws(()=>estimateSheetDraw(fakeMesh,{initialThicknessMm:0}));assert.throws(()=>planAssemblyLayout({components:[]}));});

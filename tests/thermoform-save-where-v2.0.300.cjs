@@ -1,0 +1,34 @@
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const read=(p)=>fs.readFileSync(p,'utf8');
+assert.equal(read('VERSION').trim(),'2.0.361');
+assert.equal(JSON.parse(read('package.json')).version,'2.0.317');
+const map=read('moldlab-workspace/editor/idioma-map.js');
+const fallbackLine=map.split('\n').find(line=>line.startsWith('export const FALLBACK = '));
+const fallback=JSON.parse(fallbackLine.slice('export const FALLBACK = '.length).replace(/;$/,''));
+for(const key of ['trabajos.guardar.texto','trabajos.aviso','trabajos.guardar.confirmado']) assert.ok(fallback[key],`Falta ${key} en fallback`);
+const translations=read('js/traducciones.js');
+const translationBlock=translations.slice(translations.lastIndexOf('/* PCP 2.0.317 — ubicación y alcance del guardado de «Mis trabajos». */'));
+const sandbox={window:{PCP_I18N:{dictionary:{},refresh(){}}}};
+vm.runInNewContext(translationBlock,sandbox);
+for(const key of ['trabajos.guardar.texto','trabajos.aviso','trabajos.guardar.confirmado']) {
+  const phrase=fallback[key];
+  const values=sandbox.window.PCP_I18N.dictionary[phrase];
+  assert.ok(Array.isArray(values),`Falta la traducción central de ${key}`);
+  assert.equal(values.length,7,`La traducción de ${key} debe contener los siete idiomas secundarios`);
+  assert.ok(values.every(value=>typeof value==='string'&&value.trim()),`Traducción vacía en ${key}`);
+}
+const jobs=read('moldlab-workspace/editor/trabajos.js');
+assert.ok(jobs.includes("const BD = 'taller-trabajos'"));
+assert.ok(jobs.includes("'lista'") && jobs.includes("'datos'"));
+const start=read('moldlab-workspace/inicio/trabajos.js');
+assert.ok(start.includes('listaTrabajos('));
+assert.ok(start.includes("seccion.id = 'inicio-trabajos'"));
+const ui=read('moldlab-workspace/editor/trabajos-ui.js');
+assert.ok(ui.includes("tr('trabajos.guardar.texto')"));
+assert.ok(ui.includes("tr('trabajos.aviso')"));
+const save=read('moldlab-workspace/termoformado/guardar.js');
+assert.ok(save.includes("tr('trabajos.guardar.confirmado'"));
+console.log('PASS: destino, almacén local, sección Mis trabajos y traducciones 8 idiomas.');

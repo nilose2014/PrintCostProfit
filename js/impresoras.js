@@ -360,7 +360,7 @@
    if(!list.length){renderCards([]);setStatus(tr('No hay impresoras guardadas'));return;}
    let completed=0;const statuses=await Promise.all(list.map(async p=>{
     try{
-     const live=await request('/api/u1/status?ip='+encodeURIComponent(p.ip),7000);
+     const live=await request('/api/u1/status?ip='+encodeURIComponent(p.ip)+(discoverNow?'&force=1':''),7000);
      const previous=lastGoodPrinterStatus.get(p.ip);
      if(live.connecting&&previous&&previous.data?.status)return {...previous.data,...p,online:true,statusStale:true,connecting:true};
      const fresh={...p,...live,status:live.status||{},statusStale:!!live.connecting};
@@ -441,7 +441,7 @@
  });
  // La malla se presenta en vista superior para evitar deformaciones de perspectiva.
  document.addEventListener('click',e=>{const full=e.target.closest('.pcp-mesh-fullscreen');if(full){const target=full.closest('.pcp-bed-mesh-card');if(!target)return;if(!document.fullscreenElement)target.requestFullscreen?.();else document.exitFullscreen?.();}});
- document.addEventListener('fullscreenchange',()=>{document.querySelectorAll('.pcp-bed-mesh-card').forEach(card=>{const view=card.querySelector('[data-mesh-view]');if(view){view.style.height=document.fullscreenElement===card?'calc(100vh - 90px)':'';view.style.maxHeight=document.fullscreenElement===card?'calc(100vh - 70px)':'';}});}); refresh.addEventListener('click',()=>load(true,true));
+ document.addEventListener('fullscreenchange',()=>{document.querySelectorAll('.pcp-bed-mesh-card').forEach(card=>{const view=card.querySelector('[data-mesh-view]');if(view){view.style.height=document.fullscreenElement===card?'calc(100vh - 90px)':'';view.style.maxHeight=document.fullscreenElement===card?'calc(100vh - 70px)':'';}});}); window.PCPRefreshPrinters=()=>new Promise((resolve,reject)=>{const run=()=>{if(busy){setTimeout(run,180);return;}Promise.resolve(load(true,true)).then(resolve,reject);};run();});refresh.addEventListener('click',()=>load(true,true));
  document.addEventListener('click',e=>{if(e.target.closest('[data-tab="printersView"]'))setTimeout(start,100)});
  window.addEventListener('pcp-u1-printer-changed',event=>{
   // La selección del puente se confirma antes de emitir este evento. Sincronizar

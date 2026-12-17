@@ -1,0 +1,16 @@
+PCP — CASO DE PRUEBA DE GRAPA C PARA PERFILES DE 5,625 MM
+
+Este documento describe un caso de cálculo del generador paramétrico de PCP, no un STL ni una geometría fija.
+
+Datos de cálculo
+- Altura perfil lámina A: 5,625 mm
+- Altura perfil lámina B: 5,625 mm
+- Altura combinada: 11,250 mm
+- Holgura interior total: 0,300 mm
+- Canal interior requerido: 11,550 mm
+- La altura exterior resulta del canal más las dos paredes laterales adaptadas al grosor real de la base.
+- La profundidad y longitud del cuerpo también se ajustan al grosor de base según la referencia de 3 mm.
+
+El alojamiento D de la grapa se calcula por separado: referencia 11,1544 × 6,0098 mm para base de 3 mm, escalado proporcionalmente con el grosor real. La abertura se realiza en las láminas estructurales frontal y posterior cuando hay espejo; las matrices macho y hembra permanecen intactas.
+
+Antes de fabricar el conjunto completo, imprimir una probeta y comprobar el encaje con el material y la tolerancia reales de la impresora. Este caso geométrico no certifica por sí solo resistencia a carga, apertura repetida o fatiga.

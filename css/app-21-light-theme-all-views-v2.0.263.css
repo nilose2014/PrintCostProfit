@@ -1,4 +1,4 @@
-/* v2.0.262 — normalización global del tema claro en todas las vistas.
+/* v2.0.265 — normalización global del tema claro en todas las vistas.
    Solo actúa con pcp-light-theme; el tema oscuro no se modifica. */
 body.pcp-light-theme {
   --pcp-light-bg:#f2f5f9;

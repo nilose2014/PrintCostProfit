@@ -1,4 +1,4 @@
-/* v2.0.262 — corrección de contraste del tema claro. No altera el tema oscuro. */
+/* v2.0.265 — corrección de contraste del tema claro. No altera el tema oscuro. */
 body.pcp-light-theme {
   --pcp-l-bg:#f2f5f9; --pcp-l-card:#fff; --pcp-l-soft:#f5f8fc;
   --pcp-l-border:#cbd7e5; --pcp-l-ink:#20334b; --pcp-l-muted:#526780;

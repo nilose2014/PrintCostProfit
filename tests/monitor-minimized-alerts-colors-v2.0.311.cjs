@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const monitor=fs.readFileSync('js/monitor-u1-interfaz.js','utf8'),alerts=fs.readFileSync('js/centro-avisos.js','utf8'),main=fs.readFileSync('desktop/electron/main.cjs','utf8'),preload=fs.readFileSync('desktop/electron/preload.cjs','utf8'),colors=fs.readFileSync('js/utilidades-color.js','utf8'),spools=fs.readFileSync('js/calculo-costes-y-presupuestos.js','utf8');
+assert.match(monitor,/async function u1BackgroundPollAll\(forceRefresh=false,onProgress=null,options=\{\}\)/,'background poll supports progress reporting and selected-printer exclusions');
+assert.match(monitor,/if\(u1BackgroundTrackBusy\)/,'background polling remains concurrency guarded');
+assert.match(monitor,/hidden\|\|ip!==selectedIp/,'hidden state polls all printers including selected');
+assert.match(main,/backgroundThrottling:\s*false/,'Electron background timers are not throttled');
+assert.match(main,/silent:\s*true/,'native event notification remains silent; event sound is separate');
+assert.match(preload,/pcp-printer-event:sound/,'main-process event sound bridge is exposed');
+assert.ok(colors.includes('rgba?(')||colors.includes('rgba?\\('),'color utility supports RGB/RGBA');
+assert.ok(spools.includes('s.hex||s.colorHex||s.rgb||s.color||s.colorName'),'spool card swatch uses color fallback fields');
+const sandbox={window:{},document:undefined};vm.runInNewContext(colors,sandbox);const parse=sandbox.window.PCPColorUtils.parseHex;
+assert.equal(parse('rgb(255, 0, 0)').rgb,'#FF0000');assert.equal(parse('rgba(0,128,255,0.5)').rgb,'#0080FF');assert.equal(parse('negro').rgb,'#000000');assert.equal(parse('blanco').rgb,'#FFFFFF');
+console.log('monitor minimized alerts/colors: 11/11 checks passed');

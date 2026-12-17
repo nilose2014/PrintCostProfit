@@ -1,0 +1,17 @@
+"use strict";
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const pkg=JSON.parse(read('package.json'));
+const include=pkg.build?.nsis?.include;
+assert.equal(include,'build/installer.nsh');
+assert.ok(!path.isAbsolute(include)&&!include.split(/[\\/]+/).includes('..'));
+const nsis=read(include);
+assert.match(nsis,/!macro\s+customInstall[\s\S]*?!macroend/);
+assert.match(nsis,/ExecWait/);
+assert.match(nsis,/resources\\pcp-app\\INSTALADOR_ORCA_AYUDA\.hta/);
+assert.match(nsis,/\$SYSDIR\\mshta\.exe/);
+assert.ok(pkg.scripts['test:installer-nsis-resource'].includes('installer-nsis-resource-v2.0.692.cjs'));
+console.log(`PASS PCP ${pkg.version}: NSIS waits for the localized Orca setup guide after installing the application files.`);
