@@ -1,0 +1,115 @@
+name: Rebuild Windows 2.1.0 packages
+
+on:
+  push:
+    branches:
+      - desktop-v2.0-windows
+    paths:
+      - .github/workflows/build-windows-release-2.1.0.yml
+      - .github/workflows/build-linux-release-2.1.0.yml
+      - THIRD_PARTY_NOTICES.md
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Setup and Portable (x64)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v4
+        with:
+          ref: desktop-v2.0-windows
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify PCP 2.1.0 manifests and release files
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          if ($pkg.version -ne '2.1.0') {
+            throw "Expected PCP version 2.1.0; refusing to build another version."
+          }
+          if (-not (Test-Path 'THIRD_PARTY_NOTICES.md')) {
+            throw 'THIRD_PARTY_NOTICES.md is missing.'
+          }
+          if ((Get-Content THIRD_PARTY_NOTICES.md -Raw) -match '(?i)createlab') {
+            throw 'THIRD_PARTY_NOTICES.md still contains a CreateLab reference.'
+          }
+          npm run test:github-release-audit
+          npm run test:release-package-audit
+          npm run test:packaged-third-party-licenses
+          node scripts/check-build-dependencies.cjs
+
+      - name: Stage Three.js runtime resources
+        run: node scripts/prepare-three-runtime-resource.cjs
+
+      - name: Prepare release staging directory
+        shell: pwsh
+        run: |
+          if (Test-Path 'release-assets') {
+            Remove-Item 'release-assets' -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path 'release-assets' | Out-Null
+
+      - name: Build Windows installer
+        run: npm run dist:win:setup -- --publish never
+
+      - name: Preserve Windows installer
+        shell: pwsh
+        run: |
+          $source = 'dist/PrintCostProfit-Setup-v2.1.0.exe'
+          if (-not (Test-Path $source)) {
+            Get-ChildItem dist -File | Select-Object -ExpandProperty Name
+            throw "Expected installer was not generated: $source"
+          }
+          Copy-Item $source 'release-assets/PrintCostProfit-Setup-v2.1.0.exe' -Force
+
+      - name: Build Windows portable executable
+        run: npm run dist:win:portable -- --publish never
+
+      - name: Package Windows release ZIP files
+        shell: pwsh
+        run: |
+          $portable = 'dist/PrintCostProfit-Portable-v2.1.0.exe'
+          if (-not (Test-Path $portable)) {
+            Get-ChildItem dist -File | Select-Object -ExpandProperty Name
+            throw "Expected portable executable was not generated: $portable"
+          }
+          Copy-Item $portable 'release-assets/PrintCostProfit-Portable-v2.1.0.exe' -Force
+
+          Compress-Archive -LiteralPath 'release-assets/PrintCostProfit-Portable-v2.1.0.exe' -DestinationPath 'dist/PrintCostProfit-Portable-v2.1.0.zip' -CompressionLevel Optimal -Force
+          Compress-Archive -LiteralPath 'release-assets/PrintCostProfit-Setup-v2.1.0.exe' -DestinationPath 'dist/PrintCostProfit-Setup-v2.1.0.zip' -CompressionLevel Optimal -Force
+
+          $files = @(
+            'dist/PrintCostProfit-Portable-v2.1.0.zip',
+            'dist/PrintCostProfit-Setup-v2.1.0.zip'
+          )
+          foreach ($file in $files) {
+            if (-not (Test-Path $file) -or (Get-Item $file).Length -le 0) {
+              throw "Release ZIP missing or empty: $file"
+            }
+            Get-FileHash $file -Algorithm SHA256
+          }
+
+      - name: Replace Windows packages in the existing v2.1.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view v2.1.0
+          gh release upload v2.1.0 --clobber `
+            dist/PrintCostProfit-Portable-v2.1.0.zip `
+            dist/PrintCostProfit-Setup-v2.1.0.zip
