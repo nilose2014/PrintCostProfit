@@ -41,8 +41,39 @@ jobs:
       - name: Stage Three.js runtime resources
         run: node scripts/prepare-three-runtime-resource.cjs
 
+      - name: Apply Linux-safe package filename while preserving the desktop brand
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'package.json';
+          const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (pkg.version !== '2.1.0') {
+            throw new Error('Expected PCP version 2.1.0; refusing to build another version.');
+          }
+          pkg.build.productName = 'Print Cost and Profit';
+          pkg.build.linux = {
+            ...(pkg.build.linux || {}),
+            executableName: 'Print Cost and Profit',
+            artifactName: 'PrintCostProfit-${version}-${arch}.${ext}',
+            category: 'Utility',
+            desktop: {
+              ...(pkg.build.linux?.desktop || {}),
+              entry: {
+                ...(pkg.build.linux?.desktop?.entry || {}),
+                Name: 'Print Cost & Profit',
+                Comment: 'Print Cost & Profit — 3D printing cost and profit management',
+                Categories: 'Utility;'
+              }
+            }
+          };
+          fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n');
+          console.log('Linux build product filename:', pkg.build.productName);
+          console.log('Linux desktop menu name:', pkg.build.linux.desktop.entry.Name);
+          console.log('PCP version remains:', pkg.version);
+          NODE
+
       - name: Build Linux packages
-        run: npm run dist:linux
+        run: npm run dist:linux -- --publish never
 
       - name: Normalize Linux release asset names
         shell: bash
