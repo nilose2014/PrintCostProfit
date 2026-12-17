@@ -1,4 +1,4 @@
-# Third-party software notices — PCP 2.0.622
+# Third-party software notices — PCP 2.1.0
 
 This maintenance release does not add, remove or upgrade third-party runtime dependencies. The dependency inventory and license texts remain as listed below and in the `licenses/` and `moldlab-core/licenses/` directories. Windows `extraResources` preflights verify those source files are included; the installed-tree check still requires a real Windows build.
 
