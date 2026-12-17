@@ -1,0 +1,80 @@
+name: Build Linux 2.1.0 packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build AppImage, DEB and TAR.GZ (AMD64)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v4
+        with:
+          ref: desktop-v2.0-windows
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Linux packaging dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse2
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify PCP 2.1.0 manifests and release files
+        run: |
+          npm run test:github-release-audit
+          npm run test:release-package-audit
+          npm run test:packaged-third-party-licenses
+          node scripts/check-build-dependencies.cjs
+
+      - name: Stage Three.js runtime resources
+        run: node scripts/prepare-three-runtime-resource.cjs
+
+      - name: Build Linux packages
+        run: npm run dist:linux
+
+      - name: Normalize Linux release asset names
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t appimages < <(find dist -maxdepth 1 -type f -iname '*.AppImage' | sort)
+          mapfile -t debs < <(find dist -maxdepth 1 -type f -iname '*.deb' | sort)
+          mapfile -t archives < <(find dist -maxdepth 1 -type f -iname '*.tar.gz' | sort)
+          if [ "${#appimages[@]}" -ne 1 ] || [ "${#debs[@]}" -ne 1 ] || [ "${#archives[@]}" -ne 1 ]; then
+            echo "Expected exactly one AppImage, one DEB and one TAR.GZ."
+            find dist -maxdepth 1 -type f -printf '%f\n' | sort
+            exit 1
+          fi
+          cp "${appimages[0]}" dist/PrintCostProfit-2.1.0-amd64.AppImage
+          cp "${debs[0]}" dist/PrintCostProfit-2.1.0-amd64.deb
+          cp "${archives[0]}" dist/PrintCostProfit-2.1.0-amd64.tar.gz
+          sha256sum dist/PrintCostProfit-2.1.0-amd64.AppImage dist/PrintCostProfit-2.1.0-amd64.deb dist/PrintCostProfit-2.1.0-amd64.tar.gz
+
+      - name: Upload Linux packages to the existing v2.1.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v2.1.0
+          gh release upload v2.1.0 --clobber \
+            dist/PrintCostProfit-2.1.0-amd64.AppImage \
+            dist/PrintCostProfit-2.1.0-amd64.deb \
+            dist/PrintCostProfit-2.1.0-amd64.tar.gz
+
+      - name: Update release notes after successful Linux upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit v2.1.0 \
+            --title "Print Cost & Profit 2.1.0 — Windows & Linux" \
+            --notes-file GITHUB_RELEASE_2.1.0.md
