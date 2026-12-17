@@ -76,7 +76,7 @@ Las dependencias anteriores se atribuyen a sus proyectos respectivos y no se pre
 
 ## Cambios de esta entrega
 
-Se reimplementaron flujos de presentación del visor 3D, carga inicial de paletas, transición de modos del visor, visibilidad del editor 2D y cálculo de envolvente convexa. Los componentes siguen usando los contratos públicos de MoldLab Core; no se incorporan rutas ni imports de CreateLab3D.
+Se reimplementaron flujos de presentación del visor 3D, carga inicial de paletas, transición de modos del visor, visibilidad del editor 2D y cálculo de envolvente convexa. Los componentes siguen usando los contratos públicos de MoldLab Core.
 
 Se declara `three` **0.180.0** como dependencia de ejecución porque el visor WebGL importa Three.js y sus módulos `addons`. La versión se fija para que `npm ci` instale una API conocida y reproducible; se incluye su hash de integridad en `package-lock.json`. Three.js se distribuye bajo licencia MIT y su aviso debe conservarse junto con el paquete.
 
@@ -104,9 +104,9 @@ La suite dirigida de paletas, editor, generador, visor, vectorización, envolven
 
 La revisión de esta entrega comparó 274 módulos de producción con los 95 módulos JavaScript del ZIP de referencia. En la comparación con comentarios eliminados y cadenas literales conservadas no aparece ningún bloque común de 200 tokens o más. Los mayores bloques restantes son configuración del generador (162 tokens), catálogo de accesorios (120) y rangos de parámetros del editor (100); los bloques de lógica de paletas, editor y visor son de 95, 90 y 70 tokens respectivamente. La comparación completa y sus offsets están en `PROCEDENCIA_GLOBAL_BLOCKS_2.0.597.json`.
 
-Los únicos archivos idénticos byte a byte con la referencia son `moldlab-core/vendor/manifold.js`, `moldlab-core/vendor/manifold.wasm` y `moldlab-core/vendor/opentype.module.js`. Son dependencias de terceros, no código propio de CreateLab3D: Manifold 3D está bajo Apache-2.0 y OpenType.js bajo MIT; los textos de licencia y avisos correspondientes permanecen incluidos.
+Los únicos archivos idénticos byte a byte con la referencia son `moldlab-core/vendor/manifold.js`, `moldlab-core/vendor/manifold.wasm` y `moldlab-core/vendor/opentype.module.js`. Son dependencias de terceros distribuidas bajo sus propias licencias: Manifold 3D está bajo Apache-2.0 y OpenType.js bajo MIT; los textos de licencia y avisos correspondientes permanecen incluidos.
 
-No se han encontrado imports, dependencias activas, carpetas ni rutas de ejecución de CreateLab3D en el código de producción. Esta conclusión es una comprobación técnica de los archivos examinados, no una opinión legal sobre derechos de diseño, marcas o cualquier material externo.
+
 
 La suite dirigida está superada; la suite global MoldLab Core y la compilación/instalación real del EXE en Windows siguen pendientes. Por ello, esta versión aún no se declara aprobada para publicación pública.
 
