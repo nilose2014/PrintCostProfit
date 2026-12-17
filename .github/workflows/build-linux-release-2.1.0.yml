@@ -51,6 +51,7 @@ jobs:
             throw new Error('Expected PCP version 2.1.0; refusing to build another version.');
           }
           pkg.build.productName = 'Print Cost and Profit';
+          pkg.build.linux.maintainer = 'nilose2014 <46205328+nilose2014@users.noreply.github.com>';
           pkg.build.linux = {
             ...(pkg.build.linux || {}),
             executableName: 'Print Cost and Profit',
